@@ -1,0 +1,35 @@
+\begin{tikzpicture}[x=1cm,y=1cm]
+\coordinate (r0c0x) at (-3.91,0);
+\node[road branch,anchor=north,text width=7.05cm] (r0c0) at (-3.91,0) {{\bfseries Appendix F: an orthogonal net}\\[-.6pt]On the real net, $h_1=h_2=h_3=0$.};
+\coordinate (r0c1x) at (3.91,0);
+\node[road branch,anchor=north,text width=7.05cm] (r0c1) at (3.91,0) {{\bfseries Appendices G and J: a frame}\\[-.6pt]On the real patch, $h_1h_2h_3\ne0$.};
+\node[fit=(r0c0)(r0c1),inner sep=0pt] (floor0) {};
+\coordinate (r1c0x) at (-3.91,0);
+\node[road branch,anchor=north,text width=7.05cm] (r1c0) at ([yshift=-12pt]floor0.south -| r1c0x) {{\bfseries Nine coordinates}\\[-.6pt]Six bends and three auxiliary derivatives.};
+\coordinate (r1c1x) at (3.91,0);
+\node[road branch,anchor=north,text width=7.05cm] (r1c1) at ([yshift=-12pt]floor0.south -| r1c1x) {{\bfseries Seventeen coordinates}\\[-.6pt]Nine bracket components, six first derivatives, and two second derivatives.};
+\node[fit=(r1c0)(r1c1),inner sep=0pt] (floor1) {};
+\draw[road arrow] (r0c0.south) -- (r1c0.north);
+\draw[road arrow] (r0c1.south) -- (r1c1.north);
+\coordinate (r2c0x) at (-3.91,0);
+\node[road branch,anchor=north,text width=7.05cm] (r2c0) at ([yshift=-12pt]floor1.south -| r2c0x) {{\bfseries Patch closure $W_d^{\rm net}$}\\[-.6pt]Scale the readings of one hypothetical fully coupled net.};
+\coordinate (r2c1x) at (3.91,0);
+\node[road branch,anchor=north,text width=7.05cm] (r2c1) at ([yshift=-12pt]floor1.south -| r2c1x) {{\bfseries Unrestricted cone $V_d$}\\[-.6pt]Admit every twist support at the fixed spectrum.};
+\node[fit=(r2c0)(r2c1),inner sep=0pt] (floor2) {};
+\draw[road arrow] (r1c0.south) -- (r2c0.north);
+\draw[road arrow] (r1c1.south) -- (r2c1.north);
+\coordinate (r3c0x) at (-3.91,0);
+\node[road branch,anchor=north,text width=7.05cm] (r3c0) at ([yshift=-12pt]floor2.south -| r3c0x) {{\bfseries Three defect measurements}\\[-.6pt]Isolate the zero-defect fibre on the coupled branch.};
+\coordinate (r3c1x) at (3.91,0);
+\node[road branch,anchor=north,text width=7.05cm] (r3c1) at ([yshift=-12pt]floor2.south -| r3c1x) {{\bfseries Nine bracket readings}\\[-.6pt]Bracket scale charts, stationary incidence, and cylinder nonattachment.};
+\node[fit=(r3c0)(r3c1),inner sep=0pt] (floor3) {};
+\draw[road arrow] (r2c0.south) -- (r3c0.north);
+\draw[road arrow] (r2c1.south) -- (r3c1.north);
+\coordinate (r4c0x) at (-3.91,0);
+\node[road return,anchor=north,text width=7.05cm] (r4c0) at ([yshift=-12pt]floor3.south -| r4c0x) {{\bfseries $\dim_{\mathbb C}W_d^{\rm net}\le3$}\\[-.6pt]Real symmetry and a parallel principal line.};
+\coordinate (r4c1x) at (3.91,0);
+\node[road return,anchor=north,text width=7.05cm] (r4c1) at ([yshift=-12pt]floor3.south -| r4c1x) {{\bfseries $\dim_{\mathbb C}V_d\le3$}\\[-.6pt]Real transport and exclusion of full twisting.};
+\node[fit=(r4c0)(r4c1),inner sep=0pt] (floor4) {};
+\draw[road arrow] (r3c0.south) -- (r4c0.north);
+\draw[road arrow] (r3c1.south) -- (r4c1.north);
+\end{tikzpicture}

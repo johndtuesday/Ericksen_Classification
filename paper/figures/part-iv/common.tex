@@ -1,0 +1,16 @@
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,patterns,shadings}
+\definecolor{ink}{HTML}{263844}
+\definecolor{muted}{HTML}{62717A}
+\definecolor{slate}{HTML}{8CA1AC}
+\definecolor{light}{HTML}{E8EEF0}
+\definecolor{teal}{HTML}{237D7B}
+\definecolor{gold}{HTML}{B87929}
+\definecolor{blue}{HTML}{397DA6}
+\definecolor{purple}{HTML}{8660A0}
+\definecolor{rust}{HTML}{A45B54}
+\tikzset{every picture/.style={font=\small,text=ink},head/.style={font=\sffamily\bfseries\small,anchor=west,text=ink},sub/.style={font=\footnotesize,text=muted,align=center},lbl/.style={font=\footnotesize,align=center},eq/.style={font=\small,align=center},arr/.style={-{Stealth[length=2.3mm,width=1.65mm]},line width=.8pt},softarr/.style={arr,muted},fiber/.style={teal,line width=1.05pt},faint/.style={slate,line width=.55pt},cyl/.style={gold,line width=1.35pt},moving/.style={blue,line width=1.35pt},heis/.style={purple,line width=1.1pt},candidate/.style={rust,line width=1.15pt},every node/.style={inner sep=1.7pt}}
+\newcommand{\panel}[3]{\node[head] at (#1,#2) {#3};}
+\newcommand{\dotp}[3]{\fill[#3] (#1,#2) circle (1.75pt);}

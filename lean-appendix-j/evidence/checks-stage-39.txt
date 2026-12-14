@@ -1,0 +1,246 @@
+Appendix J stage 39 verification record
+
+Lean 4.19.0 (commit 6caaee842e94)
+mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b
+Stage 38 base archive, SHA-256
+917f013372797b438828b27c77b92e55913af8d94a3fa834b65fd2e94f34a31e
+
+Scope
+J.7.4, p. 202, Table 27, and the additional h = 2 section.
+J.S5, p. 200, relative order on the moving graph and the six endpoints.
+Standalone delta only. Verified SHA-256 for 563 cached source and module
+pairs and the pinned project files. Compiled SweepLabels from source.
+Compiled 153 new modules individually with Lean in dependency order.
+Checked tests/Unmixed.lean, ran AuditTools on every new ledger entry, and
+replayed their proof terms against the earlier imports. The full standalone
+umbrella, integration, and main projects were not rebuilt in this pass.
+See checks-stage-38.txt and earlier records for their existing evidence.
+
+Counts
+New standalone declarations 437, including 238 theorems
+New Lean lines 9683 (9554 mathematics and 129 support)
+Standalone 7193 mapped declarations, including 4582 theorems
+Integration 297 mapped declarations, including 246 theorems
+Appendix J total 7490 mapped declarations, 4828 theorems, 104367 Lean lines
+Both projects 16920 mapped declarations, 13021 theorems, 310687 Lean lines
+
+Scope of the result
+Lean proves the last 15 comparisons, six direct and nine corrected.
+All 40 coframe comparisons are now proved before the section is chosen.
+The endpoint proof gives all four sections and the six normalized orders.
+These supply the section premise of the earlier off-progression theorem.
+On a geometric progression the two additional mixed points still need
+the positive collision and pole calculations. The analytic input is separate.
+
+Lean examples and axiom reports
+'Ericksen.AppendixJ.Unmixed.Check.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Unmixed.remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Unmixed.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Unmixed.available' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Unmixed.orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Unmixed.component_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Unmixed.bound_of_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Unmixed.whole_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Targeted ledger, filtered by the prefix Ericksen.AppendixJ.Unmixed.
+Audited 437 distinct declarations, including 238 theorems. Transitive axiom union: [propext,
+ Quot.sound,
+ Classical.choice].
+
+lean -s 131072 --run tests/ReplayUnmixed.lean
+Kernel replay passed for 437 mapped declarations in 153 modules.
+
+Python comparison against the complete checkout
+python3 tests/check_endpoints.py
+seed length 52
+Endpoint transcription passed for 40 rows, 369 coefficients, 32 powers and 413 multipliers.
+seed length 52
+All 40 corrected rows agree before the cuts, including nine moving corrections.
+
+Registered external replay
+python3 verification/run.py --only cylinder-endpoints-E4
+cylinder-endpoints-E4: passed (87.135 s)
+cylinder-endpoints-E4 2 output(s) identical
+1 jobs 2 outputs
+
+Publication checks
+python3 verification/render_tables.py --check
+python3 paper/check.py
+Italic statement openings verified at 55 distinct theorem, lemma, proposition and corollary destinations.
+221 pages, 15 guides, 397 labels, 928 internal links, 9430 main declarations, 7193 Appendix J declarations and 297 integration declarations verified.
+python3 verification/check_release.py
+Verified 34 contracts, 32 input groups, all stage logs and 2572 Lean source hashes.
+python3 lean/scripts/check_sources.py
+2571 production modules plus the umbrella; 913 removed module paths absent; 9430 unique mapped declarations; graph closed and acyclic.
+Progress guide 131 pages 131 bookmarks 605 internal links
+Changed pages within margins.
+Unresolved document paths: [] 0
+153 new math modules. Forbidden declarations: []
+7490 distinct declarations in the two maps.
+Ericksen_Alternate/paper/Universal_Deformations.pdf 221 133 976 928 ['204'] ['204'] 1
+Ericksen_Alternate/Appendix_J.pdf 28 8 61 33 [] [] 0
+
+New Lean mathematics sources, successful exits and SHA-256
+UnmixBrackets0  exit 0  a3ab6e79d768b93c7e5f00306d1c6f95efb3c6dabf5107ac47138c2b77f5e8f4
+UnmixBrackets1  exit 0  363f39292775709b6c3e0a65fdea63cdda3ab3ed69e00610804a12095d72dd47
+UnmixBrackets2  exit 0  186e358ae6970d4e0db407710cf353ac4d481839b6aaba81f8dc302fc2f0671f
+UnmixCondition0  exit 0  3d631c4aa95eff1efd00076c768da5601d0f5696d43ba647bd33dfe166b1ba1d
+UnmixCondition11  exit 0  ff46db45451bf5b418bb073b9369dd283d68ea8f1942e936f03da2df20a7d511
+UnmixCondition22  exit 0  281205b4bba5eead0d4f43cafec648939fa628209421b481c01689db8a1ecb11
+UnmixCondition33  exit 0  9fe3c1f9ef4a1719bc2d1bb5871b03312bc3653434d3002687c281f26e023236
+UnmixCondition36  exit 0  61ae76dada9b1c4e2ffdfc322e152186cf248867c2cd4945e58ee366fc32a216
+UnmixCondition37  exit 0  f0e90fddc571d23fd260769044f0226d66d05792f30fc9678d8470b5c8fcd20a
+UnmixCondition40  exit 0  3e865ee087c211037c1a6c65b9dff6ca5217936dabfb87095246005349039872
+UnmixCondition44  exit 0  b52be773aa8d9317ea0fd1f1cb8b7c78bdd52940a3789719e075ff612a4575d7
+UnmixDefect52  exit 0  b0a70c34df12c0cda0247c5c58dc0b16cf5ff3749237abf3b44a4222d0dd7c63
+UnmixDefect53  exit 0  ff077aa68d55a711308223aa0840133a4fb92951d0c325a3dddc516fae0a5d45
+UnmixDefect55  exit 0  1fa860dd3d3630bc1f996fdfdd1c51b64725893a0293b041fb460d48ba84cf48
+UnmixDefect56  exit 0  501f15a109dc7732cd4b5c6b23ace583a998f7d39da6d3d5038ebb90d8a46ea2
+UnmixDen  exit 0  682543cd9cb6246048b230c9b4800af982806335ba60383a85cd5638cfe2db29
+UnmixDifferential0  exit 0  252629e792a9c36c6cb01371d9aa603f322040f9e872210c0761e81f51f6184c
+UnmixDifferential11  exit 0  126503c37381735729287fe0db2a7efb3d354fcd03a833155d57f9f4ad3b8a05
+UnmixDifferential33  exit 0  70afe98fc9c2964ff74d31ece6f698aa3131f60793a4b6c3b1e8bde52ca35cbb
+UnmixDifferential37  exit 0  3ff270b07966f03006cd10e746d337643afe98ff7710d7a2e6067403d0125f8d
+UnmixDifferential44  exit 0  a91c503224c6c071a511a66fa71e5848796357498b186e8a27f88acda01efa46
+UnmixDomain  exit 0  6db430b007eba61541e07b74a0af45faa4e856517cdf90b8594f94ab7e233c3e
+UnmixEnd0_0  exit 0  fe9e68b52f27bc8d1e2a10baf7494d2831e501ad162636d2131cb532fa93c0b5
+UnmixEnd0_1  exit 0  bf2690331c2db17f51e4e320c3b5fb8f6b936ff4acbdebd4237fa307424bd378
+UnmixEnd1_0  exit 0  a33177187bc9f1264c136b5c719222d3adc2b5407534baf09fe685184b45518f
+UnmixEnd1_1  exit 0  11c2eb086275a3cbbd1a37f468060fd8e7b15575f5b349c91cc0f98c4651ab1b
+UnmixEnd2_0  exit 0  401c454541ca0c6c3bc18af334e73aaeba69db0587ae3f2d7aa8dfe7902c0657
+UnmixEnd2_1  exit 0  72cc7118b0e850e8fc44c33dc1d9fd9a36caaa75efbff4f3a3a703f1282bc869
+UnmixEndLinear0_0  exit 0  d916b3a595675be0ab45af8159a0f543fddf6053fd3f2a13b14b841871456fa2
+UnmixEndLinear0_1  exit 0  91b05eae1c7213d31b6be944f8a9d2063d07971d7f83796498c93553003a8d1f
+UnmixEndLinear1_0  exit 0  a57a8b4ef5ee8bdc4e2c53d2c2eb7ff55a1e4eb37074bd930d8acbac0224dbea
+UnmixEndLinear1_1  exit 0  92b484d8c8cde9a32a23f3cafe92f52a9884a8931d5b69c08c086281e176f029
+UnmixEndLinear2_0  exit 0  4d690a77a1ea8ce456f538104eb28980151d92b63c55cadfcf64ed7a2cc7b57b
+UnmixEndLinear2_1  exit 0  9a4fadfeb6b1f0743fdd04661cf3f3a1c83017eb49f94e44ed281a487c38c72f
+UnmixEval  exit 0  b21251d7e835f47a889ce130576fd93a118c85e0a5160e5df00b228e793a549c
+UnmixExpr  exit 0  6fa90c20b3c2221f9a38f53c43a59f2be34247b8d85c3ac96a8197d3bc0234cd
+UnmixForce0  exit 0  9c5327debc22d7f40a5ea44fc57063dcf01285e2f8bf8b0e5c61cddf033a011e
+UnmixForce1  exit 0  3694dfc44d07958ad6d98cba4ff5c510b0e9cfc832f7ad43e93d7b4b0b343261
+UnmixForce11  exit 0  5a0f0515a03db2a8ee1f415b2e2a90f4b8686256dd55326a1ed63c73c20f92d4
+UnmixForce12  exit 0  de245ab6beb4b66c655b6f9275b59c4a11839f9227ac2252e4545c068ac4650e
+UnmixForce14  exit 0  df3822f64379c361172cd45cc0079eb941408597ee8429aad44acaad006d2431
+UnmixForce16  exit 0  f4896b47bcf0117ef7fc62e7dd350c9fd677875ae044be9da4c723c7a5f77ce1
+UnmixForce17  exit 0  7b4d23076f4f2680fabc1cd9c1c7af72e3e15f89c96a8dfc785962820e729cc4
+UnmixForce2  exit 0  d3b625fce85af41ff33ba65e35ad2f0138bef7e7e5ba1a97376affd6ba020fe9
+UnmixForce25  exit 0  a9fba0c1af63f92bd8695c372dd31e578a714da0e52daf4f0c366981dac372cc
+UnmixForce26  exit 0  c8280954264bf945efdfe46731173f6ecb31c53d515b27f0ae2c84ec2977e379
+UnmixForce3  exit 0  e878975df9f67913b9d9d789e6ef57498c744c364b0a0eda33e8668409cf1d37
+UnmixForce4  exit 0  806e7bd7ad12bb88f09c8659375e01ad84d08f90c3847d9e9c9c5a1cc8278631
+UnmixForce5  exit 0  92fa285440a8b9b54ad9a29eb4d4fb7d84e442426a4c2c61811fcba3a869e062
+UnmixForce6  exit 0  2c38d12ff284647f9fc5e0b3273da80d245f577aa9ac0c8872e161b60fb2f6fb
+UnmixForce7  exit 0  33bdf54edc0ce6671ce5679ca6a9e1d001898807836beec1f9a1be007fd6774b
+UnmixForce8  exit 0  5d33097c06ba08f411b270b5a2e8ffd4cc2305288b01c05509ae2d9d05a2201a
+UnmixForce9  exit 0  ba6752cc7b2043172b6404d74994c1203dbed9ce6c04259404668c7078dd2f24
+UnmixFrame  exit 0  e428bfb695b36798c17af6f912f6da5127b1fb11a04a1a16d39ca2dbe3c8e8e8
+UnmixLinear0  exit 0  9cb1d6043bad8a2cc6093ffbdef7638ce1f9015b9147ab194301b38a6ef19670
+UnmixLinear1  exit 0  ab67e753cdf905d80d9a682b46322b923fc82d5087d1899c6bc544211d506bea
+UnmixLinear11  exit 0  8fc9238cbf8d6feaf3e0ed9b35f1748b6f527a9f079605d44afa3e379c2bb618
+UnmixLinear12  exit 0  3067fb6a3dd866cedab3953bc9b93c74b32429ac7b8f04f139872a035a849722
+UnmixLinear14  exit 0  d0f621485a44d54d6cec5ec0f93da89fcf3dfa0ac95166b67976ec9751ee4a2b
+UnmixLinear16  exit 0  adf3624cc8bffeb5a9ae41396eb6a67c7c64da1bd0d954514b763258899b6806
+UnmixLinear17  exit 0  dd2453ff611b52e9ae219dba3c1844b3aa99fc49f74884bad841223c0c1a5e31
+UnmixLinear2  exit 0  ae55c08f2fc861dcc9194eef2cd91a462c13d13be3a2feffa0ea7e7e13c93aa0
+UnmixLinear25  exit 0  218bda83a23890135e99fe1b482727961bea85f0d585f4f5f69b7a3d222fc9b9
+UnmixLinear26  exit 0  2480a5b675eec8c2ef4db6eedd451dd3465d7c4d23b8bb38c055f83b81957103
+UnmixLinear3  exit 0  280db4105faddb30c6488692f59d89d4d200166ef985e3a1359f1842630db54d
+UnmixLinear4  exit 0  eb67e4ebce1e38a9c230672f4eda3c1d1bd63ad782c23385bf78293a59a1962e
+UnmixLinear6  exit 0  ca4ce3b560e499088e8a6f08f79360cfd8366abba6d372931396805bf6c088e9
+UnmixLinear7  exit 0  124e6b225d6c3fad965c4ae655973f7b53423b59557c5c6f36ce82449715f91f
+UnmixLinear8  exit 0  243dca8c3d5ad0572989c7902130327d04f1dbe9e60ec833ce692c4c06902284
+UnmixLinear9  exit 0  cf18da0b2444f0e0f3485185d54eea52d4d50d78bf6bfb76c0975c5f2dd758d0
+UnmixLower  exit 0  4ffe887f2725b7dcf5f7f32e8ea1772dd082ba72c35d865d6cc7f19d08110dda
+UnmixMatch113  exit 0  c251cadea0aa13eb5624722e49e786a14038fdb79aadeb0ed4a9c3b78e17fa27
+UnmixMatch145  exit 0  200e2a9cb151118d884f838457fa4f671128104e6a15c0fd59dd23fcba3f78ac
+UnmixMatch178  exit 0  2281b7322b47aaec6bbb10bf642945f71a871147efec71a570fdc09ec72f8298
+UnmixMatch179  exit 0  2f4890b7ac6d405810fc06787e68fb17c6089af68362aff10e6583b94c72db94
+UnmixMatch190  exit 0  137bc77f4240b8698459b1942f2e2aa5c18a6856c3ff3ad8bc6f98ce96fbf857
+UnmixMatch192  exit 0  181002709f584c3f7b4d465a4c2fbc479fe27c102516ed4f69e2d308a89c30a7
+UnmixMatch199  exit 0  d3b4788638be6077877946bb4ac0a8c494a9e1fcb39cf0c5212422f3b817ce2f
+UnmixMatch212  exit 0  cfad69f1573a68907f919f2e001ec27a56011739af6a4a9ecc3666933730cf64
+UnmixMatch29  exit 0  584f6274c72a6d032079ed95cf5279df108d19264394e4fc894a64cb2210deeb
+UnmixMatch43  exit 0  069e69936882888289dcb85afba50ec60ddf6e6d598a1b8a2fd59d11e81eb247
+UnmixMatch44  exit 0  8c1c2b06f612dc2acf57035b1a500a9893b911cbc6ecd5e411459992fa4c356a
+UnmixMatch47  exit 0  c990b740fb6dd49316d3fa24992691323da725e7dc1691653b915b5d77855934
+UnmixMatch51  exit 0  e5c26dadce2366834b43ed4cc478acdf0a28341896268c8cdf66ec1734040228
+UnmixMatch53  exit 0  0df83835fe5661103bb7453e5df1d42fa4fe998350718c3176d19b88082927db
+UnmixMatch56  exit 0  fe743484f58abc1456900423a3b5676a498ff560f97869d12835f7fd6c64497c
+UnmixPolar  exit 0  7c7d804ba31235aa330d1e994548cff13756db673a6fb00d0c4475c6215eb820
+UnmixRestore0  exit 0  c429d36236e5c67c04dc4b22f3ff2e491b8f2d4f2888e535d34937c4b4e49c18
+UnmixRestore1  exit 0  c4f6ef23d68e8745d6e527a5755dc6821fb465bf84666668a7c42b5a02384f00
+UnmixRestore2  exit 0  6022ea0d584ce30a39c48a2aa7e03a23d7f0744c7d9c63f50041e9e113f14abc
+UnmixRing  exit 0  1090abf3027a2c2e2a303b34465080433ea905bc5cedd6a277270db83cf90713
+UnmixSections  exit 0  6eeae191c959ffd3798623eca4bc79ebfcfa3ba81b28d6e4fa456617c0d70e5a
+UnmixSpatial0_0  exit 0  1e2606b54bf3d8f39370cd473f1423a0c048eb44f351f6eb01c0218aa3956525
+UnmixSpatial0_22  exit 0  bec3b87c1fa22b27a7ba34abb272eea4afe37d339f876aca250d8159218d0c02
+UnmixSpatial0_33  exit 0  6992b1781397b8218c069cc20093ff7689ca728bed7b588788b56c5f0f96dc6f
+UnmixSpatial0_37  exit 0  3857637df5aaafabc3265824b667d6f82b0ad85d096fa433abcdbfd5e38df725
+UnmixSpatial0_40  exit 0  29917b6fab719990e79529ed6be85deea575213495b9f447a23141bf4f8d1f79
+UnmixSpatial1_11  exit 0  97dde51cd2baca31504a9cc2cc13b646301a48898b787734adf62086255efe96
+UnmixSpatial1_33  exit 0  627f5417010deacd03c20ff1fd2f0c36134fb2154e0c5ebb5bcdc84c3051bee5
+UnmixSpatial1_44  exit 0  0b229940af2af9ee2976ebf1111dec4d82c035578eb196ecc6e5b966aee12668
+UnmixSpatial2_37  exit 0  b26e61e6966e9c94e24c98cf36e71c8d5002acc95069c5703da070dfb97f86b8
+UnmixTerminal0_1_0  exit 0  ceb2232e8de43f6a234afe034dc3c381fc530435326db2c9724a67821dd7953b
+UnmixTerminal0_1_1  exit 0  4160005407abab08e734d09b26da1feae3d101560432bafb7f849e3640b4c96a
+UnmixTerminal0_2_1  exit 0  5e21103a1db47dc5bca28cda901b63ad077641fde8b376aac9020600c45a222d
+UnmixTerminal1_0_0  exit 0  4c48bb9b625346e8f7fc0889a1f3e5021124f6bcb240674b1e7fe79ee7592fb2
+UnmixTerminal1_0_1  exit 0  e66b56f1d0f60f84b833e81b53a2355c563cf1de5f2525e037de92a839645f67
+UnmixTerminal1_2_0  exit 0  bc8a3912868845a28213aa5ebc17f93eeeeb0f9720c7107752f8817a5e33f2b9
+UnmixTerminal2_0_1  exit 0  34fd5985096023057c92ec93bec676f536291ce1c6517db8e80860834180e156
+UnmixTerminal2_1_0  exit 0  bc7af3a41c2baf4f0a22c5f39f2a1d86c6c93693bff202d26f225d9745d17cae
+UnmixTop0_0  exit 0  96ed8e3e6bcaa413b82ddc4d697475a34d03ccca106effac97db23d478b15df5
+UnmixTop0_11  exit 0  ff9272b4c8bf3ba7729e0ca6e0e09f39202cbd08cda3cd0a089d7ad2d6b6a427
+UnmixTop0_12  exit 0  308410a172e2a08b16168471e6b3cdb78cb7e972ad6fba5384731263baab9702
+UnmixTop0_16  exit 0  f5623dea86f8103ced29ec976cb74ddea674251a5f579ec2a6cc8a4c3e8caa80
+UnmixTop0_17  exit 0  3b5f0efaccc1c65831286f446ba64b891d014c996a720c0efd9124aa796571e6
+UnmixTop0_2  exit 0  734c2f83385d7a5ffe2d8109bbe5dcdd594dc9fd17561383b8cfcbfe76577c9a
+UnmixTop0_25  exit 0  cab9d370a65178811a12a92bbe4da1afaff10c2367ea40f46405b5553904fab6
+UnmixTop0_26  exit 0  d3ca8847099fe2ced9cd523c6fb5f63eccce19e22a22e48dbf4ee9ef89841e2f
+UnmixTop0_3  exit 0  c7a7dbae12a800e58bf16ee49dc08153f9e8e939c79118f601aad4ba9655aa7e
+UnmixTop0_4  exit 0  e064a23c9d690f51e54ae3ca9229447201e8506b11745d90033293936d6960c1
+UnmixTop0_6  exit 0  0b35238d069a98d1fe158f3777564df2f72808808b0925851da1d61297a6c6f2
+UnmixTop0_7  exit 0  12ebcd8c01c2ea26bebf62289211e61ee81709df3a1359389268fbcdd7f4b4ec
+UnmixTop0_8  exit 0  400f85b50aa7c41b92ff6c8fe27d966b42dbe8fc14266992413122e3b47d64b5
+UnmixTop0_9  exit 0  d0f21f9f44fe7ab2e206e258617e5460d451a846073803e574233627a64dc2d5
+UnmixTop1_1  exit 0  8c12565b48e6d87e0720cbef1018efb4bfa30b5dc25ececd9de03d49623622e5
+UnmixTop1_11  exit 0  8c3c29f351251321e7bd2384d889cc87ab5d0a76b4c0db1b86832cdb30f678a5
+UnmixTop1_14  exit 0  59f571a2fc97b155ae31f8e8ef5dcc9d04f88bfc789788455ec7ba2d874ec7ab
+UnmixTop1_17  exit 0  cae057b32f439dea1b07cffb7f20078b4739d07bc8378d2d67e61ad1c9988f68
+UnmixTop1_2  exit 0  22dc5f5aaab999874128614f3a6713a425d2d98723ba50a3edbd4409902db5ff
+UnmixTop1_25  exit 0  f33a80fff0b1248d36309059e3f8fa8a1c3e34c9a9aa8b9e91f374c034a01b70
+UnmixTop1_4  exit 0  3e9238bd47126deef3d2a4c454d791e028c61b72135b3d154627847767ef5170
+UnmixTop1_6  exit 0  3be849c6db00f963e626f702fbc080e182b988f96008be1489557827b8e3d1ec
+UnmixTop1_9  exit 0  24965ed19fddb0748cda699fd230d95f44e1b0ca422a0a43d45d2172732c6de7
+UnmixTop2_14  exit 0  ee18d4252880e5bc03e157b8aa1415437833d253bdf49eabcb6b3ed78545cfbb
+UnmixTop2_17  exit 0  afe599f8260f938eb22171c013dec059a8fb9f15164ad7a6b815dcee7513ea44
+UnmixTop2_2  exit 0  01fc4557fe8a8ce1c8e927a90e3a5be205e57027457f48cfa2fb89129e11b5a6
+UnmixTop2_26  exit 0  68bdcffbea2ec9dd1987d007d9cc4a7d49f20a3d87c1d65e9c8b03abba5ac603
+UnmixTop2_4  exit 0  d0678cb5e5ae5fd728b91778166956d9b1f04a92e3f4dccc228daac4e416d23f
+UnmixTop2_6  exit 0  6ab5a88b19a77496b414ced8fc2fbc755bfdb471bcce9178208beb7f50f915f4
+UnmixTop2_9  exit 0  e7dbf9fd1a23a866b885019b272f6a6f892c4e9ef3ab51584c0f4c9d03148935
+UnmixTransport0_0  exit 0  f5d04ee0b05c11462828ad647aa1423e34fe92345d79e09942e6fceecd75264e
+UnmixTransport0_1  exit 0  af620577897adf0f2d379df940a64564039da689ad77cd4ad56e65d9e3474485
+UnmixTransport0_2  exit 0  6176ad74e59f7f15bad0a1ddcf88b1fe31d2836e57b429ca546284e80053d2d3
+UnmixTransport0_3  exit 0  257ad61b47ffa5e209adfdba8f7c108dbadd390542c393a2926928ff121edfa6
+UnmixTransport0_5  exit 0  fe52132c8b5824f2dcfc125444014732985dd0827d8f182896de2f59552872ef
+UnmixTransport1_1  exit 0  3c75db70662fddbdfe7afe2d766ba84c1d3e6771635f66ec9721466b541a0086
+UnmixTransport1_2  exit 0  199b6d14ea7c39446818cbf76b46b5408de75e71ed1ebee005afc4e8c895ab40
+UnmixTransport1_3  exit 0  14871e0bed9ae3cb9718e1a2e3fe19851b0d872f2b07c9c4cdf90f2ca6aecbbb
+UnmixTransport1_5  exit 0  d55299caa90c2d8cc773b9dab030c3e2b6f568954973ce7de2af8fa96312087f
+UnmixTransport2_1  exit 0  61be42214906edb054bc33ca27024f59d5a179e005d681b2d22ce0e23b325dcd
+UnmixTransport2_5  exit 0  470d4d6e9f29569c1635ed55a94fe0d3626dd75957c8391296bd063d2e660ba8
+UnmixVelocity0  exit 0  67e31604a5b864e452656f84a651058fbb66aca9082ac65d5184cf6f590cab30
+UnmixVelocity1  exit 0  d296bdebf95c3b0905ae62b732b5ad0eb932acf5d9558c5504191a31fdf9df15
+UnmixVelocity2  exit 0  65acbe92c2253bfeb26f4d597507aa8c07601528fd1ce5cd4f3b7459ee66adbe
+
+Supporting files, SHA-256
+460a34c8fa14fbc75fb2d65237b1827cba2687a446b39b98f3faea5be5784219  AppendixJ.lean
+c32d3092fc89ccd913adcec623811e479f7ce91191e7226ed9cd76e398a5244f  check.sh
+82d32c6a847b4c4d1bae277bcc0c2e25b10f22f43a31868a929e0f0401598481  tests/Unmixed.lean
+faecdca0e06278343c28b03ef7cb843b3ddb81a5b0ff0e12f2cfa8907ef09cf1  tests/ReplayUnmixed.lean
+f168bd9fb42ab9cccc645e85d67762fe241c6a6f1b341dc495f635b817543d26  tests/check_endpoints.py
+bf98aa311d962626573f44804c1115fcebb575c4147c98c146feb1dd43aafd21  paper-map.tsv
+46e8a09f1fa4c70f0fdda30d642052a683ea49a11a9ff776facba8a9d4962e66  integration/paper-map.tsv
+564165aeb21b568082a3cf3b8cd17c5c9894e16233e964c42a58ada1b03d7f75  evidence/growth.tsv

@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: >-
+  Please cite the manuscript below for the mathematics. When referring to
+  a computation or a formal proof, please also identify the repository
+  revision and the relevant check or Lean declaration.
+type: software
+title: "Ericksen's problem for incompressible isotropic hyperelasticity: Lean proofs and computational verification"
+authors:
+  - family-names: Evans
+    given-names: John A.
+    affiliation: University of Colorado Boulder
+    email: john.a.evans@colorado.edu
+abstract: >-
+  John A. Evans directed this investigation in collaboration with ChatGPT.
+  The software accompanies the classification manuscript and includes the
+  Lean proofs, their integration, and the computational checks.
+license: Apache-2.0
+preferred-citation:
+  type: unpublished
+  title: "Ericksen's Problem for Incompressible Isotropic Hyperelasticity: Classification via Geometric Exclusion and Algebraic Rigidity"
+  authors:
+    - family-names: Evans
+      given-names: John A.
+  year: 2026
+  notes: "Unpublished manuscript. The preface describes the human-directed collaboration with ChatGPT."
+  filename: paper/Universal_Deformations.pdf
+  license: CC-BY-4.0

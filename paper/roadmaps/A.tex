@@ -1,0 +1,29 @@
+\begin{tikzpicture}[x=1cm,y=1cm]
+\coordinate (r0c0x) at (0,0);
+\node[road box,anchor=north,text width=14.9cm] (r0c0) at (0,0) {{\bfseries Mark one material surface}\\[-.6pt]Tangents to that surface can be differentiated with either flat connection.};
+\node[fit=(r0c0),inner sep=0pt] (floor0) {};
+\coordinate (r1c0x) at (-3.91,0);
+\node[road branch,anchor=north,text width=7.05cm] (r1c0) at ([yshift=-12pt]floor0.south -| r1c0x) {{\bfseries Reference ruler}\\[-.6pt]$\G$ determines its unit normal and second fundamental form.};
+\coordinate (r1c1x) at (3.91,0);
+\node[road branch,anchor=north,text width=7.05cm] (r1c1) at ([yshift=-12pt]floor0.south -| r1c1x) {{\bfseries Deformed ruler}\\[-.6pt]$\HH$ measures the image of the same marked surface.};
+\node[fit=(r1c0)(r1c1),inner sep=0pt] (floor1) {};
+\draw[road arrow] (r1c0.north |- r0c0.south) -- (r1c0.north);
+\draw[road arrow] (r1c1.north |- r0c0.south) -- (r1c1.north);
+\coordinate (r2c0x) at (0,0);
+\node[road box,anchor=north,text width=14.9cm] (r2c0) at ([yshift=-12pt]floor1.south -| r2c0x) {{\bfseries Apply both surface equations to each ruler}\\[-.6pt]Resolve each connection into tangential and normal parts.};
+\node[fit=(r2c0),inner sep=0pt] (floor2) {};
+\draw[road arrow] (r1c0.south) -- (r1c0.south |- r2c0.north);
+\draw[road arrow] (r1c1.south) -- (r1c1.south |- r2c0.north);
+\coordinate (r3c0x) at (-3.91,0);
+\node[road branch,anchor=north,text width=7.05cm] (r3c0) at ([yshift=-12pt]floor2.south -| r3c0x) {{\bfseries Gauss}\\[-.6pt]Intrinsic curvature is the determinant of the shape operator.};
+\coordinate (r3c1x) at (3.91,0);
+\node[road branch,anchor=north,text width=7.05cm] (r3c1) at ([yshift=-12pt]floor2.south -| r3c1x) {{\bfseries Codazzi}\\[-.6pt]Tangential changes of the second fundamental form must agree.};
+\node[fit=(r3c0)(r3c1),inner sep=0pt] (floor3) {};
+\draw[road arrow] (r3c0.north |- r2c0.south) -- (r3c0.north);
+\draw[road arrow] (r3c1.north |- r2c0.south) -- (r3c1.north);
+\coordinate (r4c0x) at (0,0);
+\node[road return,anchor=north,text width=14.9cm] (r4c0) at ([yshift=-12pt]floor3.south -| r4c0x) {{\bfseries Return to the layer proofs}\\[-.6pt]Use both pairs of surface equations on the same material labels.};
+\node[fit=(r4c0),inner sep=0pt] (floor4) {};
+\draw[road arrow] (r3c0.south) -- (r3c0.south |- r4c0.north);
+\draw[road arrow] (r3c1.south) -- (r3c1.south |- r4c0.north);
+\end{tikzpicture}

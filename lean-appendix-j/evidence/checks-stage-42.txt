@@ -1,0 +1,246 @@
+Appendix J stage 42 verification record
+
+Lean 4.19.0 (commit 6caaee842e94)
+mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b
+Stage 41 base archive, SHA-256
+7a9914d2f8e1d937645a94e0b9cbdbcb09b9ef2ad3ad2e50e1dc69ce57821ea0
+
+Scope
+J.6.5, p. 199, the positive collision and the exceptional values of Table 26.
+Verified the cached source and object hashes for 944 pairs.
+Compiled 131 new standalone modules individually with Lean in dependency order.
+Checked tests/Arcs.lean and applied AuditTools to the entire new ledger.
+All large arithmetic comparisons used decide +kernel. For the targeted replay,
+imported the ArcsProof, ArcsLight, ArcsView, and ArcsMid modules with their dependencies, then
+reconstructed all new modules outside that environment. The optional full
+tests/ReplayArcs.lean replay and the combined project builds were not run.
+See checks-stage-41.txt and earlier records for prior evidence.
+
+Counts
+New standalone declarations 4991, including 203 theorems
+New Lean lines 8310 (8109 mathematics and 201 support)
+Standalone 13644 mapped declarations, including 5153 theorems
+Integration 297 mapped declarations, including 246 theorems
+Appendix J total 13941 mapped declarations, 5399 theorems, 119985 Lean lines
+Both projects 23371 mapped declarations, 13592 theorems, 326305 Lean lines
+
+Scope of the result
+Throughout the positive simple collision s=u^2, u*a^2=-1, with both roots,
+Lean checks the seven pivots along three paths. Each of the 21 corrected
+equations has order at least two and agrees with its ambient row modulo the
+pivot and cut ideal. All required fourth-order values on the axes and
+all cubic restrictions to the plane have been obtained. For rows 181
+and 182 Lean recovers the full cubic from four coordinate restrictions.
+Fifteen comparisons are complete. The graph comparison requires five
+quadratic identities (56, 57, 592, 677, 681) and six cubic identities
+(the same rows and 178) on all seven free directions. The index
+theorems use the ambient numbering starting at zero.
+The local bound remains conditional. Final assembly and the separate
+regularity input are distinguished in STAGE.md and the guide.
+
+Lean examples and axiom reports
+'Ericksen.AppendixJ.ArcJet.pivots_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.ArcJet.order_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.ArcJet.pieces_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.ArcJet.complete_indices' depends on axioms: [propext]
+'Ericksen.AppendixJ.ArcJet.cubic_indices' depends on axioms: [propext]
+'Ericksen.AppendixJ.ArcJet.quadratic_indices' depends on axioms: [propext]
+'Ericksen.AppendixJ.ArcJet.completed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.ArcJet.on_one_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.ArcJet.by_pieces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.ArcJet.local_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.ArcJet.collision_task' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Targeted ledger, filtered by the prefix Ericksen.AppendixJ.ArcJet.
+Audited 4991 distinct declarations, including 203 theorems. Transitive axiom union: [propext,
+ Quot.sound,
+ Classical.choice].
+
+Separate replay of the path and reconstruction lemmas
+Ran tests/ReplayArcs.lean without arguments from a scratch directory
+with the same compiled declarations and a filtered paper-map.tsv.
+The ledger contained the maximal import-closed subset of the new modules
+after excluding ArcsProof, ArcsView, ArcsMid, ArcsLight, and ArcsTree.
+Kernel replay passed for 99 mapped declarations in 14 modules.
+
+lean -s 131072 --run tests/ReplayArcs.lean -- --after-arithmetic
+Kernel replay passed for 43 mapped declarations in 10 modules.
+
+Python comparison against the complete checkout
+python3 tests/check_axial.py
+seed length 52
+seed length 52
+Seven independent pivots, eight corrections, and thirteen zero first variations checked.
+seed length 52
+seed length 52
+graph [3, 10, 12, 5, 14, 8, 16]
+Checked 21 coframe rows, 151 quadratic and 482 cubic coefficients.
+Checked all 21 plane restrictions and 32 fourth-order axis readings.
+Mixed combination verified with 6 multipliers.
+Axes combination verified with 43 multipliers.
+Both combinations agree with the E3 coframe data in characteristic zero.
+
+Registered external replay
+python3 verification/run.py --only cylinder-collision-E3
+cylinder-collision-E3: passed (73.649 s)
+cylinder-collision-E3 output identical to Stage 41
+
+Publication checks
+python3 verification/render_tables.py --check
+python3 paper/check.py
+Italic statement openings verified at 55 distinct theorem, lemma, proposition and corollary destinations.
+221 pages, 15 guides, 397 labels, 928 internal links, 9430 main declarations, 13644 Appendix J declarations and 297 integration declarations verified.
+python3 verification/check_release.py
+Verified 34 contracts, 32 input groups, all stage logs and 2572 Lean source hashes.
+python3 lean/scripts/check_sources.py
+2571 production modules plus the umbrella; 913 removed module paths absent; 9430 unique mapped declarations; graph closed and acyclic.
+Progress guide 138 pages 138 bookmarks 657 internal links
+Changed pages within margins.
+Unresolved document paths: [] 0
+131 new math modules. Forbidden declarations: []
+13941 distinct declarations in the two maps.
+Ericksen_Alternate/paper/Universal_Deformations.pdf 221 133 976 928 ['204'] ['204'] 1
+Ericksen_Alternate/Appendix_J.pdf 28 8 61 33 [] [] 0
+
+New Lean mathematics sources, successful exits and SHA-256
+ArcsApply  exit 0  2130efe54ce8611aad57fceb3c5846b8b2173bf95029f39893220795f5f1f916
+ArcsApprox  exit 0  b5c4c1a91f5270984d5d5d5db982d3437064bba9399ebb5696fb7fcc929fabf8
+ArcsComplete  exit 0  ec68221d145858683b74eeaa538609d302a9367347580688fb3485b21c7951e2
+ArcsData  exit 0  2f6e431c2407b2d842b4e02dca8a61e6daa2540ccd5b8ab3306407efa2696c05
+ArcsFinish  exit 0  ab4a243fde6dfc001b7f8a63b622936eadb84d4deaa4df8c19eb55e2c234af13
+ArcsFurther  exit 0  746e6b11c21f49cbfabf359ec493de7ebdf6512c5a500f496cfee10c47427aad
+ArcsJoin  exit 0  5ebc537de3228f9a4fd7c244ae38aa89fc0a90ee976cdf21b85903fb84f7b65b
+ArcsLift  exit 0  241b5a25882ddbf39dd20bbd0f17011296a57398012f82ecd431e2e427f21076
+ArcsLight13  exit 0  814f885cee6be9278df0b9f6c5f942c9354d9e3d79782be21893436acab679cb
+ArcsLight24  exit 0  6ebde68b5a7ec249485396dd98260522fef710b7a9a65d2e85efa3768aacb2a4
+ArcsLight41  exit 0  eb4beab556d4ea146abb9c43fd98d39000630ab53d115874953aa089f8c1c7de
+ArcsLight44  exit 0  497fbb0e2e02d1b2e4fd3ca4a8031d0e81682ef5b976adce26a16cfce437b7ee
+ArcsMask  exit 0  254128deff58c9109e295c85e97f1356f3534234de2239f33f3462178ba8d766
+ArcsMid056_0  exit 0  40c242bbf0c4ef8fa0eaac56529ecdcf58bc6c3f5455343911f0b1efb4ee9980
+ArcsMid057_0  exit 0  a4c3b9c0b0bfc6bffe827a3d9372e082041e32a84adbfa07dcf878fcf7d970f6
+ArcsMid097_0  exit 0  e848efbdaac64c9d7f7b32750bf6499a87ee1229f723988b4fd019d84539dc61
+ArcsMid097_1  exit 0  46a27fe3dcac9c47c3ece0d036d5d9c65c33085d00bd5689417123e0429d5f2a
+ArcsMid097_2  exit 0  19d50db7524a66f7c9527f2b48fdaf91a0614391893ebe5025bbdfbb95dc52f8
+ArcsMid097_3  exit 0  575d68979bd278f05a78ba880e92573db240bdc2c57e34089db270d07c832d73
+ArcsMid097_4  exit 0  f8b27c386b5a85cfd63b0b1ed4758a3cfdea18483c01406216275def9ff9d959
+ArcsMid130_0  exit 0  06c167d568f9a57fe9e0ab1ab86fd125d84c4b49726f18a516d125b4e217f944
+ArcsMid130_1  exit 0  f0f3d1ee892d0403d5a0791e0a86bc15fde8d3c56de679f9102225b1a6131bc2
+ArcsMid130_2  exit 0  5c0a0636f05e431016b16c752d3ef8109567750ad3bd24a43dc27e0f5b976fed
+ArcsMid130_3  exit 0  b2f85ad88dd6613950b83f4a6d3d488fc6a2c081b86b57c971b5471cc17c200f
+ArcsMid130_4  exit 0  6f49063355c0b15dbe31b173b0d685de234619991de093e4af275579b8cba740
+ArcsMid178_0  exit 0  b73a90b44349a5b439898f3a10daea1e796fb30249f851807360fe47d29ae1ec
+ArcsMid178_1  exit 0  13f1295ac1a276944684965692636ebbf2fab4c4f40a40f2da9f9e5ee9aab7ae
+ArcsMid178_2  exit 0  e99d7f3ba0dcbafac2141238b10c69dcf2f0d83606171852259081b9f267cdea
+ArcsMid178_3  exit 0  31064715923566564dc16f037408bc5029ef0f66d2dd29020c2b10445086bddf
+ArcsMid178_4  exit 0  6e7f2da879a6a9e0ed115eb610b4e8806db311fb845454ff01b4b2f2fdb76080
+ArcsMid181_0  exit 0  17a9ed63c921e95a634b06d1b3ae550f29e16a79cb45977c88889a673abf7849
+ArcsMid181_1  exit 0  bafc7a89b49cc5f803ba1bf0e42cfbd37a8646b7a7c58d60fde94e6c0ba5ac03
+ArcsMid181_2  exit 0  23ef2a0ea76220d2284343bafea8904278944b6eb6ad6e6c2daf9db2c3a93166
+ArcsMid181_3  exit 0  29afeba87cc434099d623927d9c51b8b59398d297dc9bbf91de55bd703cf764e
+ArcsMid181_4  exit 0  4ed8e70a318a2d7161763c691442c400d951b0e1797dee7a5022cb02296330e6
+ArcsMid182_0  exit 0  3f5a10c2c4bbd5abc9fe46052461346a3464cd62629573c89d489dc354c85b91
+ArcsMid182_1  exit 0  c44df299d3db7e9dc84c5cfdda26e6ea07ced34e0deaf3f4263bf3ab832005bd
+ArcsMid182_2  exit 0  7900171c1d8e61556bfaba2157a745f60e0167159af140d0c6ee48804f7393e9
+ArcsMid182_3  exit 0  243f1fcd75203797d1be26f133e56067433b5e021cb99bc1bebee0f6dc87ea0b
+ArcsMid182_4  exit 0  b24f6dc55f1701f20d355adad4ce98b400c8dc4c6c70d15adae5c4acfaae6004
+ArcsMid592_0  exit 0  dbf9742ebf40f7daee2f9c37e90207a9fdad39cc06fc452f994e82d9d64348b0
+ArcsMid677_0  exit 0  1a0ab4e1bf31d85d2d4d339f274e3df44738a48abaf593470f653036b8f29518
+ArcsMid681_0  exit 0  0fe368f400b5a6f9f74708e1f0a40102b37b0d4d6532f65f5f039f909839fb97
+ArcsNext  exit 0  a4f74c4ce94adb56fd521b9fde8e3d225eda7d7aacf068bac8015b900def5190
+ArcsOrder  exit 0  96322c8468c526648854f5467de5e7c0f44009e2c5317caa5d72cb08f02e0da8
+ArcsPartition  exit 0  3a4e46ffc33ecafc49df2dc9e5b82ee4d49c7e1c002ed521893a999b34f2ea1c
+ArcsPaths  exit 0  392f0095f1f98ef94baa491ec36b40bc093037be9b12cb113176fe3b0822f65c
+ArcsPlane  exit 0  c462240fb9fa73526b8b6fc2ee86853ceb499e2ad161b6e2679eed9323039c8a
+ArcsPolarize  exit 0  e06d28b87a5b425b2e7c97a3ce6bcff83a25d28f0e140204dd74f80120bbf9a5
+ArcsProof156_0  exit 0  72c8106cd4629ea06aefa7a0192457d9e92016398cbe7f212992492a79e5445e
+ArcsProof156_1  exit 0  ce8833224d81cc2dc086c854b5e1ceba6022609f7cd19ede3702cd7b6719798b
+ArcsProof156_2  exit 0  7f722faac5899f29c4110178a8fa176f820b7e023f32b7a86d4578a4b1d0fbd0
+ArcsProof3_0  exit 0  518c22bc6e648f0ee6e77eae40d1bfcc920f1b8ce599a8570aa3c862f6c6030b
+ArcsProof3_1  exit 0  262da23aa3298dcf3780e9f31aeb92365db6824c903ba7427128296e02b99d0a
+ArcsProof3_2  exit 0  d6fcfaf82b65fd0fc542ab138db1b6576b7ffe3e981014ac867e3674432f3bab
+ArcsProofP0_0  exit 0  bf4bcf075308816e130a52e6a113c3ab82c865375ba77b21b78e51d8fd69618f
+ArcsProofP0_1  exit 0  b137ab7b7b0d39cb60242aee0bfb366a92280105592b31092e99bf3959a68d3e
+ArcsProofP0_2  exit 0  9490118761cf4413d5fa6dbfdab27a06556b7e01a65dc339d47a0b797101bc86
+ArcsProofP1_0  exit 0  e586b244602331c627a6d0aaf205aae9e6b8c81da9ed5712881953a48cb8ce7f
+ArcsProofP1_1  exit 0  7e7f8756d48050274cfdc5828b4efdbafa086d32a3e95e628757d66172db26fa
+ArcsProofP1_2  exit 0  a5fd1f56c03b439e53041f109d429d4591072443a59306d12a1a487d94f9fb29
+ArcsProofP2_0  exit 0  deaedd143bcb884282328c5d0c6d1a869bac5797fb15aea56a7c1b2705bc2739
+ArcsProofP2_1  exit 0  95ed7aa2ccd1ab5821ec644c6cc3d7de079004001913d92416d62ed74a3ce08d
+ArcsProofP2_2  exit 0  66d1b63280584b57b400b9baffb9c6e5066bb81ac31120b65f1291340285b540
+ArcsProofP3_0  exit 0  accd78ba1951c9be3f276606da9d91c97e4e3abdc2333e3599f9378e860c5904
+ArcsProofP3_1  exit 0  7a53ed5bfddc5130c78f628e30d68d57809a636f91f13a6ba91bcc5bc632ced2
+ArcsProofP3_2  exit 0  4e25d5c43898508be3399ef67d997bca08a47c7c356654ede0326f2998935944
+ArcsProofP4_0  exit 0  7c3bae410df85efbb8662f1913a9f3c8ac45fb18e6231878a050cb5bc5a81254
+ArcsProofP4_1  exit 0  74ecc732bec24a7eb3739645e65e457cfdeccfaba9fd14647cfb19905e40e7c9
+ArcsProofP4_2  exit 0  6e6fe9ff9bb5c0ecc6592a84d3dbea686b3058d605ba46b1df142dbcd6f09def
+ArcsProofP5_0  exit 0  330efba53941ea0540541128d19e4e080a10423c9943ddaa84e8232b95ff510d
+ArcsProofP5_1  exit 0  1447516961610122d0f658d652d6bac650bfb629cf30db0b16ea93a31fffb2b8
+ArcsProofP5_2  exit 0  6d2fc172fbb426abfbab19f7f11e9ce1e74b4d910549f04302de914c9ae0f0de
+ArcsProofP6_0  exit 0  bf35ea009157a36a9300626f8e8fa346efa7bd0d8aa5c37c6bf293ce621e1907
+ArcsProofP6_1  exit 0  a5e6f54504df6490090f092f3ead50ad3be78733cc1f785c662129870fb3229c
+ArcsProofP6_2  exit 0  8530ac3539b216414c535ceb042cb672cfc1bb14a81f50a7d1fd8811ebc74390
+ArcsProofR13  exit 0  1583fd786e21e007562799615edf2ce2d91519190addc9b17803b51dc18f1f60
+ArcsProofR24  exit 0  759d5db3d98121aedaf3b2ae1942d61887c7f2652ac40ffce6a345ce2afe0315
+ArcsProofR41  exit 0  0d1e7b1523ba8a86574d1cbb6635df90ea76682155a76ab4995b7b69d8a9e859
+ArcsProofR44  exit 0  af0f4b717df2b92058f64fbbd27409f857478576eab0bd1c8c42b1deb8210501
+ArcsProofS097_5  exit 0  2b98ab84d30a2664016cae27faa02a1acdf5dba235f83b48c91af6a7911ea54e
+ArcsProofS130_5  exit 0  0acc57b2339e4de8228b547376e9a5d0453782e4c4870f0ae52e21b6a9fe943e
+ArcsProofV181_0  exit 0  ff7de7f50048cfe0a7897bc66442f8e62a21a66bbb2b51a960326b5f56df0124
+ArcsProofV181_1  exit 0  8a2c93a63df8488a83124226c9c21419523a408b57c200282334a1bde24bd676
+ArcsProofV181_2  exit 0  45afb1fe0006ce0e89f9f1a29581e65a9f464070e0d1412b55f6dc867db331b5
+ArcsProofV181_3  exit 0  d28a5a39d820882505e75b0cefe4902485eddfeb39c6e6cfcfdb19d8ebf75d88
+ArcsProofV182_0  exit 0  b14e20bd5d015ad62557632b9c56e3df8b7019b030e59e1858b054f8864941ff
+ArcsProofV182_1  exit 0  ea5247457b5efa1830671c6c0f93870be81282b32fc518c397562435b9c1a511
+ArcsProofV182_2  exit 0  89b29a48bd6ef4fe80f0190dc989e98d863a53a56b2c35e4676d0db74b4dcc52
+ArcsProofV182_3  exit 0  c9bee4c9d4f0d76a57875f81c31a9739871f74c699ec19d69b520e0056c8b400
+ArcsRapid  exit 0  71c3dfd2f0046003f2b56e62ad7c5da87e1be0c2f33b0080ed12523450794c5f
+ArcsRecover181  exit 0  7ab8fdc2af531201939d9d9d26618807610dafe07b4fb202c7b1ddc03e06ff5f
+ArcsRecover182  exit 0  b0501b9063b30df8b3258ad611f70209338501a1874ab184965efdb979a17793
+ArcsResult  exit 0  84f639547569c46c7bd91c817f04d2cd76cdd5a6f1ba7cf7fffd877960d49fda
+ArcsRows  exit 0  b012b53d5415afefb590aec8b25f5c33928c2bd6e3fcc1bb20aabbfacfbe055f
+ArcsShort  exit 0  69cbcfa7dc0207772d02eb7c87f92bd3512af8a744bc1fc60de27cc49a52ce26
+ArcsTargets  exit 0  e35e0e255746a80766cafca022e6b30c9240fa36212a0d02c25adf03ed337f1b
+ArcsTree13  exit 0  c0dc711d93c645610f4ff492af70c96395bb4ffe13dbf5755b9e0cc056a65445
+ArcsTree130  exit 0  b55de4e8a9bc05ce01cf231fc835a08cf0a122214c2ce9eddb39d611cd296b90
+ArcsTree156  exit 0  ff404968ad75125503fce4b2f68cf65a3eecb55761bc47d464402c1a4e73a024
+ArcsTree178  exit 0  75fa80663397762ddcf9c232832467443c0538d007b71f862d7a5256d9b031c6
+ArcsTree181  exit 0  9fe80fbbf34ef1924b035ccfdb33220d29b8104a7838c5136b14a13732026822
+ArcsTree182  exit 0  7bdcf975786ba9b5045bd53078c43f9affbc75b8d19bccd251ab8a8147b075bb
+ArcsTree24  exit 0  f011e2715132ceebb17bf77e31381e4a3b84ea42ad1718ef76a1eeb7abfd4813
+ArcsTree41  exit 0  92aa9574ad1603b26a4e9e477b858f3335cf5bcb672d44f1b0524a9a6df31156
+ArcsTree44  exit 0  fae6d6fef9e0fce4852d927d81a1004b63573d8e16b41d2c2767158a632abee0
+ArcsTree52  exit 0  59630cdc54adcd34c49a86bc7342b6f36d54df36d76ba03d05a7e5971287d104
+ArcsTree55  exit 0  2655eb7b54347e6103d3fd64477f59080a88a335851fa12092dbe38a6353ec34
+ArcsTree56  exit 0  4f6d6236ef96d68cc03b08cb1052825f5f54de0ec2578af3d65ac4ea3b951b83
+ArcsTree57  exit 0  d8935d228c001ffe6ecb49f165ea6112d6fee662fdf963b2212b125ade0abed0
+ArcsTree592  exit 0  c60cb71f7fef65663b19cd5b015144df7af76c4a9d31e8e98e1230d3eeab7b5d
+ArcsTree677  exit 0  5114284a625d10416a8eac80a0d8956a84c5a6c3ad89db78d85c69343ecb2776
+ArcsTree681  exit 0  3bf61700284471f6468e8e3b9b71b7786ea841f479d6d1bee3744778e8f26f4d
+ArcsTree79  exit 0  3698bc41ff0b63f5f911eedd67e6ca8e58811b7f5c122f5931d5db3ce3ccee09
+ArcsTree97  exit 0  791f63589dd8127a9c7162cea47fb76794d15ee461cb5fbfbc0211e5d8df996a
+ArcsVerify  exit 0  28d0254f9e7b85f2262b5e3805186b187b58f7ddd239eb6132eabeb886e64e51
+ArcsView056_2  exit 0  0b8b8694444495fac69180b174f90cd3940a0e5000ca0ffe82f9f9e7ab28d4dc
+ArcsView056_3  exit 0  15a67b0de5eb3f337312fd73a72417d6ef078d805a55c8ed9714d81146f647d6
+ArcsView056_4  exit 0  04518a06f0d93835bd38cc43551b6b4367bdc5826502393f2ac390c04065cf2b
+ArcsView057_2  exit 0  0d7c336cdc7242f9fb385b8d18b0bbf429375f2198062753dec303915501a0a4
+ArcsView057_3  exit 0  eb7ae92f51c6cff692c937110949f5b1c34bf61e814954030f3597b9d2e4b424
+ArcsView057_4  exit 0  3d96e36db7038feacc6403c217acd4ae9ca58315c6fe106ee336d40ec8b22f3b
+ArcsView592_2  exit 0  aa436692a8b16001bdad608ab3577b059621b227e023ae9acdcc472c09fec707
+ArcsView592_3  exit 0  8e1b329b99f101eb3a690a17b6427e31736a7bc47817cbe1ab8f47a96daf5a87
+ArcsView592_4  exit 0  f61470733ea305533d94cd3dd8f6e39395c30d5f4b726bf919e5b80381c5db01
+ArcsView677_2  exit 0  fe805037b1023de50c792411cd7310deeaa58b5b6c086b12a87d2738da372c9a
+ArcsView677_3  exit 0  463006fab6d383602f53cf38a2afaad68ae9e8321befd2e8cd0c920f684e8031
+ArcsView677_4  exit 0  7f073607be453f66282b0449c18203f469b4b6c0de589ac3388841e712d87207
+ArcsView681_2  exit 0  bb62db76d479a233c10f326a2d5bd6b45be2500ceb59ce041097d249536d9efa
+ArcsView681_3  exit 0  195cf420a32f75d310ae1d9c4eab7fb66ab36ff54f0c6a79a686bcfb278e0b54
+ArcsView681_4  exit 0  126f02531095c10fa29b167d1b8d9425c6f7ac62a9c8a18ef2ac4c1a913727c7
+
+Supporting files, SHA-256
+9abf312c2c30721ef21a16ec6e09b0d8e0f5aa106da8783e5934b955611085ec  AppendixJ.lean
+b1c3f41c4aa8d8122cd20895cb10892fe7e3d6e978badbc2819f352ff5f8a804  check.sh
+fcd5260c57461d0a692463430510a2a851a4daaeea1a95adbcdaa0bfed0065dc  tests/Arcs.lean
+3861872546b1f19c914cdebe347376b6e78a036211f81b95e0181e3d1c5dc81e  tests/ReplayArcs.lean
+1962023c9b36869e9237243bc18d1f8f8610bf0107263f95cbd5fa4b6ffbae28  tests/check_axial.py
+f3b64bc111b14fe83f2356e8e8c67b9b434ade942dd6902640f82e54d38448f2  paper-map.tsv
+46e8a09f1fa4c70f0fdda30d642052a683ea49a11a9ff776facba8a9d4962e66  integration/paper-map.tsv
+4bf70a047e19414a5e1f308da7dfd9960ccfa8ca4fc4de96c5718c0b8de3a9e2  evidence/growth.tsv

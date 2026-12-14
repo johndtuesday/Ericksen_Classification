@@ -1,0 +1,90 @@
+Appendix J stage 17 verification record
+
+Lean 4.19.0 (commit 6caaee842e94)
+mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b
+
+The independent Appendix J project was restored from the Stage 16
+archive and built from source. The two full Stage 17 checks passed.
+The second rebuilt all 21 new modules after their compiled outputs
+were removed. Lake used local copies of the packages at the revisions
+in lake-manifest.json. The transcript below omits local package paths.
+
+Scope
+All 221 standalone mathematics modules are imported through AppendixJ.
+The ledger audit checks the 1,312 distinct declarations, including 949
+theorems, and traverses the union of their transitive dependencies.
+The only axioms found are propext, Classical.choice, and Quot.sound.
+Five additional examples in tests/Projection.lean check the exponent
+at infinity, the effect of allowing a pole, a repeated vertex, odd
+orientation, and a missing middle argument. The 74 generated examples
+check the layout of the external witnesses.
+
+The 149 integration theorems, 8,193 main theorems, and their sources
+are unchanged. No main or integration rebuild was run at this stage.
+See checks-stage-16.txt for the preceding integration check. The
+external certificate inputs and replay receipts are unchanged.
+
+Mathematical scope
+SliceFrames.bracket_trace constructs a trace on the normalized family
+given BracketProjection, the punctured cover and dual derivations, and
+regularity of the pushforward of extending top forms. Existence of
+suitable projection data and regularity under ramification remain open.
+SliceFrames.higher_invariants also uses the rank-two intersection laws
+when the spatial rank is two. These results do not discharge the full
+dimension premise in the classification.
+
+Second standalone check, bash -x check.sh
++ set -euo pipefail
+++ dirname check.sh
++ cd .
++ lake build AppendixJ AuditTools
+✔ [3267/3289] Built AppendixJ.VertexAverage
+✔ [3268/3289] Built AppendixJ.ScaleFaces
+✔ [3269/3289] Built AppendixJ.VertexOmission
+✔ [3270/3289] Built AppendixJ.ScaleCharts
+✔ [3271/3289] Built AppendixJ.LaurentSeparation
+✔ [3272/3289] Built AppendixJ.ChartWeights
+✔ [3273/3289] Built AppendixJ.ChartOrientation
+✔ [3274/3289] Built AppendixJ.LaurentCharts
+✔ [3275/3289] Built AppendixJ.ScaleDifferentials
+✔ [3276/3289] Built AppendixJ.ChartFaces
+✔ [3277/3289] Built AppendixJ.ChartDenominators
+✔ [3278/3289] Built AppendixJ.ChartVolume
+✔ [3279/3289] Built AppendixJ.ScalarCharts
+✔ [3280/3289] Built AppendixJ.ChartSampling
+✔ [3281/3289] Built AppendixJ.ProjectionTrace
+✔ [3282/3289] Built AppendixJ.ProjectionDirections
+✔ [3283/3289] Built AppendixJ.SliceCotangent
+✔ [3284/3289] Built AppendixJ.BracketOpen
+✔ [3285/3289] Built AppendixJ.BracketPoints
+✔ [3286/3289] Built AppendixJ.BracketLocality
+✔ [3287/3289] Built AppendixJ.BracketTrace
+Build completed successfully.
++ lake env lean tests/Audit.lean
+Audited 1312 distinct declarations, including 949 theorems. Transitive axiom union: [propext,
+ Quot.sound,
+ Classical.choice].
++ lake env lean tests/FreeMixing.lean
++ lake env lean tests/ConstantStates.lean
++ lake env lean tests/StationaryRays.lean
++ lake env lean tests/MovingCurve.lean
++ lake env lean tests/ScaleGeometry.lean
++ lake env lean tests/Coframe.lean
++ lake env lean tests/Slices.lean
++ lake env lean tests/Projective.lean
++ lake env lean tests/Residues.lean
++ lake env lean tests/Projection.lean
+'Ericksen.AppendixJ.SliceFrames.bracket_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.SliceFrames.higher_invariants' depends on axioms: [propext, Classical.choice, Quot.sound]
++ [[ -d ../verification/checks/cylinder-endpoints-E4 ]]
++ python3 tests/section_layouts.py
++ lake env lean --stdin
++ python3 size.py
+core_theorems	949
+integration_theorems	149
+core_declarations	1312
+integration_declarations	192
+core_lines	17161
+integration_lines	2460
+support_lines	438
+total_lines	20059

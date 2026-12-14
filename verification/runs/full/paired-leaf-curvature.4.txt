@@ -1,0 +1,2 @@
+PASS pointwise general xx and yy Ricci evolution differences, with arbitrary tangential H_i derivatives and Kxx/Kyy
+PASS shear-square tomography inverse

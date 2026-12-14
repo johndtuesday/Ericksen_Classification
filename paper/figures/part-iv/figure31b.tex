@@ -1,0 +1,89 @@
+\documentclass[border=3pt]{standalone}
+\input{common.tex}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\path[use as bounding box] (0,0) rectangle(15.6,8.03);
+\panel{.04}{7.80}{(b) Why stationarity up to scale selects a cylinder}
+\node[eq,anchor=west] at (.08,7.20) {With $\epsilon_2$ axial, flatness and force closure give $k_2=0$, $[\epsilon_0,\epsilon_1]=\ell(-k_1\epsilon_0+k_0\epsilon_1)$, and $[\epsilon_i,\epsilon_2]=0$.};
+\node[eq,anchor=west] at (.08,6.67) {For a real ray ($\ell>0$), in the reference metric: $r=(|k|\ell)^{-1}$, $n=\nabla r$, $\nabla_{e_\theta} n=e_\theta/r$, $\nabla_{\epsilon_2} n=0$, and $\nabla\epsilon_2=0$.};
+\draw[slate!50,line width=.5pt] (.05,6.35)--(15.55,6.35);
+\panel{.04}{6.04}{Cylindrical level surfaces}
+\panel{5.24}{6.04}{Planar mixing}
+\panel{10.05}{6.04}{State-space correspondence}
+% cylindrical geometry: isometric cross section and two directions of curvature
+\begin{scope}[shift={(2.53,4.12)}]
+\def\R{1.68}\def\H{2.30}
+\path[fill=teal!7] (-\R,0) arc[start angle=180,end angle=360,x radius=\R,y radius=.69] -- (\R,-\H) arc[start angle=0,end angle=-180,x radius=\R,y radius=.69] -- cycle;
+\path[fill=teal!3] (0,0) ellipse[x radius=\R,y radius=.69];
+\draw[faint,dashed] (-\R,-\H) arc[start angle=180,end angle=0,x radius=\R,y radius=.69];
+\draw[faint] (-\R,-\H) arc[start angle=180,end angle=360,x radius=\R,y radius=.69];
+\draw[faint] (-\R,0)--(-\R,-\H) (\R,0)--(\R,-\H);
+\draw[faint] (0,0) ellipse[x radius=\R,y radius=.69];
+\draw[teal!70,line width=.8pt] (0,0) ellipse(.84 and .345);
+\draw[teal!40,dashed] (-.84,0)--(-.84,-\H) (.84,0)--(.84,-\H);
+\draw[muted,dashed,line width=.65pt] (0,-\H-.2)--(0,1.0);
+\draw[arr,muted,line width=1.2pt] (0,.72)--(0,1.30) node[above,lbl] {$\epsilon_2$};
+\coordinate (P1) at ({.84*cos(-18)},{.345*sin(-18)});
+\coordinate (P2) at ({1.68*cos(-18)},{.69*sin(-18)});
+\draw[gold!75,line width=.8pt] (0,0)--(P2);
+\node[lbl,text=gold,anchor=north] at ($(0,0)!.47!(P1)$) {$r$};
+\node[lbl,text=gold,anchor=north] at ($(P1)!.55!(P2)$) {$r$};
+\fill[gold] (P1) circle(2.8pt);
+\fill[white] (P2) circle(2.9pt);\draw[gold,line width=1.3pt] (P2) circle(2.9pt);
+\draw[arr,teal,line width=1.5pt] ({\R*cos(-92)},{-1.19+.69*sin(-92)}) arc[start angle=-92,end angle=-30,x radius=\R,y radius=.69];
+\node[lbl,text=teal,anchor=west,align=left,fill=white] at (.14,-2.12) {$\kappa_\theta=1/(2r)$};
+\draw[arr,teal,line width=1.5pt] (-1.28,-1.64)--(-1.28,-.55);
+\node[lbl,text=teal,anchor=west] at (-1.18,-1.08) {$\kappa_z=0$};
+\end{scope}
+\node[sub] at (2.53,.80) {Level sets of $r$};
+% top-down view; two points with same angle, third at different azimuth
+\begin{scope}[shift={(7.30,3.55)}]
+\draw[slate,line width=.65pt] (0,0) circle(1.44);
+\draw[slate,line width=.65pt] (0,0) circle(.72);
+\draw[slate,dashed,line width=.55pt] (-1.50,0)--(2.02,0);
+\fill[ink] (0,0) circle(1.3pt);
+\draw[gold,line width=.85pt] (0,0)--(1.44,0);
+\foreach \r in {.72,1.44}{
+ \draw[arr,ink,line width=.95pt] (\r,0)--++({.63*cos(36)},{.63*sin(36)});
+ \draw[arr,blue,line width=.95pt] (\r,0)--++({.63*cos(126)},{.63*sin(126)});
+}
+\fill[gold] (.72,0) circle(2.5pt);\fill[white] (1.44,0) circle(2.5pt);\draw[gold,line width=1.15pt] (1.44,0) circle(2.5pt);
+\draw[gold,line width=.7pt] (1.44+.32,0) arc[start angle=0,end angle=36,radius=.32];
+\node[lbl,text=gold] at (1.83,-.18) {$\vartheta$};
+\node[lbl,anchor=west] at (1.94,.45) {$\epsilon_0$};
+\node[lbl,text=blue,anchor=west] at (1.04,.76) {$\epsilon_1$};
+\coordinate (P3) at ({1.44*cos(137)},{1.44*sin(137)});
+\draw[slate,dashed,line width=.55pt] (0,0)--(P3);
+\draw[arr,ink,line width=.95pt] (P3)--++({.63*cos(173)},{.63*sin(173)});
+\draw[arr,blue,line width=.95pt] (P3)--++({.63*cos(263)},{.63*sin(263)});
+\node[lbl,anchor=north] at (0,-1.58) {View down the fixed axis};
+\node[lbl,text=gold,anchor=north] at (0,-2.00) {Same mixing $\vartheta$ at $r$ and $2r$};
+\end{scope}
+\draw[slate!50,line width=.5pt] (9.91,.95)--(9.91,5.60);
+% state-space fan: scale-adapted drawing
+\begin{scope}[shift={(12.70,1.51)}]
+\coordinate (O) at (0,0);\coordinate (L) at (-2.45,3.43);\coordinate (R) at (2.45,3.43);
+\path[fill=gold!7] (O)--(L)--(R)--cycle;
+\draw[gold!40,line width=.6pt] (O)--(L) (O)--(R);
+\foreach \x in {-2.2,-1.5,-.8,0,.8,1.5,2.2}{\draw[gold!45,line width=.6pt] (O)--(\x,3.43);}
+\draw[gold,line width=1.25pt] (-1.88,2.63)--(1.88,2.63);
+\node[lbl,text=gold] at (0,3.82) {Local view of $\mathcal C_2\simeq\mathbb P^1(\mathbb C)$};
+\draw[gold,line width=.6pt] (-1.12,3.67)--(-1.46,2.63);
+\draw[cyl,line width=1.7pt] (O)--(.70,3.58);
+\coordinate (S1) at (.60,3.08);\coordinate (S2) at (.30,1.54);\coordinate (PS) at (.512,2.63);
+\fill[gold] (S1) circle(3pt);
+\fill[white] (S2) circle(2.9pt);\draw[gold,line width=1.25pt] (S2) circle(2.9pt);
+\fill[gold] (PS) circle(2pt);
+\node[lbl,text=gold,anchor=west,fill=white] at (.78,3.10) {$S(r)$};
+\node[lbl,text=gold,anchor=west,fill=white] at (.48,1.47) {$S(2r)$};
+\node[lbl,text=teal,anchor=east,fill=white] at (.33,2.45) {$[S]$};
+\draw[arr,gold,line width=1.1pt] (.39,2.00)--(.46,2.36);
+\node[lbl,text=gold,align=center,fill=white] at (1.34,.61) {One scale orbit};
+\fill[ink] (O) circle(1.4pt);
+\end{scope}
+\node[sub] at (12.72,.80) {Change $\vartheta$ to select a different ray.};
+\draw[slate!50,line width=.5pt] (.05,.50)--(15.55,.50);
+\node[eq,anchor=west] at (.08,.21) {$S(2r)=\delta_{1/2} S(r)$};
+\node[eq,anchor=east] at (15.50,.21) {Three choices of fixed axis $\Longrightarrow$ three projective cylinder lines.};
+\end{tikzpicture}
+\end{document}

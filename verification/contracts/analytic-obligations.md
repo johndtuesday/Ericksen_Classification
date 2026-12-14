@@ -1,0 +1,18 @@
+# Mathematical obligations beyond a replay
+
+| Branch | Proof statement or outside input | What a referee must establish |
+|---|---|---|
+| Variable invariants, B | Lemma B.18 invokes Morrey, Theorem 6.8.1 | Check proper ellipticity, weighted regularity, the pressure equation, the analytic inverse, and continuation across critical levels. |
+| Multiplicity, C | Proposition C.5 | The Cartesian two-jet calculation must yield the paired real curvature restrictions. Audit normal spacing, straight rulings, positivity, and rank changes. The parallel direction may be chosen in the repeated plane. |
+| Two and one twists, D–E | Propositions 13.1 and 14.1 | Paired surface equations assume an open twist pattern. The quotient Hessian is evaluated on a genuine common Killing field. |
+| Orthogonal net, F | Theorem 15.1 | The smaller patch-dependent cone must supply a fixed real Cartesian line. The auxiliary indefinite metric is an algebraic tool. Planar Euclidean integration completes this case. |
+| Fully twisting, G | G.1 and Theorem 16.2 | Derive the six first and two second derivatives that complete the nine brackets using both flatness systems, Jacobi, and closed work. Distinguish reconstruction from compatibility. Differentiate ambient identities before restriction. Prove flatness and path independence of the kernel transport on the actual patch. |
+| Killing pairs, H | Proposition 17.1 | Audit compactness of based germs, continuation collars, the scaled spiral limit with two derivatives, the first-exit argument, and nonlinear rigidity of a realized cylinder. In H.7.2, Theorem 16.1 bounds the projected compatible state before the rotational data are augmented. In H.9 inspect tangent injectivity after retaining both pitch variables and uniformity over axial labels. |
+| Scalar ellipticity, H | Gilbarg–Trudinger, Theorems 8.17 and 8.22 | Verify removal of the axis in the weak equation, dimension five, bounded measurable coefficients, uniform positive ellipticity, and scale-independent L² average. |
+| Proper homotheties, I | Lemma I.1, mixed spherical and paired-pole estimates | Scalar continuation uses an interval of analyticity. The physical patch need not cover a whole sphere. Audit based continuation, polar-cover uniformity, angular periods, and removability. |
+| Dimension bound, J | Theorems 16.1 and J.S1–J.S2 | Check ampleness from the finite bracket projection, invariant ranks and projective minimality, and the center obstruction on the complete moving curve. Relate the two Heisenberg minors and one good point per cylinder line to the ambient dimension. At contact verify the moving-angle local lemma, both endpoints and the fixed-angle collision. |
+| Classification | Theorem 10.1 and §19 | Necessity assembles the case tree on open patches. Sufficiency verifies equilibrium for arbitrary admissible energies. Local exactness does not give a global angular pressure on a multiply connected body. |
+
+Frobenius and Gauss–Codazzi are external background results. Section 2 credits Bai's prior classification, the similarities and scalar reductions related to it, and Kafadar's proved repeated-eigenvalue theorem. The route in Section 19 uses C.5, I.1, and G–I internally. The direct argument retains the audit obligations above.
+
+Section 2.1.3 uses the [Kafadar supplement](../../supplements/kafadar-finite-jets/README.md) to test the finite hypotheses in the printed proof outlines at a point. Its two Lemma 3 branches correspond to the same open-set question in Appendix E. The four witnesses explain why further compatibility is needed in D–F. The geometric obligations in those rows still concern a placement on an open neighborhood.

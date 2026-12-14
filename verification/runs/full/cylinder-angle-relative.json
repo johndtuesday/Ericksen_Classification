@@ -1,0 +1,39 @@
+{
+  "id": "cylinder-angle-relative",
+  "tier": "certificate",
+  "stages": [
+    {
+      "arguments": [
+        "replay.py"
+      ],
+      "returncode": 0,
+      "seconds": 37.996,
+      "stdout_sha256": "5a998e99d985130f0f442b4079da8a952f40f5b0d69b5fd7c0a1c7bcee9010cb",
+      "log": "cylinder-angle-relative.1.txt"
+    },
+    {
+      "arguments": [
+        "good_point.py"
+      ],
+      "returncode": 0,
+      "seconds": 2.61,
+      "stdout_sha256": "b89a6797c1e2c1ae2cbc7823c0f61dd5d576374d332368f6b8858ba7d6e8cb2b",
+      "log": "cylinder-angle-relative.2.txt"
+    }
+  ],
+  "status": "passed",
+  "input_group_sha256": "0ba4aa59816faa261af09b7248ee1ccd2cc116b87162a38060b41a058ce5d1cd",
+  "target": "\u00a7J.5 and J.S3, fixed-mixing normal equations and an ordinary point on every cylinder line",
+  "seconds": 40.615,
+  "environment": {
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "python-flint": "0.9.0",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "threadpoolctl": "3.6.0",
+    "python": "3.12.16",
+    "FLINT": "3.6.0"
+  },
+  "exit_code": 0
+}

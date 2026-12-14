@@ -1,0 +1,43 @@
+\documentclass[border=3pt]{standalone}
+\input{common.tex}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\path[use as bounding box] (0,0) rectangle (15.6,5.20);
+\panel{.04}{4.98}{(a) Fixed mixing: an isolated zero};
+\panel{7.90}{4.98}{(b) Free mixing: a second branch appears};
+% Same real slice in both panels. t is tangential, y is normal.
+\begin{scope}[shift={(3.81,2.50)},x=1.10cm,y=1.10cm]
+\draw[slate!45,line width=.6pt,arr] (-2.33,0)--(2.45,0) node[right,lbl] {$t$};
+\draw[slate!45,line width=.6pt,arr] (0,-1.36)--(0,1.43) node[above,lbl] {$y$};
+% reference line and second branch, muted: show exactly what fixing t misses
+\draw[cyl,line width=1.25pt] (-2.24,0)--(2.24,0);
+\draw[rust!35,line width=1.1pt,dashed] (-1.25,-1.25)--(1.25,1.25);
+\draw[blue,line width=2.0pt] (0,-1.20)--(0,1.33);
+\fill[white] (0,0) circle(3.4pt);\draw[blue,line width=1.6pt] (0,0) circle(3.4pt);
+\node[lbl,text=blue,anchor=west,fill=white] at (.19,1.03) {$t=0$};
+\node[lbl,text=gold,anchor=west,fill=white] at (.86,-.24) {$y=0$};
+\node[lbl,text=blue,anchor=east,align=right] (fixed) at (-.40,.52) {Only the marked\\point is seen};
+\draw[blue,line width=.65pt] (fixed.south east)--(-.09,.09);
+\end{scope}
+\node[eq] at (3.81,.73) {$R(0,y)=y^2$};
+\node[sub] at (3.81,.27) {The fixed section has a single point (a double zero).};
+\draw[slate!55,line width=.55pt] (7.73,.20)--(7.73,4.57);
+\begin{scope}[shift={(11.69,2.50)},x=1.10cm,y=1.10cm]
+\draw[slate!45,line width=.6pt,arr] (-2.33,0)--(2.45,0) node[right,lbl] {$t$};
+\draw[slate!45,line width=.6pt,arr] (0,-1.36)--(0,1.43) node[above,lbl] {$y$};
+\draw[cyl,line width=1.25pt] (-2.24,0)--(2.24,0);
+\draw[candidate,line width=1.55pt] (-1.25,-1.25)--(1.25,1.25);
+\coordinate (p) at (.93,.93);
+\draw[slate,dotted,line width=.65pt] (p)--(.93,0);
+\draw[arr,rust,line width=.9pt] (.93,0)--(p);
+\fill[rust] (p) circle(2.6pt);
+\fill[ink] (0,0) circle(2.1pt);
+\node[lbl,text=rust,anchor=west,fill=white] at (1.13,.85) {$y=t$};
+\node[lbl,text=gold,anchor=west,fill=white] at (1.16,-.22) {$y=0$};
+\node[lbl,text=rust,anchor=east,align=right] at (-.60,.85) {Departure\\from the line};
+\draw[rust,line width=.65pt] (-.62,.60)--(.86,.91);
+\end{scope}
+\node[eq] at (11.69,.73) {$R(t,y)=y(y-t)=y^2-ty$};
+\node[sub] at (11.69,.27) {$-ty$ is linear in the normal variable $y$ when $t$ is free.};
+\end{tikzpicture}
+\end{document}

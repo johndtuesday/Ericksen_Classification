@@ -1,0 +1,12 @@
+$ make check
+python3 verification/render_tables.py --check
+python3 paper/check.py
+Italic statement openings verified at 55 distinct theorem, lemma, proposition and corollary destinations.
+222 pages, 15 guides, 397 labels, 918 internal links, 9430 main declarations, 22341 Appendix J declarations and 312 integration declarations verified.
+python3 verification/check_release.py
+Verified 34 contracts, 32 input groups, all stage logs and 2572 Lean source hashes.
+python3 lean/scripts/check_sources.py
+2571 production modules plus the umbrella; 913 removed module paths absent; 9430 unique mapped declarations; graph closed and acyclic.
+
+$ python3 supplements/manuscript-lean/evidence.py --check
+64 essays, 349 readings, 330 distinct declarations in 241 files

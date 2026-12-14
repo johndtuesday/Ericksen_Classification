@@ -1,0 +1,10 @@
+\begin{figure}[tb]\recordfloat{fig:piola}\centering\small
+\begin{tikzpicture}[>=Stealth,font=\small]
+\node[text=water] at (0,0){\textbf{Material description}};\node[text=clay] at (8,0){\textbf{Current description}};
+\foreach \y/\lft/\rgt/\op in {-.65/{\U}/{\boldsymbol u}/{\F},-1.35/{\N\,\dd A}/{\nn\,\dd a}/{\cof\F}}{
+\node (l) at (0,\y){$\lft$};\node (r) at (8,\y){$\rgt$};\draw[->,water,thick](1.2,\y)--node[above]{$\op$}(6.8,\y);}
+\node at (0,-2.1){$\bchi^*\boldsymbol\alpha$};\node at (8,-2.1){$\boldsymbol\alpha$};\draw[<-,clay,thick](1.2,-2.1)--node[above]{$\F^T$ on dual components}(6.8,-2.1);
+\node at (0,-2.85){$\nom\N\,\dd A$};\node at (8,-2.85){$(\bsigma\circ\bchi)\nn\,\dd a$};\draw[clay,thick](1.2,-2.85)--node[above]{same spatial contact force}(6.8,-2.85);
+\end{tikzpicture}\par\smallskip
+\caption{Read the first two rows with a material edge and a material face in hand.  The third reads work on the edge backward.  In the last row both expressions give a spatial vector; what changes is the area used to report traction.  For a flux density the invariant scalar is instead the flux through the face, giving the factor $J^{-1}$ in \eqref{eq:vector-piola}.
+}\label{fig:piola}\figmark{fig:piola}{finish}\end{figure}

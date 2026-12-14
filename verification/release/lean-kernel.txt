@@ -1,0 +1,9 @@
+No retired module or designated legacy declaration is loaded.
+Audited 9430 distinct declarations. Transitive axiom union: [propext, Quot.sound, Classical.choice].
+'Ericksen.Variable.finite_incompressible_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.Variable.incompressible_iff_listed_of_interior_and_dimension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Ericksen.Variable.finite_universal_of_listed_germ' depends on axioms: [propext, Classical.choice, Quot.sound]
+Correctly rejected: Unapproved axiom unexpectedControlAxiom
+Correctly rejected: Missing declaration MissingConditionalControl.theorem

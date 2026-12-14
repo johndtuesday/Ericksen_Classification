@@ -1,0 +1,5 @@
+Translation: the quadratic pressure coefficient has the stated derivative form
+Both algebraic signs have a nonzero leading curl coefficient
+The speed-ratio derivative and the Hamiltonian lift have the claimed scale
+Cylinder: both conservative forces, zero longitudinal slopes, and spectral-limit blow-up
+The normalized semialgebraic boundary test equals the signed radial speed derivative

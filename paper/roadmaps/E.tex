@@ -1,0 +1,37 @@
+\begin{tikzpicture}[x=1cm,y=1cm]
+\coordinate (r0c0x) at (0,0);
+\node[road box,anchor=north,text width=14.9cm] (r0c0) at (0,0) {{\bfseries Exactly one nonzero principal twist}\\[-.6pt]Two principal perpendicular plane fields integrate.};
+\node[fit=(r0c0),inner sep=0pt] (floor0) {};
+\coordinate (r1c0x) at (0,0);
+\node[road box,anchor=north,text width=14.9cm] (r1c0) at ([yshift=-12pt]floor0.south -| r1c0x) {{\bfseries Reuse the shared leaf chart}\\[-.6pt]Set $U=0$ and retain the nonzero shear from $q=Q_x$.};
+\node[fit=(r1c0),inner sep=0pt] (floor1) {};
+\draw[road arrow] (r0c0.south) -- (r1c0.north);
+\coordinate (r2c0x) at (0,0);
+\node[road box,anchor=north,text width=14.9cm] (r2c0) at ([yshift=-12pt]floor1.south -| r2c0x) {{\bfseries Constant shear reading}\\[-.6pt]The reduced equations make $G=B^4q$ constant and $B_y=0$.};
+\node[fit=(r2c0),inner sep=0pt] (floor2) {};
+\draw[road arrow] (r1c0.south) -- (r2c0.north);
+\coordinate (r3c0x) at (0,0);
+\node[road box,anchor=north,text width=14.9cm] (r3c0) at ([yshift=-12pt]floor2.south -| r3c0x) {{\bfseries Transverse lapse control}\\[-.6pt]The paired normal-curvature equations force $N_y=0$.};
+\node[fit=(r3c0),inner sep=0pt] (floor3) {};
+\draw[road arrow] (r2c0.south) -- (r3c0.north);
+\coordinate (r4c0x) at (0,0);
+\node[road box,anchor=north,text width=14.9cm] (r4c0) at ([yshift=-12pt]floor3.south -| r4c0x) {{\bfseries Common leafwise Killing field}\\[-.6pt]$NAB=1$ now gives $A_y=0$. Both induced leaf metrics are invariant under $\partial_y$.};
+\node[fit=(r4c0),inner sep=0pt] (floor4) {};
+\draw[road arrow] (r3c0.south) -- (r4c0.north);
+\coordinate (r5c0x) at (0,0);
+\node[road box,anchor=north,text width=14.9cm] (r5c0) at ([yshift=-12pt]floor4.south -| r5c0x) {{\bfseries Common Euclidean Killing field}\\[-.6pt]Now $Y=\partial_y$ preserves both full metrics.};
+\node[fit=(r5c0),inner sep=0pt] (floor5) {};
+\draw[road arrow] (r4c0.south) -- (r5c0.north);
+\coordinate (r6c0x) at (0,0);
+\node[road box,anchor=north,text width=14.9cm] (r6c0) at ([yshift=-12pt]floor5.south -| r6c0x) {{\bfseries Paired orbit-length Hessians}\\[-.6pt]Use each quotient metric to differentiate the length of the same orbit transversely.};
+\node[fit=(r6c0),inner sep=0pt] (floor6) {};
+\draw[road arrow] (r5c0.south) -- (r6c0.north);
+\coordinate (r7c0x) at (0,0);
+\node[road box,anchor=north,text width=14.9cm] (r7c0) at ([yshift=-12pt]floor6.south -| r7c0x) {{\bfseries Incompatible Euclidean orbit geometry}\\[-.6pt]The two screw-length identities contradict persistence of the last shear.};
+\node[fit=(r7c0),inner sep=0pt] (floor7) {};
+\draw[road arrow] (r6c0.south) -- (r7c0.north);
+\coordinate (r8c0x) at (0,0);
+\node[road return,anchor=north,text width=14.9cm] (r8c0) at ([yshift=-12pt]floor7.south -| r8c0x) {{\bfseries Case 2.2 excluded}\\[-.6pt]Exactly one nonzero twist cannot persist on a real open patch.};
+\node[fit=(r8c0),inner sep=0pt] (floor8) {};
+\draw[road arrow] (r7c0.south) -- (r8c0.north);
+\end{tikzpicture}

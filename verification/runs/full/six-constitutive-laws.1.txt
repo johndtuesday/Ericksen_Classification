@@ -1,0 +1,3 @@
+Nanson identity: all three polynomial components vanish.
+Principal twist: all scale-derivative terms cancel in the pulled-back three-form.
+Six stress pairs and six force rows: all coefficients agree by exact differentiation.

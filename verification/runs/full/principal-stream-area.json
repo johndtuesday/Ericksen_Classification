@@ -1,0 +1,39 @@
+{
+  "id": "principal-stream-area",
+  "tier": "smoke",
+  "stages": [
+    {
+      "arguments": [
+        "check_stream.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.711,
+      "stdout_sha256": "3e4db66a2ae900526d2f64951b85f3d498f0036f4a98fa97259eaf039787edcb",
+      "log": "principal-stream-area.1.txt"
+    },
+    {
+      "arguments": [
+        "check_pressure.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.564,
+      "stdout_sha256": "a8a9aa9f8a1befbbab357501efc15bce95854189492cc8d0d4a39aa0bb03d3ef",
+      "log": "principal-stream-area.2.txt"
+    }
+  ],
+  "status": "passed",
+  "input_group_sha256": "4a2cae69b3bce14e3294a1b887bf16f8618e818f4a62bfcda19c7a58b33bfa9d",
+  "target": "\u00a717.2.3 and H, director pressure work",
+  "seconds": 1.276,
+  "environment": {
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "python-flint": "0.9.0",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "threadpoolctl": "3.6.0",
+    "python": "3.12.16",
+    "FLINT": "3.6.0"
+  },
+  "exit_code": 0
+}

@@ -1,0 +1,145 @@
+Appendix J stage 21 verification record
+
+Lean 4.19.0 (commit 6caaee842e94)
+mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b
+
+The standalone project was restored from the Stage 20 source package.
+Two runs in separate build directories each rebuilt all 32 new
+mathematics modules. The test and audit transcripts agree. Lake
+used local copies of the pinned dependencies. The transcript below
+omits the local package paths.
+
+Scope
+The umbrella imports all 329 standalone mathematics modules.
+The ledger checks 1,787 distinct declarations, including 1,308
+theorems, and traverses the union of their transitive dependencies.
+The only axioms found are propext, Classical.choice, and Quot.sound.
+Five examples in tests/Labels.lean cover center reversal, the endpoint
+at infinity, reciprocal exchange, an ordinary conic and cubic, and
+equality of the generated subalgebras. Ten additional axiom reports
+cover the new results. The 74 generated examples check the layout
+of the external witnesses.
+
+The 149 integration theorems, 8,193 main theorems, and their sources
+are unchanged. No main or integration rebuild was run at this stage.
+See checks-stage-16.txt for the previous integration check and
+checks-stage-20.txt for the previous standalone check. The external
+certificate inputs and replay receipts are unchanged.
+
+Mathematical scope
+LabelFrame.change_range proves preservation of the generated algebra
+under the two transpositions. Independent sign choices give the center
+bound from one ordered pair of roots. PolynomialFamily.ordered_incidence
+forces a cylinder on an oversized component with the stated family,
+circuit, and minor data. A finite chart and the independent angle cut
+supply separation for the relative test. With the local rows and lifts,
+PolynomialFamily.dimension_from_rows bounds the component. The theorem
+cone_dimension_from_rows gives the same bound on the full quotient
+assuming ComponentRows on each putative oversized minimal prime.
+The classification ring still needs this instantiation. No numerical
+certificate is treated as a Lean proof of its polynomial identities.
+
+Standalone check, bash -x check.sh
++ set -euo pipefail
+++ dirname check.sh
++ cd .
++ lake build AppendixJ AuditTools
+✔ [3364/3397] Built AppendixJ.LabelJet
+✔ [3365/3397] Built AppendixJ.OrdinaryPlane
+✔ [3366/3397] Built AppendixJ.IndependentCut
+✔ [3367/3397] Built AppendixJ.PlanarJet2
+✔ [3368/3397] Built AppendixJ.PlanarJet1
+✔ [3369/3397] Built AppendixJ.PlanarJet0
+✔ [3370/3397] Built AppendixJ.ReverseJet2
+✔ [3371/3397] Built AppendixJ.ReverseJet1
+✔ [3372/3397] Built AppendixJ.LabelFrame
+✔ [3373/3397] Built AppendixJ.ChartRows
+✔ [3374/3397] Built AppendixJ.ReverseJet0
+✔ [3375/3397] Built AppendixJ.LabelSymbol
+✔ [3376/3397] Built AppendixJ.LabelChange
+✔ [3377/3397] Built AppendixJ.LabelRegular
+✔ [3378/3397] Built AppendixJ.SecondReadings
+✔ [3379/3397] Built AppendixJ.LabelGeneration
+✔ [3380/3397] Built AppendixJ.LabelOrbit
+✔ [3381/3397] Built AppendixJ.ComponentLabels
+✔ [3382/3397] Built AppendixJ.CenterReversal
+✔ [3383/3397] Built AppendixJ.CylinderLabels
+✔ [3384/3397] Built AppendixJ.LabelSigns
+✔ [3385/3397] Built AppendixJ.SignJet2
+✔ [3386/3397] Built AppendixJ.SignJet1
+✔ [3387/3397] Built AppendixJ.SignJet0
+✔ [3388/3397] Built AppendixJ.MixingChart
+✔ [3389/3397] Built AppendixJ.SignedFrame
+✔ [3390/3397] Built AppendixJ.ChartSpectrum
+✔ [3391/3397] Built AppendixJ.RootChoice
+✔ [3392/3397] Built AppendixJ.OrderedMinor
+✔ [3393/3397] Built AppendixJ.LabelIncidence
+✔ [3394/3397] Built AppendixJ.MinimalComponents
+✔ [3395/3397] Built AppendixJ.ConeFromRows
+✔ [3396/3397] Built AppendixJ
+Build completed successfully.
++ lake env lean tests/Audit.lean
+Audited 1787 distinct declarations, including 1308 theorems. Transitive axiom union: [propext,
+ Quot.sound,
+ Classical.choice].
++ lake env lean tests/FreeMixing.lean
++ lake env lean tests/ConstantStates.lean
++ lake env lean tests/StationaryRays.lean
++ lake env lean tests/MovingCurve.lean
++ lake env lean tests/ScaleGeometry.lean
++ lake env lean tests/Coframe.lean
++ lake env lean tests/Slices.lean
++ lake env lean tests/Projective.lean
++ lake env lean tests/Residues.lean
++ lake env lean tests/Projection.lean
+'Ericksen.AppendixJ.SliceFrames.bracket_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.SliceFrames.higher_invariants' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lake env lean tests/ProjectionMap.lean
+'Ericksen.AppendixJ.finite_bracket_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.FiniteBracketMap.scalar_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.SliceFrames.overlap_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.PolePlan.iff_duality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.SliceFrames.trace_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.TraceReduction.invariants' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lake env lean tests/Ramification.lean
+'Ericksen.AppendixJ.branch_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.wedge_regularity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.wedgeCoefficient_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.TraceReduction.all_pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.SliceFrames.scale_trace_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.SliceFrames.state_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.SliceFrames.cylinder_from_intersection' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lake env lean tests/Family.lean
+'Ericksen.AppendixJ.GridBound.no_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.flag_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.SliceFrames.moving_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.SliceFrames.higher_laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.GradedCone.family_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.PolynomialFamily.alternatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.PolynomialFamily.unique_projective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.PolynomialFamily.minimal_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.PolynomialFamily.cylinder_incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.PolynomialFamily.dimension_from_charts' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lake env lean tests/Labels.lean
+'Ericksen.AppendixJ.LabelFrame.dq_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.LabelFrame.change_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.LabelFrame.choose_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.LabelFrame.decreasing_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.LabelFrame.choose_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.independent_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.ChartRows.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.PolynomialFamily.ordered_incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.PolynomialFamily.dimension_from_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.cone_dimension_from_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
++ [[ -d ../verification/checks/cylinder-endpoints-E4 ]]
++ python3 tests/section_layouts.py
++ lake env lean --stdin
++ python3 size.py
+core_theorems	1308
+integration_theorems	149
+core_declarations	1787
+integration_declarations	192
+core_lines	23767
+integration_lines	2460
+support_lines	618
+total_lines	26845

@@ -1,0 +1,2 @@
+Both constant-norm trace identities checked for constant radial scale.
+Angular pressure and both real leading trace coefficients checked.

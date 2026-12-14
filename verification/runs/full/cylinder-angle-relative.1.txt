@@ -1,0 +1,24 @@
+derive.py passed
+mixing_cut.py passed
+cubic_audit.py passed
+seed length 52
+All 214 ambient Taylor expansions ready
+all linear terms verified
+all restricted quadratics verified
+cubic normal values reconstructed
+full-space quadratic rank at least 18
+All 214 paired row identities verified. Rank 18
+verify_forms.py passed
+Full four-variable quadratic and cubic agree modulo y^2-Mw^2.
+Resultant, discriminant, two exceptional factors, complete pivot lists and 38-angle bound verified.
+Unique progression collision, global rational parametrization of E3, irreducibility and both quartic witnesses verified.
+quartic_controls.py passed
+sample 4 7 430 k 674 constant basis 74 nonzero quartics 0 shortest support None
+sample 4 7 430 k 674 mult first basis 93 nonzero quartics 35 shortest support 41
+sample 4 7 430 k 674 mult last basis 93 nonzero quartics 16 shortest support 41
+sample 4 9 196 k 133 constant basis 74 nonzero quartics 0 shortest support None
+sample 4 9 196 k 133 mult first basis 93 nonzero quartics 35 shortest support 41
+sample 4 9 196 k 133 mult last basis 93 nonzero quartics 16 shortest support 41
+d=(4,1,7) a=430 mod 1009; 214 ambient equations; 8 linear pivots; local Hilbert counts [1, 7, 10, 4, 0]
+d=(4,1,9) a=196 mod 1009; 214 ambient equations; 8 linear pivots; local Hilbert counts [1, 7, 10, 4, 0]
+Complete replay passed.

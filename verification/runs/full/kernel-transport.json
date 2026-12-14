@@ -1,0 +1,39 @@
+{
+  "id": "kernel-transport",
+  "tier": "smoke",
+  "stages": [
+    {
+      "arguments": [
+        "unified/rank_incidence.py"
+      ],
+      "returncode": 0,
+      "seconds": 3.573,
+      "stdout_sha256": "2833c12ab6fd1582ecdbf497fd9168731547e19e48b86ced8d3eee489adba495",
+      "log": "kernel-transport.1.txt"
+    },
+    {
+      "arguments": [
+        "unified/geometry_check.py"
+      ],
+      "returncode": 0,
+      "seconds": 1.016,
+      "stdout_sha256": "626f522e09402186605bc2bbe194e69ab715578021669eae49e4cbd276138e30",
+      "log": "kernel-transport.2.txt"
+    }
+  ],
+  "status": "passed",
+  "input_group_sha256": "2d2a80c5c3a948ff3bc477d25cfe39de929b69272b522cb1d46e015a7c6cd0f5",
+  "target": "Lemma G.1 and Theorem 16.2, transport of the kernel",
+  "seconds": 4.596,
+  "environment": {
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "python-flint": "0.9.0",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "threadpoolctl": "3.6.0",
+    "python": "3.12.16",
+    "FLINT": "3.6.0"
+  },
+  "exit_code": 0
+}

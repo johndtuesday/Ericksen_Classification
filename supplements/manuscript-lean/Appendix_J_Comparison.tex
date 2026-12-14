@@ -1,0 +1,595 @@
+\input{format}
+\newcommand{\vol}{II -- The dimension proof}
+\newcommand{\shortvol}{II -- Appendix J}
+\hypersetup{pdftitle={The dimension proof | Reading Appendix J with Lean}}
+\begin{document}
+\studytop{A cylinder on every\\oversized component}{Reading Appendix J with Lean}{What would prevent a four-dimensional family of frames from passing through one of the classical cylindrical deformations? Before trying to answer this question one must earn the right to ask it. A component might conceivably avoid every cylinder. Much of the work of Appendix J is devoted to making that escape impossible.}
+\begin{center}
+\begin{tikzpicture}[node distance=9mm]
+\node[nodebox,text width=89mm] (a) {A prime component of dimension at least four\\Choose a smallest invariant family off the vertex.};
+\node[nodebox,below left=9mm and -23mm of a,text width=37mm] (b) {Constant frame\\small tangent space};
+\node[nodebox,below=9mm of a,text width=34mm] (c) {Stationary ray\\cylindrical state};
+\node[nodebox,below right=9mm and -23mm of a,text width=37mm] (d) {Moving family\\no common center};
+\node[nodebox,below=8mm of c,text width=100mm] (e) {Local test with angle free, or an isolated fixed section\\No such component passes through this state.};
+\foreach \n in {b,c,d}{\draw[jump](a.south)--(\n.north);}
+\draw[jump](c)--(e);
+\end{tikzpicture}
+\end{center}
+The most instructive differences occur between the two lines of this diagram. An integral of curvature becomes a coefficient extracted after a field trace. Two exact sequences become an inequality for a function on the integer quadrant. At the last collision a different choice of quartic changes which exceptional spectra have to be considered.
+
+The companion on classification explains why a bound on this complex set controls a real deformation. Here we work in the opposite direction, from the algebra required by that argument to the tests that supply it.
+\versionnote
+\contentspage
+\smallskip
+\refline{Start at J17 for a common degree obstruction or J27 for different polynomial witnesses. J05 and J12 give companion interpretations. Each header gives printed manuscript pages. Lean modules are followed by a source line. Main, J, and Joint refer to \path{lean/Ericksen}, \path{lean-appendix-j/AppendixJ}, and \path{lean-appendix-j/integration}. See \path{sources.md} for every linked declaration.}
+\par\vspace{6pt}{\sffamily\bfseries\color{ink}Find an essay by comparison type\par}\vspace{2pt}
+\begingroup\linespread{1}\fontsize{9.5}{11.1}\selectfont\setlength{\parskip}{1.4pt}
+\comparisonindex\endgroup
+\study{J01}{Which dimension is needed?}{J.S1, pp. 175, 202}{Statement and scope}
+\comparison{Scope}{The paper uses the reduced cone. Lean bounds the original quotient ring. Passing to the reduction gives the same bound.}{The joint proof supplies the ordered input and also covers arbitrary labels at positive simple spectrum.}
+Fix a positive simple triple of squared stretches $d$. An ordered orthonormal material frame has nine bracket components $b$, six further readings $q$ among their first derivatives, and two readings $\tau$ among the derivatives of $q$. For this study $S=(x,q,t)=(b,q,\tau)$, as in Appendix J. A change of length gives the action
+\[
+ (x,q,t)\longmapsto (c x,c^2q,c^3t),\qquad
+ E(S)=(x,2q,3t).
+\]
+The spatial evolution fields $F_i$, numbered from zero, raise weight by one. Both curvature systems, closedness of two force rows, Jacobi, and their required consequences constrain $S$. Thus seventeen is the dimension of the ambient space. The issue is the dimension after imposing the equations.
+
+\lead{Three rings.} Write $A=\C[S_0,\ldots,S_{16}]$ and $I$ for the paper ideal in the integration project. The manuscript uses the reduced cone. Lean proves
+\[
+             \operatorname{trdeg}_{\C}(A/I)\leq 3 .
+\]
+One can pass to $A/\sqrt I$, or to a prime quotient over $I$. Nilpotents cannot hide an additional algebraically independent tuple. A polynomial relation modulo the nilradical yields a power of that relation before reduction. On finite type domains, dimension and transcendence degree agree.
+
+\lead{Two orders of the spectrum.} The main classification sorts the eigenvalues. Its imported proposition therefore has an order hypothesis and a volume normalization. The integration proof also gives the bound for any labeling, using positivity and injectivity of $d$. Normalizing to $(d_0/d_1,1,d_2/d_1)$ merely changes the unit of the second ruler. Product one is unnecessary for this algebraic assertion.
+
+The test is required for the full ideal. Even perfect control on a dense open part of a chosen component would say nothing about a different component entirely confined to an exceptional chart.
+\bridge{The dimension input is supplied in the original ring. The marked regularity assumption in the other volume enters later, in a different branch of the classification.}
+\sources{PaperDimension:paper_dimension AnyLabels:dimension_any_labels PaperClassification:ordered_spectral_dimension PaperDimension:paper_krull_dimension}
+
+\study{J02}{How to choose a smallest family}{J.1.2--3, pp. 176--177}{Geometric construction}
+\comparison{Translation}{Choosing a smallest invariant family reverses inclusion when expressed through its vanishing ideal.}{Lean selects the family off the vertex and proves the rank properties there. The ambient component may be singular.}
+Let $X$ be a hypothetical large irreducible component. Think first of differential ideals. A spatial derivative of an equation of $X$ must vanish on $X$. In characteristic zero the differential structure passes to the reduced algebra and to its minimal primes. One way to see the latter assertion is to localize the reduced algebra at such a prime. Its image is zero there, and derivations extend to localizations.
+
+An ascending chain of invariant ideals stabilizes. Choose one maximal subject to including the component equations and retaining a nonzero common zero. This last requirement is indispensable. Without it the vertex could end the search. Radicalization and passage to a component meeting the puncture give no larger admissible ideal. Thus the chosen ideal is prime. Its variety $Z$ is contained in $X$, though $Z$ can be much smaller.
+
+\lead{Why ranks become constant.} Write a column of polynomials as $u$ and suppose $\delta u=Au$. If $u$ vanishes somewhere off the vertex, adjoining all its entries gives another admissible ideal. They must already vanish identically. For minors the same mechanism works with exterior powers. Differentiating a determinant replaces one row or column at a time, and the resulting minors still lie in the rank-drop ideal.
+
+Apply this reasoning to the Jacobian of the equations, the spatial columns, and the columns augmented by Euler. For the first, differentiate $\delta f$ and subtract the derivative of the coefficients of $\delta$. For the other two, the bracket equations and $[E,F_i]=F_i$ give the closed systems. Constant Jacobian rank agrees with the generic rank, so the puncture is smooth. The projective base $T$ has dimension $m=\dim Z-1$.
+
+\lead{A distinction to keep.} Smoothness here concerns the selected family. Later we deliberately differentiate equations in the entire ambient space at a point where the original component could be singular.
+\bridge{Maximality of a stable ideal is the order-reversing counterpart of minimality of the geometric family. It makes the rank argument work without choosing a globally nonzero minor.}
+\sources{MinimalPuncture:PreservesEquations.select PunctureRanks:rank_constant PunctureJacobian:jacobian_rank MinimalPuncture:prime PunctureJacobian:jacobian_ideals}
+
+\study{J03}{Where the scale lives}{G.S1 and J.1.2, pp. 115--117, 176}{Construction of the charts}
+\comparison{Translation}{The paper's scale charts become normalized bracket readings and a finite extension of function fields.}{Lean establishes the projection data used in both the trace and growth arguments.}
+Take a bracket $\ell$ that does not vanish. On its chart a point is specified by
+\[
+     \ell,\qquad (x/\ell,q/\ell^2,t/\ell^3).
+\]
+Since the nine brackets vanish simultaneously only at the vertex, these charts cover the puncture. A weight-one coordinate prevents finite isotropy of the scaling action. In particular the puncture is the nonzero part of $L^{-1}$, where $L=\OO_T(1)$. A homogeneous function of weight $r$ represents a section of $L^r$. Confusing $L$ with the bundle of scale representatives reverses a crucial sign later.
+
+\lead{A finite map to ordinary projective space.} The nine sections first give a map to their projective image. To calculate a trace we want exactly $m+1$ sections. Given too many, choose a homogeneous relation and a vector $a$ outside its zero set with $a_0\ne0$. Replace the readings by
+\[
+                   f_i-(a_i/a_0)f_0,\qquad i>0 .
+\]
+A common zero could only come from a reading proportional to $a$. Rescaling rules out a nonzero such reading. Iterate. The choice of the $m+1$ linear readings matters. An arbitrary coordinate subcollection can acquire a base point.
+
+For the resulting $s_0,\ldots,s_m$, a power of each coordinate belongs to their ideal modulo the cone equations. Every monomial of sufficiently large weight is therefore a sum of $s_i$ times lower-weight elements. Induction proves module finiteness. Normalizing $s_0$ to one gives a finite extension
+\[
+       F=\C(t_1,\ldots,t_m)\subset Q=\C(T),\qquad t_i=s_i/s_0.
+\]
+Transcendence degree forces independence of these ratios. Classically this is a finite surjection $\pi:T\to\PP^m$ with $L=\pi^*\OO(1)$. A fiber can have more than one point.
+\bridge{The same projection supplies a field degree in the trace proof and two independent ratios in the dimension count. No rational inverse of the projection is required.}
+\sources{ProjectionBasis:finite_bracket_projection JacobianDimension:trdeg_of_jacobian_block GlobalRegularity:global_units ProjectionBasis:bracket_projection_exists}
+
+\study{J04}{What transversality would imply}{J.1.4, p. 177}{Curvature and logarithmic rows}
+\comparison{Different proof}{The paper takes a curvature power. Lean makes a determinant vanish because its rows annihilate a common direction.}{This proves the local vanishing needed in the algebraic argument. The global obstruction still requires the trace test.}
+Suppose the spatial span has positive constant rank and does not contain Euler. Projection to $T$ is then injective on that span. Its image $D$ has positive rank and is involutive by bracket closure. Homogeneity makes the horizontal lifts independent of the scale representative in the appropriate equivariant sense. These lifts define a flat partial connection on the scale bundle along $D$.
+
+The paper extends the connection smoothly using local holomorphic extensions and a partition of unity. In a holomorphic frame the curvature terms have a factor of type $(1,0)$ annihilating $D$. For the $(2,0)$ part this follows from flatness along the involutive distribution. For the $(1,1)$ part it follows because the prescribed partial coefficients are holomorphic. Since the holomorphic conormal has rank at most $m-1$, the $m$th power vanishes. Ampleness gives $\int_T c_1(L)^m>0$, a contradiction.
+
+\lead{The same hypothesis at the generic point.} In rational coordinates let $A$ be the $m$ projected rows of the three spatial fields and $h$ their vertical row. An Euler lift is a vector $p$ with $Ap=0$, $hp=1$. In its absence, $h$ kills $\ker A$. The local frame formulas have the form
+\[
+      A_y=\sigma_y M_y A,\qquad
+      h_y=\sigma_y(h-g_yA).
+\]
+At $y$ choose a minor of full rank that is a unit. Solving gives a regular row $b_y$ with $b_y A_y=h_y$. Consequently
+\[
+                   (g_y+b_yM_y)A=h.
+\]
+The corrected rows agree on every projected column. Every difference kills the same nonzero subspace. The determinant of any $m$ such differences is zero.
+
+The assumption of positive rank matters. If all projected columns were zero, the absence of a lift would force every spatial column to vanish. That is the constant case, treated separately.
+\bridge{The determinant sees precisely the lack of room for a top wedge of conormals. What still needs proof is that a regular correction cannot remove the logarithmic obstruction.}
+\sources{ScaleTrace:scale_top_of_trace ScaleTraceAll:scale_top_all ScaleRank:scale_two_generators ScaleTrace:trace_invariant}
+
+\study{J05}{A top form on the overlaps}{J.1.4, p. 177}{Classical reconstruction}
+\comparison{Companion interpretation}{Logarithmic transition forms explain why omitting an open set plays the role of a coboundary.}{Lean works with explicit spans of forms. The cohomological interpretation here is supplied by the companion.}
+Here is a conventional cohomological reading of the determinant. Work on the smooth projective $T$ over $\C$. Let $s_i$ be the sections from J03, and $U_i=\{s_i\ne0\}$. The opens and their intersections are affine by the finite projection. Hence their alternating \v{C}ech complex computes coherent cohomology.
+
+Write $s_j=g_{ij}s_i$ on an overlap and take $\eta_{ij}=\dd\log g_{ij}$. This is the logarithmic transition cocycle of $L$, with the convention that the transition is $s_j/s_i$. For a connection written $\nabla s_i=\theta_i s_i$ along $D$, one has $\theta_j-\theta_i=\eta_{ij}$ along $D$. Local extensions leave
+\[
+                 \eta_{ij}-(\theta_j-\theta_i)
+\]
+in the conormal. Its cup product followed by exterior product has the same class as the product of the original cocycles. With algebraic regular extensions this statement uses ordinary \v{C}ech coboundaries, on a refinement if needed. Smooth extensions belong instead to the curvature argument.
+
+\lead{Which sign?} Set $t_0=1$. With the reciprocal frame convention in the scale calculation, $\gamma_0-\gamma_i=\dd\log t_i$. In increasing index order, taking consecutive differences and adding earlier rows gives
+\[
+ w=\bigwedge_{i=1}^m(\gamma_i-\gamma_{i-1})
+    =(-1)^m\underbrace{\dd\log t_1\wedge\cdots\wedge\dd\log t_m}_{\omega}.
+\]
+This sign compares these two ordered forms. Passing between total-complex conventions for cup products may introduce its own sign. No analytic $2\pi\ii$ has entered the algebraic expression.
+
+For this $m+1$-open cover the top coboundaries in $\Omega^m_T$ are exactly the sum of images of forms regular on each intersection with one open omitted. The alternating signs do not change their span.
+\bridge{The omitted-open span has a literal classical interpretation. The formal calculation starts with determinants of sampled rows, which require an additional comparison before that interpretation applies.}
+\sources{ProjectionTrace:chartVolume_survives ChartFaces:face_mem ScaleFaces:mixed_boundary_in_faces}
+
+
+\study{J06}{Why the anchor must occur in the sample}{J.1.4, p. 177}{The comparison with coboundaries}
+\comparison{Different proof}{In place of a smooth partition of unity, Lean clears denominators and averages finitely many regular corrections.}{The determinant survives these corrections. This proves the required separation without identifying two cochain complexes.}
+In the function field identify top forms with coefficients in one rational basis. At an ordered list of $m+1$ points let the rows of a determinant be consecutive differences of readings $u_i$. Initially every $u_i$ is the same logarithmic reading $g$. Change to corrected readings one row at a time. By multilinearity the change is a sum of determinants in which one edge, say $k$, is a difference of regular corrections alone.
+
+Expand that edge at its two endpoints. In each term call the selected endpoint $p$. Subtract $g(x_p)$ from both ends of every other edge. This leaves its difference unchanged. Expanding those edges now gives rows
+\[
+       g(x_{f(i)})+C_i(x_{f(i)})-g(x_{f(k)}),\qquad f(k)=p .
+\]
+The anchor is among the $m$ chosen vertices, so some vertex $q$ is missing. Its absence alone proves little. Expanding the original logarithmic determinant also gives functions missing a vertex. The extra fact is that the anchor row is regular and the other rows are differences relative to it.
+
+\lead{From samples to charts.} Fix any proposed finite relation. On chart $U_j$ clear the denominators of the relevant corrections and of $g(y)-\gamma_j$ by $d_{jy}$ nonzero at $y$. Since these denominators have no common zero there, finitely many weights satisfy
+\[
+                  \lambda_{jy}=c_{jy}d_{jy}^{\,m},
+             \qquad \sum_y\lambda_{jy}=1 .
+\]
+They are functions, with no sign constraint. Use the product of the weights over vertices. A repeated sample can occur in every determinant row. The exponent $m$ pays for all uses. At the missing vertex the sum is one. The averaged term consequently extends over the intersection omitting $q$. Replacing the uncorrected rows by the chart logarithms changes their average only by the same kind of terms.
+\bridge{A finite relation killing the original sample determinant would put $w$ in the omitted-open span. The weights may depend on the relation. Separation suffices here. It provides no canonical identification of cochain complexes.}
+\sources{ScaleFaces:mixed_boundary_in_faces ScaleFaces:scale_trace_of_finite_tests ChartFaces:face_mem ChartFaces:anchor_mem}
+
+\study{J07}{The Jacobian denominator at a branch}{J.1.4, p. 177}{Infrastructure for the field trace}
+\comparison{Different proof}{The trace route needs a new step at ramification, where dividing by a Jacobian can introduce a pole.}{Lean proves trace regularity for the relevant wedges. The curvature proof has no corresponding division.}
+To push a rational top form down, express it in the pullback of a target basis and trace its coefficient. Regularity of scalar traces is insufficient. For $y=x^2$ a regular form $(a(y)+xb(y))\dd x$ has coefficient $(a+xb)/(2x)$ relative to $\dd y$. The coefficient can have a pole. Its trace is $b$.
+
+\lead{The general estimate.} Let $A$ be the factorial polynomial base on a target chart, $F$ its fraction field, $Q/F$ finite separable. Let $Y$ have the target differential rows, with nonzero determinant, spanning differentials of $A$. For integral source elements $x_i$, set
+\[
+                 z=\det(\dd x_i)/\det Y .
+\]
+We need $\Tr_{Q/F}(hz)\in A$ for every integral multiplier $h$. This is a trace-dual condition. Localize at an irreducible $f$ and take the integral closure $C$ of $A_{(f)}$ in $Q$. At a prime $P$ above $f$, write $bf=at^e$ with $a,b$ units locally and $t$ a parameter.
+
+Let $N$ be the span of target rows, and $M$ the span enlarged by differentials of integral elements. A residue relation $q(x)\in P$ with $q'(x)$ a unit modulo $P$ exists by characteristic zero. Differentiating the relation modulo target rows and using $q(x)\in(t)$ locally gives $M=N+C\,\dd t+PM$ at the branch. Finite generation and Nakayama clear all the rows at once.
+
+Differentiate $bf=at^e$, keeping the differentials of both units. Multiplication by $t$ gives
+\[
+       t(b\,\dd f+f\,\dd b-t^e\,\dd a)=ebf\,\dd t .
+\]
+After substituting the decompositions of $\dd a,\dd b$, the coefficient of $f\,\dd t$ is a unit modulo $P$. Hence $f\,\dd t\in PN$ locally.
+\bridge{A wedge can contain at most one new row $\dd t$. Thus $fhz$ vanishes at each branch. Mere regularity of $fhz$ would be one order too weak.}
+\sources{WedgeRegularity:wedge_regularity BranchBound:branch_vanish WedgeDuality:all_wedges_dual OneBranchRow:one_branch_row TraceContraction:trace_at_place}
+
+\study{J08}{A coefficient that cannot disappear}{J.1.4 and J.1.10, pp. 177, 182}{Degree and nonvanishing}
+\comparison{Different proof}{The paper integrates a top power. Lean extracts a Laurent coefficient of a field trace.}{Lean proves nonvanishing with the signed projection degree. The identification with integration is a mathematical comparison.}
+Fix one prime over $f$ in a common algebraic closure. Each embedding of $Q$ over $F$ pulls this prime back to a branch of its own. By J07, each conjugate of $fhz$ vanishes there. Their sum, $f\Tr(hz)$, belongs to $(f)A_{(f)}$. Cancel $f$. Repeating for every prime proves the desired regularity over the factorial base. This argument allows arbitrary ramification indices in characteristic zero.
+
+On the overlap omitting $q$, choose $p\ne q$ and set $y_i=s_i/s_p$. Only the $y_i$ for $i\ne p,q$ may be inverted. Clearing these factors upstairs, tracing the resulting regular wedge, and then restoring the denominators gives an ordinary form downstairs. Relative to $\omega$ it contains the factor $\prod_{i\ne p} y_i$, up to orientation. In particular the exponent of $y_q$ stays positive. In the original $t_i$ this still rules out the constant monomial. If $q=0$, use the hidden exponent at index zero, the negative sum of all visible exponents.
+
+It follows that the constant coefficient of the trace relative to $\omega$ kills the span of the omitted-open forms. On $w$ it gives
+\[
+               \Tr_{Q/F}((-1)^m)=(-1)^m[Q:F]\ne0 .
+\]
+For a check in dimension one take $\pi(x)=x^e$ on $\PP^1$. Then $\pi^*(\dd y/y)=e\,\dd x/x$. The trace of the pullback is $e\,\dd y/y$, whereas the trace of $\dd x/x$ is just $\dd y/y$. Counting the factor $e$ both in the change of basis and as an additional multiplicity after tracing would count the degree twice.
+
+This coefficient test is on Laurent expressions arising here. Arbitrary rational functions do not have a preferred multivariate Laurent expansion. Linear separation on the sampled space supplies the abstract functional used for the contradiction.
+
+\lead{Which number survived?} Classically, intersecting $m$ general pullbacks of hyperplanes counts a generic fiber with multiplicities. Thus $\int_T c_1(L)^m=[Q:F]$. The sign above reflects the ordered reciprocal frames.
+
+If the spatial rank were three, the Euler lift would be unique. Its inverse-weight coefficients are regular locally. Multiplication by a scale section gives global regular functions. A nonzero one would trivialize that section everywhere, contradicting the scale obstruction in positive dimension. A point has no projected motion.
+\bridge{The trace test recovers the projection degree up to sign. The formal argument needs no identification of a linear functional on all top cohomology with integration.}
+\sources{ProjectionTrace:logVolume_survives ScaleTraceAll:scale_trace_all ScaleRank:scale_rank_bound ProjectionTrace:push_extensions}
+
+\study{J09}{A flag with three one-dimensional pieces}{J.2.6, pp. 185--186}{The two exact sequences}
+\comparison{Scope}{Lean contains the symbolic Chern relation with hypotheses. The completed dimension proof uses another route.}{Lean discharges the curve bound by counting polynomial readings, without constructing the paper's intersection theory.}
+Suppose now that the spatial rank is two. Euler belongs to its image, so the projected motion has rank one. Let $D_T$ be this line of tangent directions. A spatial derivative raises weight by one, so the three projected columns generate $J=D_T\otimes L$. Here $J$ is a line bundle, unrelated to the volume ratio in the mechanics.
+
+Write $P$ for the plane of triples giving no projected motion. Evaluating their scale rates has kernel $K$, the coefficients giving no motion at all. Thus
+\[
+ 0\longrightarrow P\longrightarrow\OO_T^3\longrightarrow J\longrightarrow0,
+ \qquad
+ 0\longrightarrow K\longrightarrow P\longrightarrow L\longrightarrow0 .
+\]
+Taking determinants gives $K=(L\otimes J)^{-1}$ up to the chosen trivialization of the determinant of the coefficient space. With $\ell=c_1(L)$ and $j=c_1(J)$, multiplying the three total Chern classes gives
+\[
+     (1-\ell-j)(1+\ell)(1+j)=1,\qquad
+                      \ell^2+\ell j+j^2=0.
+\]
+When $m\ge2$, intersect with $\ell^{m-2}$. The first term is positive. The two others are nonnegative because $J$ is generated. This is the contradiction in the manuscript.
+
+\lead{Two formal results with different roles.} The module \id{MovingDimension} eliminates the classes symbolically given the Whitney identities, and proves the implication given the intersection signs. Its input ring is abstract. The proof that actually supplies the bound has another route. In \id{FlagCurve}, a count in a function field rules out $m\ge2$ directly. A later implication with a rank-two antecedent in higher dimension can then be supplied by contradiction.
+
+It would be easy to read the existence of the first lemma as evidence that the project constructs intersection theory. Reading the proof of the second shows exactly why this inference fails.
+\bridge{The geometric flag is retained. One conditional lemma follows the paper's calculation exactly. A second, independent route discharges the dimension obligation without supplying the conditional lemma with actual Chern classes.}
+\sources{MovingDimension:moving_whitney_relation MovingDimension:moving_dimension_one FlagCurve:moving_curve FlagCurve:flag_curve FlagCurve:higher_laws}
+
+\study{J10}{The cofactor reads the quotient line}{J.2.6, pp. 185--186}{A dictionary in the function field}
+\comparison{Translation}{The cofactor is the quotient coordinate of the flag. Restricting covectors recovers its three dual pieces.}{Lean supplies the evaluation identities. The line-bundle notation explains the signs of the shifts.}
+Over $\C(T)$ choose $v$ spanning $K$, $p$ projecting to a unit of $L$ in the chosen rational frame, and $q$ transverse to $P$. These letters are local to the flag. Define
+\[
+         a_i=\det[e_i,p,v],\qquad a\cdot q=1 .
+\]
+The row $a$ kills $p,v$. It is the coordinate of the quotient map to $J$ in the frame represented by $q$. Indeed every $z$ has class $(a\cdot z)[q]$ modulo $P$. Replacing $p$ by $p+cv$ leaves $a$ unchanged, and rescaling $p,v$ multiplies $a$ by the product of the scalars. This is exactly the reciprocal change of quotient frame required to keep the determinant of $[q,p,v]$ equal to one.
+
+Let $U_d$ be the weight-$d$ polynomial readings evaluated after normalizing a bracket to one, and $V$ the span of the $a_i$. Take spans of products in the following definitions.
+\[
+       T(n,k)=U_{N+n}V^k,\qquad H(n,k)=\dim_\C T(n,k).
+\]
+They are generated subspaces of the sections of $L^{N+n}J^k$ in compatible rational frames. No projective normality is assumed.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}Yll@{}}
+\toprule
+Restriction of a coefficient covector&Piece read&Shift\\\midrule
+Evaluate on $v$&$K^*\simeq L\otimes J$&$(1,1)$\\
+If zero there, evaluate on $p$&$L^{-1}$&$(-1,0)$\\
+If both vanish, evaluate on $q$&$J^{-1}$&$(0,-1)$\\\bottomrule
+\end{tabularx}
+\end{center}
+The order is forced by restriction. Before killing $v$, the value on $p$ depends on the choice of lift. Once $v$ is killed it descends to $P/K$. The last value is independent of the lift of $q$ only after killing all of $P$.
+\bridge{The shifts belong to the dual filtration. Reversing the sign of every shift would leave the quadratic symbol unchanged but would give the wrong lifting problems.}
+\sources{FlagGrid:flag_grid TwistAtFrame:flag_cutoffs FlagGrid:kernel_twist FlagGrid:dilation_twist}
+
+\study{J11}{A cutoff that works for every motion degree}{J.2.6, pp. 185--186}{From local lifts to an inequality}
+\comparison{Different proof}{Lean builds lifts with one denominator cutoff for every motion degree. This replaces a global intersection calculation.}{Lean proves an inequality on generated subspaces. It need not prove surjectivity onto all sections.}
+Why should restrictions onto a quotient of bundles lift in the particular spaces of polynomial readings? Surjectivity on fibers would not suffice. The formal proof constructs the following lifts above a fixed scale weight.
+
+On a bracket chart write $\lambda$ for its scale coefficient, $r$ for a regular row measuring projected motion and $b$ for the vertical row. Choose an index $i_0$ so that the rows $r,b,e_{i_0}$ have unit determinant $\delta$ with consistent orientation. Then
+\[
+ \lambda a_i=(r_i/\delta)v_{i_0},\qquad b\cdot v=0,\qquad
+                         b\cdot p=1/\lambda.
+\]
+These identities produce a local covector evaluating to $\lambda a_i$ on $v$ and a covector annihilating $v$ with prescribed value on $p$. The opposite powers of $\lambda$ account for the two scale shifts.
+
+Clear homogeneous denominators of each solution. They have no common zero on the puncture. Modulo the ideal, sufficiently large weighted monomials therefore lie in their span with polynomial coefficients. Projecting to the desired weight patches the lifts. Take the maximum cutoff for the three first lifts and the single second lift. Only now multiply by $V^k$. No new denominator depends on $k$.
+
+Starting from $T(n,k)^3$, the first image contains $U_{N+n+1}V^{k+1}$. On its kernel, the next image contains $U_{N+n-1}V^k$. For the last image simply lift $t$ by $ta$, since $q\cdot a=1$. Successive rank--nullity gives, for $n,k\ge1$,
+\[
+  3H(n,k)\ \ge\ H(n+1,k+1)+H(n-1,k)+H(n,k-1).
+\]
+The images need not equal the indicated target spaces. This explains the direction of the inequality and why replacing it by an equality would need a new argument.
+\bridge{There are four finite denominator problems before taking motion powers. A cutoff depending on $k$ would leave part of the quadrant unavailable to the next argument.}
+\sources{TwistAtFrame:flag_cutoffs TwistCutoff:twist_cutoff FlagGrid:flag_grid}
+
+\study{J12}{The quadratic class in the three shifts}{J.2.6, pp. 185--186}{Classical reconstruction}
+\comparison{Companion interpretation}{Euler characteristics explain why the shifts recover the same quadratic class as the paper's Chern calculation.}{The Riemann--Roch comparison is supplied here. The formal bound uses neither that theorem nor equality with the counted dimensions.}
+Write $\Delta f=f(n+1,k+1)+f(n-1,k)+f(n,k-1)-3f(n,k)$. The shifts have sum zero. Two exact calculations explain what their second moments measure.
+
+\lead{First calculation.} Dualize the two sequences in J09 and add in the Grothendieck group of vector bundles.
+\[
+ 3[\OO_T]=[L\otimes J]+[L^{-1}]+[J^{-1}].
+\]
+The degree-two term of the Chern character identity $3=e^{\ell+j}+e^{-\ell}+e^{-j}$ is
+$\tfrac12((\ell+j)^2+\ell^2+j^2)=\ell^2+\ell j+j^2$.
+The bundle equality is an equality of classes. The sequences have no reason to split.
+
+\lead{Second calculation.} Tensor first by $L^{N+n}J^k$ and take Euler characteristics. Writing $\chi(n,k)$ for the resulting Euler characteristic of this line bundle gives $\Delta\chi=0$ exactly. On a smooth projective $m$-fold Riemann--Roch gives top polynomial part
+\[
+           \chi_m(n,k)=\frac{1}{m!}\int_T(n\ell+kj)^m .
+\]
+The constant $N$ and all positive-degree Todd terms affect only lower polynomial degrees. Taylor expansion of the shifts starts at order two, with operator $\pa_n^2+\pa_n\pa_k+\pa_k^2$. Consequently the degree $m-2$ part of $\Delta\chi$, for $m\ge2$, is
+\[
+       \frac{1}{(m-2)!}\int_T
+           (\ell^2+\ell j+j^2)(n\ell+kj)^{m-2}.
+\]
+At $k=0$ its coefficient is precisely the impossible intersection of J09. Evaluating there is legitimate for this polynomial identity. The inequality for $H$ was only proved in the interior.
+
+\refline{For the classical background to J05 and J12 see the Stacks Project, \href{https://stacks.math.columbia.edu/tag/0FLE}{Tag 0FLE} and \href{https://stacks.math.columbia.edu/tag/02UO}{Tag 02UO}.}
+\bridge{The same dual filtration explains both formulas. This derivation uses $\chi$ throughout. No equality $H=\chi$ or formal Riemann--Roch theorem is needed or inferred.}
+\sources{MovingDimension:moving_whitney_relation FlagGrid:flag_grid GridGrowth:no_quadratic}
+
+\study{J13}{Why a quadratic lower bound is impossible}{J.2.6, pp. 185--186}{The discrete proof}
+\comparison{Different proof}{A discrete maximum principle and a growth estimate replace positivity of an intersection number.}{Lean excludes higher dimension with a finite barrier argument. The printed intersection proof remains separate.}
+If $m\ge2$, take independent ratios $t_1,t_2$ with a common weight-one denominator $f_0$ and a nonzero $a_i$. The elements
+\[
+ a_i^k f_0^n t_1^r t_2^s,\qquad 0\le r,s\le\lfloor n/2\rfloor
+\]
+are independent in $T(n,k)$, padding by the normalized bracket to reach degree $N+n$. Thus $4H(n,k)\ge n^2$ throughout the quadrant.
+
+Here is the finite comparison that replaces intersection positivity. For an arbitrary positive integer $D$ put $G=68D^2 H$. Then $\Delta G\le0$ inside. Suppose everywhere that $G(x,y)\ge Ax^2+Bxy$, with $A\ge16D^2$ and $B\ge0$. For a target $(i,j)$ set $M=i+2j+1$ and compare $MG$ on $[0,2DM]\times[0,M]$ with
+\[
+       P=M[(A-1)x^2+(B+2D)xy]-2Dxy^2 .
+\]
+On each edge $MG-P\ge Mx^2-2Dxy(M-y)\ge0$. Inside,
+\[
+       \Delta P=M[2(A-1)+B+2D]-2D(2x+2y+1)>0.
+\]
+At a negative minimum of $MG-P$ the three neighbors would give nonnegative difference, which contradicts this strict inequality. Evaluating at $(i,j)$ and using $2j\le M$ gives
+\[
+                    G(i,j)\ge(A-1)i^2+(B+D)ij .
+\]
+Because the target was arbitrary this improves the bound everywhere. Starting at $(A,B)=(17D^2,0)$, repeat $D^2$ times. At $(1,1)$ one gets $68H(1,1)\ge16+D$ for every $D$, impossible.
+
+The source scales a function already bounded below by $x^2$ by $17D^2$. Applying it to $4H$ explains the factor $68$.
+\bridge{The proof never differentiates $H$ or assumes a Hilbert polynomial. It only needs finite-dimensional readings, the three directional inequalities combined in J11, and growth on the entire quadrant.}
+\sources{GridGrowth:no_quadratic FlagCurve:moving_curve GridBarrier:grid_gain GridGrowth:iterate TwistGrowth:twist_square}
+
+
+\study{J14}{A degree in the transport equation}{J.2.7 and J.3.3, pp. 186--190}{Reordering the proof}
+\comparison{Translation}{The determinant of a local frame and its orders of vanishing encode the degree of the same kernel line.}{Lean derives the rate as a ratio of degrees using local parameters and residues.}
+On the surviving curve let $v$ span $K$ with homogeneous weight zero. Write $D_i$ for the spatial field here and $B_i z=[e_i,z]$ on constant coefficient triples. Differentiate $\sum v^i D_i=0$ and use the brackets. The resulting vector is again in the kernel line.
+\[
+                D_i v+B_iv=\mu_i v,\qquad v\cdot\mu=0.
+\]
+The second identity follows by contraction and alternation. Thus $\mu_i$ define a form on the punctured cone. The curvature of $D_i+B_i$ on $z$ is $-z^aD_a b_{ij}$ by Jacobi. It vanishes on $v$. Consequently $\dd\mu=0$ on the two-dimensional puncture, and invariance under scale makes $\lambda=\mu(E)$ constant.
+
+Replacing $v$ by $hv$ adds $\dd\log h$ to $\mu$. For a meromorphic scale section $s$, the form $\mu-\lambda\,\dd\log s$ is basic. If $\kappa,\sigma$ are the respective coefficients in regular local frames, its residue is
+\[
+                   \ord_y\kappa-\lambda\ord_y\sigma .
+\]
+The algebraic implementation obtains local parameters by making an independent chart differential a unit. Orders compare powers of the parameter up to units. The determinant of an adapted coefficient frame supplies $\deg K=-\deg L-\deg J$. A nonzero bracket section has positive degree here, and a surviving generator of $J$ gives nonnegative degree. Summing yields
+\[
+                \lambda=\frac{\deg K}{\deg L}
+                 =-1-\frac{\deg J}{\deg L}\le-1 .
+\]
+No order on the complex state field is being used. This particular coefficient is the image of a rational number.
+\bridge{The logarithmic derivative and the order at each point are the two languages for the same transition law. Only curvature on the Killing line must vanish.}
+\sources{CurveFrame:kernel_transport CurveDegree:curve_rate_value CurveResidues:basic_part_residue CurveForms:transport_rate_constant ScaleSectionDegree:curve_scale_degree FlagConstants:horizontal_residues}
+
+\study{J15}{A residue as a trace defect}{J.3.3, p. 190}{Proof of an invoked theorem}
+\comparison{Scope}{The paper invokes the residue theorem. Lean constructs the local residue by a finite-rank commutator.}{Lean proves the local trace formula with the required sign. Global cancellation needs the next argument.}
+The manuscript sums residues on a complete curve. To see how much mathematics can lie inside this one sentence, take the local ring $O_y$ in $Q=\C(T)$ and a complex-linear projection onto it fixing its elements. Let $T_b$ be multiplication by $b$ followed by this projection, restricted to $O_y$. A pole of order $r$ can discard at most $r$ coefficients. The defect of multiplying two compressed operators is therefore of finite rank.
+\[
+             \res_y(a\,\dd f)=\tr(T_aT_f-T_fT_a).
+\]
+With parameter $t$, choose a splitting that discards pure polar powers. For $a=t^{-1},f=t$, the first composition is identity and the second removes the constant coefficient. The trace is $+1$. More generally $a=t^{-r}$ and $f=t^k$ with $r,k>0$ act on the finite Taylor segment through order $r-1$ by a truncated shift. Only $k=r$ contributes to the trace, then with value $r$. This is the coefficient of $t^{-1}$ in $t^{-r}kt^{k-1}$.
+
+The check illustrates the sign. The formal argument uses a local parameter, the derivation normalized there, the coefficient of a simple pole, and the product and inverse rules. Changing the splitting changes the operators by finite-rank terms for a fixed multiplier. The trace of the resulting additional commutators vanishes by finite-rank cyclicity.
+
+\lead{Why this is possible.} Two endomorphisms of an infinite-dimensional space may have a finite-rank commutator of nonzero trace. Cyclicity applies if one factor has finite rank. Here the two operators need not have that property. Treating the two products as separately traceable would already give a false local residue theorem.
+
+The local identity alone does not imply global cancellation. The projected operators at different points have to be compared with multiplication by a single rational function.
+\bridge{The residue used in the paper is preserved, including its sign. The construction of that functional and the proof that its sum vanishes are additional mathematical work.}
+\sources{TraceDifferential:trace_residue FiniteTrace:finiteTrace_cycle TraceSymbol:traceBracket_change ChartResidue:chartResidue_simple CurveParameter:local_noetherian}
+
+\study{J16}{Why the local defects cancel}{J.3.3, p. 190}{A global finite-rank argument}
+\comparison{Scope}{Lean proves the global residue identity used in the paper by coordinating the local projections.}{The application agrees. The finite-rank proof supplies a result that the paper takes as known.}
+Let $S$ contain the poles of $a,f$, taking just their union for simplicity. Choose $h$ with poles exactly there. A generic $a+cf$ works, since cancellation of a leading term excludes only finitely many $c$. The empty set needs no argument. In
+\[
+        W=\prod_{y\in S}Q,\quad V=\prod_{y\in S}O_y
+\]
+consider the diagonal subspace $B_N$ of rational $b$ with $h^Nb$ regular away from $S$. One needs a single $N$ with $V+B_N=W$.
+
+\lead{Uniformity.} Simultaneous approximation at the marked points first solves the problem for the principal parts of $h x_y$ with $x_y$ regular. Extra poles at $z$ away from the zeros of $h$ can be removed using sufficiently high powers of $1-h(z)/h$. At a marked pole the change after multiplication by $h$ is regular. The bounded polar data form a finite-dimensional space. Lift a basis and take the maximum required $N$. For larger polar parts first solve for the data divided by $h$, then correct the regular remainder by the bounded construction. Multiplying back by $h$ preserves the bound away from $S$.
+
+The intersection $V\cap B_N$ is finite-dimensional. Record polar parts of $h^Nb$ at $S$ and use constancy of a global regular function for the kernel. Both multipliers preserve $B_N$. Using the splitting of $V+B_N$, change the block operators on $V$ by finite-rank terms so they agree modulo $B_N$ with the actual multiplications. The corrected operators preserve $V\cap B_N$ and their commutator lands there.
+
+Its trace now equals the trace on this finite-dimensional intersection, hence zero. It also equals the sum of the uncorrected block traces. Therefore $\sum_y\res_y(a\,\dd f)=0$.
+\bridge{Uniform control of the additional poles permits one finite-dimensional correction space. Independent approximations with unbounded error elsewhere would not yield the trace argument.}
+\sources{UniformPoleBound:uniform_pole_bound TraceCancellation:traceBracket_cancel ResidueTheorem:chartResidue_sum CurveApproximation:approximate ResidueTheorem:projectiveResidues}
+
+\study{J17}{Where the pressure argument changes order}{J.2.7--8, pp. 186--187}{One degree, two uses}
+\comparison{Different proof}{The paper propagates zeros of a section. Lean first computes a rate and cancels a nonzero scalar measuring the same degree.}{Both force pressure to annihilate the kernel. The formal order of proof bypasses the zero-set argument.}
+For either closed force row $f$, the scalar $f(v)$ is the local reading of a section of $K^*\otimes L$. In the manuscript its derivative in any spatial direction is $\mu_i f(v)$. Zeros propagate, and the zero set is invariant. But a nonzero regular section of a positive-degree line on a complete curve must have a zero. Minimality forces the section to vanish identically.
+
+Lean can first compute the rate in J14. In the scale chart let $h_i$ be the vertical part of the spatial field and $\delta_i$ its projected derivation. The same equation, with weight one made visible, reads
+\[
+       \delta_i(f(v))+h_i f(v)=\mu_i f(v).
+\]
+Choose the vertical triple $p$ with $\delta_p=0$ and $p\cdot h=1$. Contraction gives $(1-\lambda)f(v)=0$. The precise comparison is
+\[
+        1-\lambda
+          =\frac{\deg L-\deg K}{\deg L}
+          =\frac{\deg(K^*\otimes L)}{\deg L}.
+\]
+Thus the seemingly numerical coefficient measures exactly the positive degree used by the geometric propagation argument.
+
+\lead{One more descent.} Now $f$ factors through the spatial plane of motions. Its vertical value $c=f(p)$ is independent of the lift and is constant by closedness and homogeneity. Subtract $c\,\dd\log s$ from the invariant form to obtain a basic rational form. Its residues sum to $-c\deg L$, so $c=0$. Both rows kill $P$, hence have combined rank at most one.
+
+This is a statement about closed forms. A global single-valued pressure potential would require control of periods. The paper's further discussion of a canonical pencil when there are no common zeros, and its geometric diagnostics of the Killing motion, are not inputs required for the center contradiction.
+\bridge{The two arguments reach the same annihilator. In the reordered proof the transport rate already contains the degree information that the manuscript first uses directly.}
+\sources{CurvePressure:pressure_kills_kernel CurvePressure:pressure_kills_euler CurvePressure:curve_pressure_rank FlagObstruction:projected_pressure_bound CurveForms:pressure_on_kernel}
+
+\study{J18}{A fixed point that cannot glue}{J.3.4--5, pp. 190--191}{Affine geometry in a function field}
+\comparison{Translation}{The paper's putative global center becomes a rational vector satisfying local order inequalities in every chart.}{Lean derives the same contradiction from degree. The inverse formula remains regular when a local angular matrix vanishes.}
+In either principal metric let $A=v^i\Gamma_i$, $G=p^i\Gamma_i$. Both are skew for that metric. Contract the differentiated Killing equation and the curvature identity with $p$. Then
+\[
+       Gv=\lambda v+Ap,\qquad [G,A]=(\lambda-1)A .
+\]
+If $A=0$ in both metrics, $v$ is jointly null since $\lambda\ne0$. Simultaneous nullity fixes the ratios of the three squared coordinates. In the paper $[v]$ would be a constant projective map pulling back $\OO(1)$ to a line of positive degree. In local orders the same contradiction says that a surviving rational coordinate would have the divisor degree of $K$, although it is a function.
+
+Choose a ruler with $A\ne0$ in the function field. Its angular vector is an eigenvector of $G$ with eigenvalue $m=\lambda-1$, even if null. Skewness gives $G^3=m^2G$. Write $H=G-I$, the sign dictated by lifting $+E$. Then
+\[
+ \det H=\lambda(\lambda-2),\quad\det(H-mI)=-\lambda(2\lambda-1).
+\]
+Both are nonzero. Set $y=H^{-1}p$. From $Hv-Ap=mv$ and $[H,A]=mA$ we obtain $(H-mI)(v-Ay)=0$. Thus $Ay=v$, and $(H+cA)y=p+cv$ for every changed lift.
+
+The inverse $(G^2+G+(1-m^2)I)/(m^2-1)$ has constant denominator. Using a regular local lift makes $y_i/\sigma$ regular at each place. This still works at a specialization where the angular matrix vanishes. A nonzero $y_i$ would have divisor of degree at least $\deg L>0$, impossible. Yet $Hy=p\ne0$.
+\bridge{The common center is $-y$ relative to the evaluation point. A weight $-1$ displacement glues exactly when the local order conditions hold. Generic nonvanishing of $A$ suffices for the algebraic argument.}
+\sources{MovingCenter:common_center MovingCenter:center_of_changed_lift CurveTranslation:fixed_kernel_impossible CurveExclusion:moving_curve_excluded CurveObstruction:no_contracted_curve}
+
+\study{J19}{Four constant frames and two tangent tests}{J.1.7--9, pp. 179--182}{A joint elimination}
+\comparison{Different proof}{The paper splits by commutator dimension. Lean eliminates the paired matrix equations together.}{The four constant states agree. This classification alone gives no tangent bound on a varying component.}
+Spatially constant readings have $q=t=0$. The paper studies the dimension of the derived algebra. Lean arranges the bracket columns in cyclic order $12,20,01$, so $[X,Y]=M(X\times Y)$ in an oriented coefficient basis. This uses the bilinear cross product over $\C$, without conjugation.
+
+For $M$ with rows $(x,l,t'),(m,y,p),(r,q',z)$ the adjoint traces, up to the fixed bracket convention, are differences of opposite off-diagonal entries. Paired curvature, pressure, and Jacobi force symmetry. For a nondiagonal solution the mixed equations give $\tr M=\tr(DM)=0$ with $D=\diag(s,1,u)$. The pressure identities give the off-diagonal cofactors, and the sectional identities include $4p^2=x^2-(y-z)^2=4yz$. Hence all minors of order two vanish. The diagonal alternative gives zero.
+
+In a nonzero solution write $M=cbb^{\mathsf T}$. The commutator is the line $\C b$, and $[b,X]=0$ by alternation. Thus the matrix conclusion identifies the Heisenberg geometry. The traces of $M$ and $DM$ are exactly $c\,b^{\mathsf T}b$ and $c\,b^{\mathsf T}Db$. Simplicity excludes a zero entry of $b$. Normalize $b=(1,v,w)$. With $h=(s-1)/(u-1)$ one gets
+\[
+                    v^2=h-1,\qquad w^2=-h .
+\]
+Both signs are independent. These tests concern vectors. Covectors would require the inverse metrics.
+
+\lead{Why four is not enough.} Isolated constant states might lie on a large varying component. Differentiate the ambient 56 equations in all 17 coordinates. A minor of order fourteen bounds the tangent dimension by three. In the chamber $0<s<1<u$, the first minor fails exactly at $su=1$. A second survives there.
+\bridge{The matrix argument bypasses a branch-by-branch classification. The ambient Jacobian is a separate proposition, logically necessary even after all four states are known.}
+\sources{ConstantTraces:constant_unimodular ConstantClassification:four_constant_jets RadixMinors:actual_minors ConstantClassification:constant_jet_normal_form RadixMinors:ordinary_zero_iff HeisenbergTangent:heisenberg_tangent_finrank}
+
+\study{J20}{When the direction stays fixed}{J.2.1--5, pp. 182--185}{Stationary rays}
+\comparison{Different proof}{Lean first sorts characters by independence. The paper sorts metric normal forms by commutator dimension.}{Both reach the cylinder formula. The formal cases need not prove each printed subcase separately.}
+At spatial rank one the Euler lift makes every spatial field proportional to scale. On a chart write the bracket as $\ell B$ and $F_i\ell=k_i\ell^2$. Then direct differentiation of the rescaled frame gives
+\[
+ C(X,Y)=B(X,Y)-k(X)Y+k(Y)X .
+\]
+The same formula follows from the polynomial equations with no realization. Jacobi holds for $C$. Both $k$ and the closed projector forces are characters, meaning that they kill the derived algebra. This is the common entry point of the proofs.
+
+The manuscript uses metric normal forms for a plane and a line. The formal split asks first whether there is a character independent of $k$ among the trace and force rows. If so the commutator sits in the intersection of two kernels. The zero commutator would force zero rate, so the cyclic matrix has the form $bv^{\mathsf T}$. With $\eta=b\times v$, pressure gives
+\[
+                    (2\eta_i+3k_i)b_i=0 .
+\]
+For instance, if every $b_i$ is active, put $P=b\cdot b$, $Q=v\cdot v$, $H=b\cdot v$. Two contractions give $4PQ+5H^2=8PQ+H^2=0$. Further contractions at a nonzero component of $\eta$ force $P=Q=0$. Two independent, orthogonal null vectors would span a totally isotropic plane in dimension three, impossible since that plane would lie in its one-dimensional orthogonal complement.
+
+When all tested characters are proportional, the support of the rate controls the remaining equations. The paired rulers exclude a common planar null direction for distinct stretch ratios. The surviving formula is $B(X,Y)=k(X)P_0Y-k(Y)P_0X$ for the planar projection $P_0$. With axis 2 the active bracket is $(-k_1,k_0,0)=(a,b,0)$ and the only possibly nonzero higher reading is $q_0=-ab$.
+\bridge{Character rank bounds commutator dimension but does not label the manuscript cases one for one. The recovered cylinder is a complex algebraic incidence, with no assertion of a real limit.}
+\sources{StationaryFrame:stationary_force_character RayClassification:ray_system_shape RayCylinder:rank_one_cylinder RayLines:character_line RayPlane:plane_ray_shape MovingDimension:cylinder_or_projected_line}
+
+\study{J21}{A different order of principal labels}{J.5.4, p. 195}{Full generation and local charts}
+\comparison{Different proof}{At a failed pivot Lean exchanges the planar labels and reuses a section instead of computing a second one.}{Lean proves that the full generated algebra survives relabeling. The alternative pivot calculation is unnecessary.}
+Normalize the two active brackets to $(a,1)$. Then $S_9=-a$. Reversing their planar order away from the endpoints sends
+\[
+              (s,u,a)\longmapsto(1/s,u/s,1/a).
+\]
+This exchanges a failed auxiliary pivot for a usable one. It would be invalid to implement the change just by permuting the first nine coordinates and ignoring the eight derivatives.
+
+Let $B$ be the algebra generated by the original readings in a component ring. The changed brackets are signed permutations. The reconstructed first derivatives lie in $B$. Differentiating their polynomial expressions uses the bracket derivatives and the derivatives of the six selected readings, which themselves belong to $B$ by the second reconstruction. Hence all second derivatives of brackets needed by the relabeled frame are in $B$. The new algebra $B'$ satisfies $B'\subseteq B$. Applying the change twice gives the reverse inclusion. This proof takes place before dividing by a mixing coordinate. It does not assert identical residual lists in the two frames.
+
+\lead{Why the pivot cover is real mathematics.} Put $b=a^2$. The first extra pivot is
+\[
+      s(s-u)b^2+(s^2+3su-3s-u)b-3(s-u).
+\]
+After clearing units in the reciprocal chart the other is
+$3s(u-1)b^2+(-su-3s+3u+1)b+1-u$.
+A common zero forces
+\[
+     16su(s-1)^2\big[u(s-1)^2+2s(u-1)^2+2(s-u)^2\big]=0 ,
+\]
+which positivity and simplicity exclude, even for complex $b$. At $(s,u,b)=(2,2/3,1)$ the first pivot is zero. After exchange the actual pivot is $-3/2$. The paper instead provides another calculation.
+
+\bridge{Generation is a statement about the full component algebra. Reciprocity of $a$ is only a chart identity. The first supplies the right to use the second without losing an exceptional component.}
+\sources{ThirdSwap:swap_cover LabelGeneration:change_twice LabelGeneration:change_range SecondReadings:ddb_mem SecondReadings:dq_mem ThirdCharts:two_orders CylinderLabels:exchange}
+
+
+\study{J22}{How a determinant reaches the tangent space}{J.1.9, pp. 181--182}{Two separate comparisons}
+\comparison{Translation}{Triangular polynomial elimination certifies the determinant. Explicit row and column factors identify it with the tangent test.}{Lean verifies both identifications for the required minors. A determinant calculation alone would not suffice.}
+Return to the obstruction in J19. The printed sign proof factors the ordinary determinant by $hu+1=(su-1)/(u-1)$. In positive coordinates $x=1/s-1$, $y=u-1$, the cleared remaining polynomial has 132 coefficients of one sign. On the progression the other minor has a degree-fourteen remainder with positive coefficients in $u-1$. There are two logically distinct tasks here.
+
+\lead{Calculate a polynomial.} In the progression calculation take the cleared matrix $M$ over an integral polynomial ring. A lower triangular multiplier $B$ has diagonal $d_0,\ldots,d_{13}$, while $BM$ is upper triangular with diagonal $d_1,\ldots,d_{14}$ and $d_0=1$. Consequently
+\[
+              \Big(\prod_{i<14}d_i\Big)\det M
+                         =\Big(\prod_{i<14}d_i\Big)d_{14}.
+\]
+A nonzero evaluation of each factor at 2 witnesses that it is a nonzero polynomial. Cancel in the domain and only then specialize. No assumption that all intermediate pivots survive at the final spectrum is justified or needed.
+
+\lead{Identify the matrix.} The linearization of $P(b)+Nq$ applied to $(x,y)$ is $P(b+x)-P(b)-P(x)+Ny$. Propagate this variation through the two higher reconstructions. At normalized centers reduce signs in the basis of expressions $1,v,w,vw$ using the square identities of J19. The reduction rules require no independence at a complex point. For each entry the comparison has the form
+\[
+                   d'_i c_j\,J_{ij}=r_i A_{ij}.
+\]
+All row denominators and character factors being canceled are nonzero. For the second array the identity is only needed after imposing $hu=-1$. Each array has 196 entries, including zeros.
+\bridge{The early determinant calculation alone could not bound the tangent space. The later entry comparisons, component membership, and the order-fourteen rank test supply the missing implications.}
+\sources{SweepEliminate:whole SweepProgression:match_matrix RadixMinors:actual_minors RadixTangent:direct_matrix RadixMinors:ordinary_entries HeisenbergComponent:heisenberg_component_dimension}
+
+\study{J23}{One good angle has a global use}{J.3.6--J.6.2, pp. 192--197}{Fixed sections}
+\comparison{Scope}{Both need an ordinary angle outside the exceptional set. The paper also gives a sharper optional count.}{Lean proves the bound of 38 per axis. The joint result does not certify the optional reduction to 32.}
+After the moving and constant alternatives are excluded, every oversized component meets a projective cylinder line. At a closed point of an irreducible affine variety the local dimension equals its dimension. This is why a local calculation at the hit can bound an entire component. The assertion needs the closed point and the finite type hypothesis.
+
+At an ordinary cylinder fix scale and angle and impose $z_4=0$. Seven pivots leave seven coordinates after these three cuts. To obtain the initial equations of the remaining rows, a linear approximation of the graph will generally be insufficient. If $z=Ly+B(y)+O(3)$, the quadratic part of $R(z)$ includes $\dd R_0 B(y)$ as well as $R_2(Ly)$. Cubic combinations must also account for the derivative of the quadratic term on $B(y)$.
+
+On the reduced support, after the earlier squares and $z_4=0$, the critical binary calculation has the form
+\[
+               x^2+BxT+CT^2=0,\qquad T^2(x+kT)=0 .
+\]
+If $T=0$ then $x=0$. Otherwise the obstruction is $k^2-Bk+C$. The conic alone could not give this test. Away from the failed pivots and common roots one obtains an isolated section. Returning three cuts bounds the local dimension by three.
+
+\lead{How much is needed?} The degree-eighteen list in $b=a^2$ gives at most 36 finite nonzero angles, plus two endpoints. The stronger count 32 uses the additional $E_3$ analysis. A formal bound on a set outside which either the test succeeds \emph{or} $E_3=0$ is not yet this stronger local theorem.
+
+Even one good angle off the component makes its intersection with the line proper. Restrict a separating polynomial to the line. It has only finitely many zeros. This prepares the next argument but leaves each exceptional contact to be explained.
+\bridge{Lean proves the 38-point result with both planar orders. The joint proof does not require the optional reduction to 32. Neither number counts actual singularities.}
+\sources{PaperThird:paper_finite_exceptional_set AngleSelection:two_counts ThirdOrdinary:separation ClosedPointContact:point_dimension_eq_global NormalIteration:corrected_graph PolarGraph:graph_third PolarConic:conic_reading}
+
+\study{J24}{Trading a fixed angle for a moving one}{J.S5, p. 200}{A different proof of local isolation}
+\comparison{Different proof}{The paper normalizes a sequence leaving the line. Lean makes the ideal of normal displacements nilpotent.}{The algebraic argument proves the same isolation with the angle free, without requiring a reduced local ring.}
+Write $\alpha=S_0$ on $S_1=1$. The cylinder is $S_9=-\alpha$ with all other nonprescribed readings zero. Measure displacement from the \emph{current} cylinder, so $z_9=S_9+\alpha$. In the manuscript two additional cuts leave a positive-dimensional germ if the component dimension was at least four. If this germ leaves the line, take approaching points, divide the normal coordinates by their norm, and pass to a unit limit. Uniform normal order two gives a nonzero common quadratic direction, a contradiction.
+
+\lead{Translate the limit into an ideal.} In the local ring after all three cuts let $\mathfrak m$ be the maximal ideal and $J$ the ideal of normal displacements. Here $J$ denotes an ideal only on this page. The invertible pivot block yields $J=(y)+\mathfrak m J$ for the free normals $y$, hence $J=(y)$ by Nakayama. Corrected quadratic rows at the central angle satisfy
+\[
+                            Q_i(y)\in\mathfrak m J^2 .
+\]
+Terms cubic in normals and products of $\alpha-a$ with quadratics both belong here. A term $(\alpha-a)y$ need not. This is exactly the distinction in the paper's example $y(y-t)=0$.
+
+Powers witnessing that the central quadratics have only the zero direction give, for large $N$, every degree-$N$ monomial in their homogeneous ideal. Thus $J^N\subseteq\mathfrak m J^N$. Nakayama gives $J^N=0$. To control the longitudinal variable restrict the separating polynomial of J23 to $p(\alpha)$. Modulo $J$ it vanishes. Factor $p=(\alpha-a)^e q$, with $q(a)\ne0$. Since $q$ is a unit, $\alpha-a$ is nilpotent too. The section has dimension zero.
+
+\bridge{Normalization of a sequence and nilpotence of the normal ideal detect the same impossible direction. Lean also contains a topological isolation lemma. The algebraic application can work in a nonreduced quotient.}
+\sources{SectionRows:section_transverse_nilpotent SectionDimension:section_local_dimension SectionComponent:oversized_forces_line AlgebraicContact:mixing_mem_radical SectionRows:section_free_generate SectionRows:section_rows_of_graph RelativeContact:isolate_relative_contact}
+
+\study{J25}{Which normal equations survive?}{J.2.9 and J.7, pp. 188, 201--202}{Exceptional contact}
+\comparison{Scope}{Both use angle-dependent cancellations before specialization. Some pivots and exceptional charts differ.}{Lean verifies the selected sections and powers needed for the bound. Individual printed row choices may differ.}
+The ambient list is built before specialization. Seven of the eleven lower rows survive removal of four identities. Add 45 residuals, six commutator defects on the last two readings, and three derivatives of each of the first 52 rows. This gives $214$. Adding three derivatives of the 162 appended rows gives $700$. The 56 raw rows used in J22 have a different indexing.
+
+For finite nonzero $a$ put $b=a^2$, $r=sb^2$ and $G_\pm=s(u-1)b\pm(s-u)$. The two cuts below are in addition to scale. Angles remain free.
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lYcl@{}}
+\toprule
+Locus&Measurements&Pivots&Successive powers\\\midrule
+$G_+G_-\ne0$&$z_2=z_4=0$&7&$2,2,2,2,2,2$\\
+$G_+=0,\ r\ne1$&$z_4=z_{15}=0$&7&$2,2,2,2,2,2$\\
+$G_-=0,\ r\ne1$&$z_8=z_6,\ z_{11}=z_4$&6&$2,2,2,2,4,3,2$\\
+$G_-=0,\ r=1$&$z_6=z_8,\ z_2=-z_{15}$&6&$2,2,2,4,2,2,2$\\\bottomrule
+\end{tabularx}
+\end{center}
+On the negative locus the remaining linear terms after six eliminations are multiples of $z_{14}$. They must be canceled as functions of $\alpha$ before specializing. Otherwise the estimate in J24 can lose one normal power. In the progression chart Lean avoids an auxiliary exclusion $b=11$ by using $1/11$ in the other order. The new positive axial ratio cannot satisfy $u'/11=-1$.
+
+A fourth power in this table comes from multiplying quadratic initial equations by polynomials. It is not a fourth-order initial equation. Indeed on the ordinary part of $E_4$ two transverse cuts succeed while a fixed-angle conic and cubic have a common direction. The second transverse cut is available because we stopped fixing the angle.
+\bridge{A failed pivot, a new tangent direction on one slice, and a large component are three different phenomena. Each transition between them needs proof.}
+\sources{PlusSection:relative MinusSections:progression_section ExactLines:finite_hit MinusSections:open_section ExactLines:reciprocal ThirdOrdinary:finite_contact}
+
+\study{J26}{The endpoints and the last collision}{J.6.5, J.7.4, K, pp. 199, 202, 204}{The finite list}
+\comparison{Scope}{Both proofs separate the endpoints from a possible collision. Lean counts the remaining points explicitly.}{The formal endpoint tests dispose of six. Only a geometric progression needs the last two points.}
+At zero mixing, five pivot rows solve for $z_5,z_7,z_8,z_{10},z_{12}$. Two more linear variations must be removed before taking central quadratics. As a check on what is evaluated, set $m=(u-1)/(s-u)$ and $p=sm$. One corrected row specializes to
+\[
+                       2mp F_{212}+(m+1)F_{55}.
+\]
+The coefficient of $F_{40}$ has disappeared at zero. Omitting it before the moving correction would require a separate proof of uniform order.
+
+Each of four pairs of cuts uses one cube and seven squares on eight residual coordinates. The first three pairs can all fail only for $h=(s-1)/(u-1)=2$. The last uses $z_2=z_{16}$ and $z_3=z_6$. Since $s=2u-1>0$, one has $u>1/2$ and the remaining possible pole $4688/17447$ is excluded. Infinity is zero mixing with the planar labels exchanged.
+
+\lead{What is left before these tests?} The ordinary relative calculation initially leaves two endpoints and the roots of the two factors $G_\pm$ per axis. The sign calculations reduce this to six endpoints across all three axes and, on a geometric progression, two more points on the middle axis. These are the points still requiring an incidence test.
+
+To check the last assertion in the positive sign chart, impose $r=1$ and $G_+=0$. Write $b=\pm1/\sqrt{s}$. The positive choice gives $(\sqrt{s}-1)(u+\sqrt{s})=0$, impossible. The negative choice forces $u=\sqrt{s}$, hence $ua^2=-1$. The axial stretch squared is the geometric mean of the other two. The parameter $a$ is imaginary even though the spectrum is positive.
+\bridge{The final fixed list has six or eight points depending on the spectrum. The endpoint tests eliminate six. The remaining two share one algebraic calculation.}
+\sources{PaperExact:section_sample_count PaperExact:dimension_iff_samples UnmixSections:component_bound UnmixSections:available ExactLines:through_point}
+
+\study{J27}{Two quartics in place of three}{J.6.5, p. 199}{A genuinely different witness}
+\comparison{Different proof}{Lean keeps the mixed quartic and replaces two separate axis tests with a single quartic valid on both axes.}{Lean proves the same isolation. Its two witnesses bypass the exceptional denominators of the printed three-test calculation.}
+At $s=u^2$, $ua^2=-1$, impose $z_0=z_1=z_4=0$. The seven pivot rows are $0,7,18,40,52,55,79$. In free order $(2,6,7,9,11,13,15)$ the five successive squares leave
+\[
+              y=(x,0,T/(2a),0,-T/(2a),0,T).
+\]
+The paper tests $x^2T^2$, then uses a quartic on each axis, with specializations at bad denominators. Lean keeps a mixed test and chooses a single second combination for both axes. The first quartic restricts to
+\[
+                     768a^6(a^2-1)x^2T^2.
+\]
+The other, \emph{on the union of the axes}, is
+\[
+                4a^{14}(a^2-1)P(-a^2)(x^4+T^4).
+\]
+Here $P$ is reciprocal of degree ten. Its coefficients from degree zero to five are
+\[
+\begin{gathered}
+12441600,\quad 791285760,\quad 10433525760,\\
+46601256960,\quad 68543262720,\quad 63193374720 .
+\end{gathered}
+\]
+The argument uses positivity at $-a^2=1/u$. The mixed coefficient is nonzero, so $xT=0$. Only then does $x^4+T^4=0$ force the origin. Over $\C$ the second equation by itself has many nonzero solutions.
+
+\lead{The order of restriction.} All second- and third-degree coefficients must cancel on the full seven-dimensional free space before a fourth-order constraint may be read on the plane. Otherwise a cubic transverse to the plane could enter degree four along a bent path. The second combination uses 21 different ambient rows. Sixteen require fourth-order readings and five appear with coordinate multipliers, so their third order suffices.
+\bridge{The two quartics change the witness and avoid the positive-spectrum pole cases of the printed test. They leave the local dimension conclusion and the collision hypotheses intact.}
+\sources{AxialSeparation:separates AxialPositive:axes_nonzero ClaspCollision:local_bound ClaspCollision:all_cubics ClaspCollision:values AxialApproximation:pivot_graph}
+
+\study{J28}{Returning from the section to the cone}{J.S1--J.S5 and K, pp. 175--205}{Dependency and limits}
+\comparison{Scope}{The proofs meet at the same dimension bound, even where the local tests differ.}{The joint project proves the bound and uses it in the classification. The general regularity input remains separate.}
+As a check on the preceding quartics, suppose two solutions of the pivot equations agree through order $r-1$ along a line of free coordinates. A corrected row $F$ with $\dd F_0=0$ has the same value modulo order $r+1$ on those paths. Every term of its difference contains the discrepancy and at least one more factor vanishing at the origin. Thus a cubic path suffices to read a quartic. Agreement on axes is used at the last step only. This explains both the savings and the insistence on checking the lower terms everywhere.
+
+\lead{The complete implication.} Choose the invariant family inside a given prime component. A spatially constant point gives a tangent contradiction. A moving family gives the impossible center. A stationary ray provides a cylinder. If the component has dimension greater than three, a good angle shows it cannot contain that cylinder line. At each relative test a contact would force containment. The remaining collision is excluded by fixed sections. This exhausts the alternatives.
+
+The ordered integration theorem feeds the checked section data to the classifier. The any-order proof selects the family in the original component and changes its generating frame when needed. Neither route deduces a theorem about an independently truncated cone from a theorem about the full cone. Containment of the finite equations in the component ideal suffices in the direction actually used.
+
+\lead{What survives a change of language?} The degree obstruction has a conventional reconstruction in J05 and J12. The finite sampling argument and the lattice comparison prove their own conclusions without those reconstructions. The endpoint and quartic work supplies different polynomial witnesses. Nothing here proves every optional fixed-angle refinement or turns the external replay programs into Lean theorems.
+
+\refline{The primary records include \path{lean-appendix-j/evidence/checks.txt}, \path{integration/Audit.lean} within that project, and the two maps. The 141-page \emph{Progress} guide is useful for locating earlier conditional steps. Its dated boundaries must be read with the joint audit.}
+\bridge{The final interface is a dimension bound for the paper ring. Morrey's theorem is absent from this implication. It is present in the necessity direction for general marked placements.}
+\sources{ClaspFinish:dimension PaperExact:ordered_dimension_from_endpoint_sections PaperClassification:finite_classification ClaspFinish:sections AnyLabels:component_any_labels PaperClassification:fixed_classification}
+\end{document}
+

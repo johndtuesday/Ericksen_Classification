@@ -1,0 +1,1224 @@
+{
+  "command": [
+    "--full",
+    "--jobs",
+    "5",
+    "--report",
+    "verification/runs/full"
+  ],
+  "jobs": [
+    {
+      "id": "six-constitutive-laws",
+      "tier": "smoke",
+      "stages": [
+        {
+          "arguments": [
+            "check_kinematics.py"
+          ],
+          "returncode": 0,
+          "seconds": 0.402,
+          "stdout_sha256": "b6d1e0abd066bf2b6b5a09a45147861611651e3e5ba4560e771000324f446b05",
+          "log": "six-constitutive-laws.1.txt"
+        }
+      ],
+      "status": "passed",
+      "input_group_sha256": "7a38d7b683bec7635c7fc60776a68624f22341b53db21cc5b1a6db51b4f07ad8",
+      "target": "\u00a79, six constitutive tests and Table 9",
+      "seconds": 0.408,
+      "environment": {
+        "sympy": "1.14.0",
+        "mpmath": "1.3.0",
+        "python-flint": "0.9.0",
+        "numpy": "2.3.5",
+        "scipy": "1.17.0",
+        "threadpoolctl": "3.6.0",
+        "python": "3.12.16",
+        "FLINT": "3.6.0"
+      },
+      "exit_code": 0
+    },
+    {
+      "id": "energy-jet-coefficients",
+      "tier": "smoke",
+      "stages": [
+        {
+          "arguments": [
+            "check_algebra.py"
+          ],
+          "returncode": 0,
+          "seconds": 8.742,
+          "stdout_sha256": "e97faee845f3b11a996a042c66d2ca2fca41c89d26f08b30d71412a40acbf64a",
+          "log": "energy-jet-coefficients.1.txt"
+        }
+      ],
+      "status": "passed",
+      "input_group_sha256": "9a79ee5c8b4a46000d89a674c3798f9c95d1ecf566178062440d9c16239a7c63",
+      "target": "\u00a79, nine curl coefficients and quadratic determinant",
+      "seconds": 8.749,
+      "environment": {
+        "sympy": "1.14.0",
+        "mpmath": "1.3.0",
+        "python-flint": "0.9.0",
+        "numpy": "2.3.5",
+        "scipy": "1.17.0",
+        "threadpoolctl": "3.6.0",
+        "python": "3.12.16",
+        "FLINT": "3.6.0"
+      },
+      "exit_code": 0
+    },
+    {
+      "id": "phase-and-projector-identities",
+      "tier": "smoke",
+      "stages": [
+        {
+          "arguments": [
+            "check_phase.py"
+          ],
+          "returncode": 0,
+          "seconds": 0.591,
+          "stdout_sha256": "74932a9f33a63c0df47dd36971e51733fce54dc256c800d204fc3f79cade0f06",
+          "log": "phase-and-projector-identities.1.txt"
+        }
+      ],
+      "status": "passed",
+      "input_group_sha256": "ac4f6b46a09b6997ff9b0e42af2a8db308a5701ea5e1277bb1291706ceada629",
+      "target": "\u00a76 and Appendix H, phase symbol and projector-work decomposition",
+      "seconds": 0.605,
+      "environment": {
+        "sympy": "1.14.0",
+        "mpmath": "1.3.0",
+        "python-flint": "0.9.0",
+        "numpy": "2.3.5",
+        "scipy": "1.17.0",
+        "threadpoolctl": "3.6.0",
+        "python": "3.12.16",
+        "FLINT": "3.6.0"
+      },
+      "exit_code": 0
+    },
+    {
+      "id": "family-jacobians",
+      "tier": "smoke",
+      "stages": [
+        {
+          "arguments": [
+            "check_family_jacobians.py"
+          ],
+          "returncode": 0,
+          "seconds": 0.43,
+          "stdout_sha256": "4fee64fa78cf0ad53e3ecbea5fbd9bcb3b2617795c55496d81c23e07a722fe50",
+          "log": "family-jacobians.1.txt"
+        }
+      ],
+      "status": "passed",
+      "input_group_sha256": "df91a4fac7d91e4bd86feec8c9d1be9bb11c2240cad6b4daa52526249bab32de",
+      "target": "Table 11, local family atlas",
+      "seconds": 0.434,
+      "environment": {
+        "sympy": "1.14.0",
+        "mpmath": "1.3.0",
+        "python-flint": "0.9.0",
+        "numpy": "2.3.5",
+        "scipy": "1.17.0",
+        "threadpoolctl": "3.6.0",
+        "python": "3.12.16",
+        "FLINT": "3.6.0"
+      },
+      "exit_code": 0
+    },
+    {
+      "id": "straight-director-twist",
+      "tier": "smoke",
+      "stages": [
+        {
+          "arguments": [
+            "check_twist_example.py"
+          ],
+          "returncode": 0,
+          "seconds": 0.61,
+          "stdout_sha256": "ed96b7e48e6861b1005d4503dfe5f0c96e0681a4aa462979143be36a75a4adce",
+          "log": "straight-director-twist.1.txt"
+        }
+      ],
+      "status": "passed",
+      "input_group_sha256": "bb988a02125627b05f8939a8469bddd581c35890664e0def5a8210d5f444fbbf",
+      "target": "\u00a76, straight director example",
+      "seconds": 0.613,
+      "environment": {
+        "sympy": "1.14.0",
+        "mpmath": "1.3.0",
+        "python-flint": "0.9.0",
+        "numpy": "2.3.5",
+        "scipy": "1.17.0",
+        "threadpoolctl": "3.6.0",
+        "python": "3.12.16",
+        "FLINT": "3.6.0"
+      },
+      "exit_code": 0
+    },
+    {
+      "id": "bending-pressure",
+      "tier": "smoke",
+      "stages": [
+        {
+          "arguments": [
+            "check_bend.py"
+          ],
+          "returncode": 0,
+          "seconds": 0.558,
+          "stdout_sha256": "15306ba7a989c3a855ef4f3b8f3f29398e7b1f3e7f443ed40ab9d340fbe289aa",
+          "log": "bending-pressure.1.txt"
+        }
+      ],
+      "status": "passed",
+      "input_group_sha256": "6918a03ad122801bd92b3957277705650e6f44e099ee3adc0bbedb7ad641b31f",
+      "target": "\u00a711, block-bend example",
+      "seconds": 0.566,
+      "environment": {
+        "sympy": "1.14.0",
+        "mpmath": "1.3.0",
+        "python-flint": "0.9.0",
+        "numpy": "2.3.5",
+        "scipy": "1.17.0",
+        "threadpoolctl": "3.6.0",
+        "python": "3.12.16",
+        "FLINT": "3.6.0"
+      },
+      "exit_code": 0
+    },
+    {
+      "id": "mixed-hessian-and-shear",
+      "tier": "smoke",
+      "stages": [
+        {
+          "arguments": [
+            "check_reconstruction.py"
+          ],
+          "returncode": 0,
+          "seconds": 0.555,
+          "stdout_sha256": "d235be91bf8fd51ae49caf6a538335ad035e9abdf1f677017590280e7ae2fd91",
+          "log": "mixed-hessian-and-shear.1.txt"
+        }
+      ],
+      "status": "passed",
+      "input_group_sha256": "31b211c60b71f2df6e10fe197cd34a07aad9239a778b44c3aaaa225c56849a8f",
+      "target": "Appendices D and E, leaf and mixed-Hessian coefficients",
+      "seconds": 0.557,
+      "environment": {
+        "sympy": "1.14.0",
+        "mpmath": "1.3.0",
+        "python-flint": "0.9.0",
+        "numpy": "2.3.5",
+        "scipy": "1.17.0",
+        "threadpoolctl": "3.6.0",
+        "python": "3.12.16",
+        "FLINT": "3.6.0"
+      },
+      "exit_code": 0
+    },
+    {
+      "id": "marked-curve-and-coordinate-models",
+      "tier": "smoke",
+      "stages": [
+        {
+          "arguments": [
+            "check_case_tree_models.py"
+          ],
+          "returncode": 0,
+          "seconds": 0.51,
+          "stdout_sha256": "4ded7587334f96ce5ef0300ccd80d208ef3c2a0febf83265eef50ee0501308c8",
+          "log": "marked-curve-and-coordinate-models.1.txt"
+        }
+      ],
+      "status": "passed",
+      "input_group_sha256": "d2a69168cf4f0c8463d45394ecdae5d636640fa6aaad53119e1d353f29b7428c",
+      "target": "Figures 3 and 15 and Appendix B, fixed invariant level",
+      "seconds": 0.512,
+      "environment": {
+        "sympy": "1.14.0",
+        "mpmath": "1.3.0",
+        "python-flint": "0.9.0",
+        "numpy": "2.3.5",
+        "scipy": "1.17.0",
+        "threadpoolctl": "3.6.0",
+        "python": "3.12.16",
+        "FLINT": "3.6.0"
+      },
+      "exit_code": 0
+    },
+    {
+      "id": "paired-surface-curvature",
+      "tier": "smoke",
+      "stages": [
+        {
+          "arguments": [
+            "verification_checks.py"
+          ],
+          "returncode": 0,
+          "seconds": 0.791,
+          "stdout_sha256": "5920681fa4480e7c51360be6bff3ff47a93131ca21f5815e329f9d06d66183fa",
+          "log": "paired-surface-curvature.1.txt"
+        }
+      ],
+      "status": "passed",
+      "input_group_sha256": "9da310ef8e78d97d647ea193efd1e9c81e0c2ed78d68956198f55408bf4d475f",
+      "target": "Proposition 11.1 and Appendix B, repeated normal",
+      "seconds": 0.796,
+      "environment": {
+        "sympy": "1.14.0",
+        "mpmath": "1.3.0",
+        "python-flint": "0.9.0",
+        "numpy": "2.3.5",
+        "scipy": "1.17.0",
+        "threadpoolctl": "3.6.0",
+        "python": "3.12.16",
+        "FLINT": "3.6.0"
+      },
+      "exit_code": 0
+    },
+    {
+      "id": "repeated-stretch-curvature",
+      "tier": "smoke",
+      "stages": [
+        {
+          "arguments": [
+            "check_double_stretch.py"
+          ],
+          "returncode": 0,
+          "seconds": 0.397,
+          "stdout_sha256": "1226af5393c258aec97d9a0ff91da5513389a71cda02494883fa279c5e7db9e9",
+          "log": "repeated-stretch-curvature.1.txt"
+        }
+      ],
+      "status": "passed",
+      "input_group_sha256": "12ef6bdf6cc97f35579d8c3b0cb0aa45d9956abd0c1405d8004a0db1ee0433b4",
+      "target": "Proposition C.5, Lemmas C.1\u2013C.4",
+      "seconds": 0.402,
+      "environment": {
+        "sympy": "1.14.0",
+        "mpmath": "1.3.0",
+        "python-flint": "0.9.0",
+        "numpy": "2.3.5",
+        "scipy": "1.17.0",
+        "threadpoolctl": "3.6.0",
+        "python": "3.12.16",
+        "FLINT": "3.6.0"
+      },
+      "exit_code": 0
+    },
+    {
+      "id": "paired-leaf-curvature",
+      "tier": "smoke",
+      "stages": [
+        {
+          "arguments": [
+            "independent_slice_check.py"
+          ],
+          "returncode": 0,
+          "seconds": 0.64,
+          "stdout_sha256": "a3a8c51b066a2ecac3237fff336652973787b7a75d2d8e626d4f473c1be163b9",
+          "log": "paired-leaf-curvature.1.txt"
+        },
+        {
+          "arguments": [
+            "independent_work_check.py"
+          ],
+          "returncode": 0,
+          "seconds": 0.344,
+          "stdout_sha256": "a21d02deed6cf3fa5623ecff0e84461a64d4a104fcada52b5b07009bb92b2c82",
+          "log": "paired-leaf-curvature.2.txt"
+        },
+        {
+          "arguments": [
+            "check_proof_transitions.py"
+          ],
+          "returncode": 0,
+          "seconds": 0.64,
+          "stdout_sha256": "3e0b83d1a868d1e9d329c8caad3a5199e005911125a860d81ad81c960d0cfceb",
+          "log": "paired-leaf-curvature.3.txt"
+        },
+        {
+          "arguments": [
+            "archived_step_1/substep2_verify_paired_normal_algebra.py"
+          ],
+          "returncode": 0,
+          "seconds": 0.455,
+          "stdout_sha256": "3f84f9b3af136152ad519c21c3bd77627449ac10e6673efbeeed871552506973",
+          "log": "paired-leaf-curvature.4.txt"
+        },
+        {
+          "arguments": [
+            "archived_step_1/substep3_verify_codazzi_mixed.py"
+          ],
+          "returncode": 0,
+          "seconds": 0.635,
+          "stdout_sha256": "c7aa59d1b70aff77c082b64bb954cd440741be18160b7d00259aaf715dcc7330",
+          "log": "paired-leaf-curvature.5.txt"
+        },
+        {
+          "arguments": [
+            "historical_controls/code/verify_affirmative_and_ghost_controls.py"
+          ],
+          "returncode": 0,
+          "seconds": 2.85,
+          "stdout_sha256": "3e8c1faddb2bd7a7fc3570cd5c6bb68a8c0e9384c39e258ed79692b40f28364b",
+          "log": "paired-leaf-curvature.6.txt"
+        }
+      ],
+      "status": "passed",
+      "input_group_sha256": "fd4b71b6960f7c54ef75570cd3be72cd8045739d2d0cb57cc6ee75d09a46d30f",
+      "target": "Proposition 13.1, D.1\u2013D.2; shared leaf calculations in E",
+      "seconds": 5.571,
+      "environment": {
+        "sympy": "1.14.0",
+        "mpmath": "1.3.0",
+        "python-flint": "0.9.0",
+        "numpy": "2.3.5",
+        "scipy": "1.17.0",
+        "threadpoolctl": "3.6.0",
+        "python": "3.12.16",
+        "FLINT": "3.6.0"
+      },
+      "exit_code": 0
+    },
+    {
+      "id": "screw-quotient-hessian",
+      "tier": "smoke",
+      "stages": [
+        {
+          "arguments": [
+            "check_screw_hessian.py"
+          ],
+          "returncode": 0,
+          "seconds": 0.484,
+          "stdout_sha256": "f2e7041c29db3293018926b6f1db07a94a4392021e86bb0c9c35d1cad82171e4",
+          "log": "screw-quotient-hessian.1.txt"
+        }
+      ],
+      "status": "passed",
+      "input_group_sha256": "d02f0b4c363178fca5ca2a8f8c75eee78f1a614284fc5d5fdc4ccc104001e4d8",
+      "target": "Proposition 14.1, E.1.2, screw quotient Hessian",
+      "seconds": 0.485,
+      "environment": {
+        "sympy": "1.14.0",
+        "mpmath": "1.3.0",
+        "python-flint": "0.9.0",
+        "numpy": "2.3.5",
+        "scipy": "1.17.0",
+        "threadpoolctl": "3.6.0",
+        "python": "3.12.16",
+        "FLINT": "3.6.0"
+      },
+      "exit_code": 0
+    },
+    {
+      "id": "orthogonal-net-defects",
+      "tier": "smoke",
+      "stages": [
+        {
+          "arguments": [
+            "check_cone_transitions.py"
+          ],
+          "returncode": 0,
+          "seconds": 1.082,
+          "stdout_sha256": "d8a790ee0e7c0617b2c48f106e45a310dc41149c7fce03c19c82995b77b2eca4",
+          "log": "orthogonal-net-defects.1.txt"
+        }
+      ],
+      "status": "passed",
+      "input_group_sha256": "177e80a19b9156bdf061315961af07ab5dd2cdad7e7279ef4575c10958f3e963",
+      "target": "Theorem 15.1, Appendix F, nine-coordinate orthogonal-net slice",
+      "seconds": 1.083,
+      "environment": {
+        "sympy": "1.14.0",
+        "mpmath": "1.3.0",
+        "python-flint": "0.9.0",
+        "numpy": "2.3.5",
+        "scipy": "1.17.0",
+        "threadpoolctl": "3.6.0",
+        "python": "3.12.16",
+        "FLINT": "3.6.0"
+      },
+      "exit_code": 0
+    },
+    {
+      "id": "frame-reconstruction",
+      "tier": "certificate",
+      "stages": [
+        {
+          "arguments": [
+            "audit.py"
+          ],
+          "returncode": 0,
+          "seconds": 42.535,
+          "stdout_sha256": "d535ba83a34b613e5a7f2f9a0ac9769f34208ed13b255a2bf47f1cbf13e57d58",
+          "log": "frame-reconstruction.1.txt"
+        },
+        {
+          "arguments": [
+            "curvature_control.py"
+          ],
+          "returncode": 0,
+          "seconds": 87.096,
+          "stdout_sha256": "e617bc02c341425880292eb980f9f6dda2bff8571ed7fcd9e5083c8bc16eacf8",
+          "log": "frame-reconstruction.2.txt"
+        }
+      ],
+      "status": "passed",
+      "input_group_sha256": "97301751c23e82e1ff6df0bd790da745b629797dd6a6cd4e90f587290b4d6ebf",
+      "target": "Theorem 16.2, \u00a7\u00a7G.1.1\u2013G.1.2, reconstruction",
+      "seconds": 129.638,
+      "environment": {
+        "sympy": "1.14.0",
+        "mpmath": "1.3.0",
+        "python-flint": "0.9.0",
+        "numpy": "2.3.5",
+        "scipy": "1.17.0",
+        "threadpoolctl": "3.6.0",
+        "python": "3.12.16",
+        "FLINT": "3.6.0"
+      },
+      "exit_code": 0
+    },
+    {
+      "id": "zero-bracket-fibre",
+      "tier": "certificate",
+      "stages": [
+        {
+          "arguments": [
+            "central.py"
+          ],
+          "returncode": 0,
+          "seconds": 21.557,
+          "stdout_sha256": "b3493ee3b47cd7c6c8cf9e31c2d5d65e00db2ec9cfa7cec009f50f682c1dd922",
+          "log": "zero-bracket-fibre.1.txt"
+        }
+      ],
+      "status": "passed",
+      "input_group_sha256": "97301751c23e82e1ff6df0bd790da745b629797dd6a6cd4e90f587290b4d6ebf",
+      "target": "Theorem G.S1, \u00a7G.1.3, zero-bracket slice",
+      "seconds": 21.56,
+      "environment": {
+        "sympy": "1.14.0",
+        "mpmath": "1.3.0",
+        "python-flint": "0.9.0",
+        "numpy": "2.3.5",
+        "scipy": "1.17.0",
+        "threadpoolctl": "3.6.0",
+        "python": "3.12.16",
+        "FLINT": "3.6.0"
+      },
+      "exit_code": 0
+    },
+    {
+      "id": "kernel-transport",
+      "tier": "smoke",
+      "stages": [
+        {
+          "arguments": [
+            "unified/rank_incidence.py"
+          ],
+          "returncode": 0,
+          "seconds": 3.573,
+          "stdout_sha256": "2833c12ab6fd1582ecdbf497fd9168731547e19e48b86ced8d3eee489adba495",
+          "log": "kernel-transport.1.txt"
+        },
+        {
+          "arguments": [
+            "unified/geometry_check.py"
+          ],
+          "returncode": 0,
+          "seconds": 1.016,
+          "stdout_sha256": "626f522e09402186605bc2bbe194e69ab715578021669eae49e4cbd276138e30",
+          "log": "kernel-transport.2.txt"
+        }
+      ],
+      "status": "passed",
+      "input_group_sha256": "2d2a80c5c3a948ff3bc477d25cfe39de929b69272b522cb1d46e015a7c6cd0f5",
+      "target": "Lemma G.1 and Theorem 16.2, transport of the kernel",
+      "seconds": 4.596,
+      "environment": {
+        "sympy": "1.14.0",
+        "mpmath": "1.3.0",
+        "python-flint": "0.9.0",
+        "numpy": "2.3.5",
+        "scipy": "1.17.0",
+        "threadpoolctl": "3.6.0",
+        "python": "3.12.16",
+        "FLINT": "3.6.0"
+      },
+      "exit_code": 0
+    },
+    {
+      "id": "orbit-boundary",
+      "tier": "smoke",
+      "stages": [
+        {
+          "arguments": [
+            "verify.py"
+          ],
+          "returncode": 0,
+          "seconds": 0.744,
+          "stdout_sha256": "fb15f7893bf8c2a55ba20871ecbd3d1f5cd0c91a10b02956ced623172b6b6dd2",
+          "log": "orbit-boundary.1.txt"
+        }
+      ],
+      "status": "passed",
+      "input_group_sha256": "380f66620d8cfac00deed4b1d283c527aa28ffd69d4f7cc376c16526806a36e5",
+      "target": "Proposition 17.1, Appendix H, speed-ratio Hamiltonian",
+      "seconds": 0.745,
+      "environment": {
+        "sympy": "1.14.0",
+        "mpmath": "1.3.0",
+        "python-flint": "0.9.0",
+        "numpy": "2.3.5",
+        "scipy": "1.17.0",
+        "threadpoolctl": "3.6.0",
+        "python": "3.12.16",
+        "FLINT": "3.6.0"
+      },
+      "exit_code": 0
+    },
+    {
+      "id": "circle-continuation",
+      "tier": "smoke",
+      "stages": [
+        {
+          "arguments": [
+            "verify_circle_continuation.py"
+          ],
+          "returncode": 0,
+          "seconds": 0.654,
+          "stdout_sha256": "355290bdbddbf6da0ecc301051a122845b56588fe429ddc2259d70703825c692",
+          "log": "circle-continuation.1.txt"
+        }
+      ],
+      "status": "passed",
+      "input_group_sha256": "0e97b03e0192080d2081eb6669769d9ae64ed42fdee0858b9e16840fb7e133af",
+      "target": "Proposition 17.1, Appendix H, closed-circle continuation",
+      "seconds": 0.655,
+      "environment": {
+        "sympy": "1.14.0",
+        "mpmath": "1.3.0",
+        "python-flint": "0.9.0",
+        "numpy": "2.3.5",
+        "scipy": "1.17.0",
+        "threadpoolctl": "3.6.0",
+        "python": "3.12.16",
+        "FLINT": "3.6.0"
+      },
+      "exit_code": 0
+    },
+    {
+      "id": "principal-stream-area",
+      "tier": "smoke",
+      "stages": [
+        {
+          "arguments": [
+            "check_stream.py"
+          ],
+          "returncode": 0,
+          "seconds": 0.711,
+          "stdout_sha256": "3e4db66a2ae900526d2f64951b85f3d498f0036f4a98fa97259eaf039787edcb",
+          "log": "principal-stream-area.1.txt"
+        },
+        {
+          "arguments": [
+            "check_pressure.py"
+          ],
+          "returncode": 0,
+          "seconds": 0.564,
+          "stdout_sha256": "a8a9aa9f8a1befbbab357501efc15bce95854189492cc8d0d4a39aa0bb03d3ef",
+          "log": "principal-stream-area.2.txt"
+        }
+      ],
+      "status": "passed",
+      "input_group_sha256": "4a2cae69b3bce14e3294a1b887bf16f8618e818f4a62bfcda19c7a58b33bfa9d",
+      "target": "\u00a717.2.3 and H, director pressure work",
+      "seconds": 1.276,
+      "environment": {
+        "sympy": "1.14.0",
+        "mpmath": "1.3.0",
+        "python-flint": "0.9.0",
+        "numpy": "2.3.5",
+        "scipy": "1.17.0",
+        "threadpoolctl": "3.6.0",
+        "python": "3.12.16",
+        "FLINT": "3.6.0"
+      },
+      "exit_code": 0
+    },
+    {
+      "id": "twist-transport",
+      "tier": "smoke",
+      "stages": [
+        {
+          "arguments": [
+            "verify.py"
+          ],
+          "returncode": 0,
+          "seconds": 0.588,
+          "stdout_sha256": "a8a9aa9f8a1befbbab357501efc15bce95854189492cc8d0d4a39aa0bb03d3ef",
+          "log": "twist-transport.1.txt"
+        }
+      ],
+      "status": "passed",
+      "input_group_sha256": "f50fa5eb7f966ffee014ee46aceffb6f6fa5496a268b2141a9ffc6eea4377b38",
+      "target": "\u00a717.2.3 and H, twist exchange",
+      "seconds": 0.589,
+      "environment": {
+        "sympy": "1.14.0",
+        "mpmath": "1.3.0",
+        "python-flint": "0.9.0",
+        "numpy": "2.3.5",
+        "scipy": "1.17.0",
+        "threadpoolctl": "3.6.0",
+        "python": "3.12.16",
+        "FLINT": "3.6.0"
+      },
+      "exit_code": 0
+    },
+    {
+      "id": "cylinder-rigidity",
+      "tier": "smoke",
+      "stages": [
+        {
+          "arguments": [
+            "check_identities.py"
+          ],
+          "returncode": 0,
+          "seconds": 0.825,
+          "stdout_sha256": "38a996a2bddcab3d77ac5c45d7451c306db2d6242bd8728c5228dcd8f549b93a",
+          "log": "cylinder-rigidity.1.txt"
+        }
+      ],
+      "status": "passed",
+      "input_group_sha256": "d37416b283d0ec49d44eaf6d04af4daae9c5d474a32b64efb79fdbb720d20015",
+      "target": "\u00a7H.8, local linear modes and cylinder rigidity",
+      "seconds": 0.826,
+      "environment": {
+        "sympy": "1.14.0",
+        "mpmath": "1.3.0",
+        "python-flint": "0.9.0",
+        "numpy": "2.3.5",
+        "scipy": "1.17.0",
+        "threadpoolctl": "3.6.0",
+        "python": "3.12.16",
+        "FLINT": "3.6.0"
+      },
+      "exit_code": 0
+    },
+    {
+      "id": "two-screws-at-infinity",
+      "tier": "smoke",
+      "stages": [
+        {
+          "arguments": [
+            "check.py"
+          ],
+          "returncode": 0,
+          "seconds": 0.474,
+          "stdout_sha256": "c52517f96ae48362e9906e0ac84b903b4df4d53f683a75573d148b0e09fa9e78",
+          "log": "two-screws-at-infinity.1.txt"
+        }
+      ],
+      "status": "passed",
+      "input_group_sha256": "f61f83f91b2014efc68530298612d33ec5ca0a43f01c0e67036302a81f5ca5d6",
+      "target": "\u00a7H.9, two screws at infinity",
+      "seconds": 0.475,
+      "environment": {
+        "sympy": "1.14.0",
+        "mpmath": "1.3.0",
+        "python-flint": "0.9.0",
+        "numpy": "2.3.5",
+        "scipy": "1.17.0",
+        "threadpoolctl": "3.6.0",
+        "python": "3.12.16",
+        "FLINT": "3.6.0"
+      },
+      "exit_code": 0
+    },
+    {
+      "id": "paired-squared-norms",
+      "tier": "smoke",
+      "stages": [
+        {
+          "arguments": [
+            "check_paired_norm.py"
+          ],
+          "returncode": 0,
+          "seconds": 0.9,
+          "stdout_sha256": "1649bd0e256b6ede3bfb604d4b400d6030d13fcec9fa3ab0b87003a29debf631",
+          "log": "paired-squared-norms.1.txt"
+        }
+      ],
+      "status": "passed",
+      "input_group_sha256": "56ba641140aae0d58cd2fae38924c8df299a61573ea3a4538e2e3bd239b28742",
+      "target": "Lemma I.1, paired squared norms",
+      "seconds": 0.901,
+      "environment": {
+        "sympy": "1.14.0",
+        "mpmath": "1.3.0",
+        "python-flint": "0.9.0",
+        "numpy": "2.3.5",
+        "scipy": "1.17.0",
+        "threadpoolctl": "3.6.0",
+        "python": "3.12.16",
+        "FLINT": "3.6.0"
+      },
+      "exit_code": 0
+    },
+    {
+      "id": "quotient-pressure-divergence",
+      "tier": "smoke",
+      "stages": [
+        {
+          "arguments": [
+            "check.py"
+          ],
+          "returncode": 0,
+          "seconds": 1.499,
+          "stdout_sha256": "bdab2219fd1d7a3a36097d1fc26b3f4af693bf55303b302089ef29f44d8d6a5d",
+          "log": "quotient-pressure-divergence.1.txt"
+        }
+      ],
+      "status": "passed",
+      "input_group_sha256": "c37d720bf08d730b0c5cc0ae131f21db68ab13d413c5fc502c49e1cdadfb8461",
+      "target": "I.2.2, barred longitudinal/transverse quotient divergence",
+      "seconds": 1.5,
+      "environment": {
+        "sympy": "1.14.0",
+        "mpmath": "1.3.0",
+        "python-flint": "0.9.0",
+        "numpy": "2.3.5",
+        "scipy": "1.17.0",
+        "threadpoolctl": "3.6.0",
+        "python": "3.12.16",
+        "FLINT": "3.6.0"
+      },
+      "exit_code": 0
+    },
+    {
+      "id": "mixed-homothety",
+      "tier": "smoke",
+      "stages": [
+        {
+          "arguments": [
+            "check.py"
+          ],
+          "returncode": 0,
+          "seconds": 0.806,
+          "stdout_sha256": "f0ec66b8d3949eeb88adbc4625eca23b376e0918bb8b11bc2ac52bb639567335",
+          "log": "mixed-homothety.1.txt"
+        }
+      ],
+      "status": "passed",
+      "input_group_sha256": "c8861186cb68bb643cab392d25acd6896d5940b2ded760e61f4ab29862b6141e",
+      "target": "\u00a7I.2, mixed proper homotheties",
+      "seconds": 0.807,
+      "environment": {
+        "sympy": "1.14.0",
+        "mpmath": "1.3.0",
+        "python-flint": "0.9.0",
+        "numpy": "2.3.5",
+        "scipy": "1.17.0",
+        "threadpoolctl": "3.6.0",
+        "python": "3.12.16",
+        "FLINT": "3.6.0"
+      },
+      "exit_code": 0
+    },
+    {
+      "id": "paired-pole-angle",
+      "tier": "smoke",
+      "stages": [
+        {
+          "arguments": [
+            "check_angle.py"
+          ],
+          "returncode": 0,
+          "seconds": 0.61,
+          "stdout_sha256": "1dffea657a33809cddbdd6781615523394991022a5bca6a391dfc0be87c60249",
+          "log": "paired-pole-angle.1.txt"
+        },
+        {
+          "arguments": [
+            "check_pressure.py"
+          ],
+          "returncode": 0,
+          "seconds": 0.583,
+          "stdout_sha256": "a8a9aa9f8a1befbbab357501efc15bce95854189492cc8d0d4a39aa0bb03d3ef",
+          "log": "paired-pole-angle.2.txt"
+        }
+      ],
+      "status": "passed",
+      "input_group_sha256": "645a4abc60a057be587dc51ddf9e61dc6ee38347e51e36a47f1a023d514b107f",
+      "target": "Appendix I, paired polar rays and transverse angular transport",
+      "seconds": 1.195,
+      "environment": {
+        "sympy": "1.14.0",
+        "mpmath": "1.3.0",
+        "python-flint": "0.9.0",
+        "numpy": "2.3.5",
+        "scipy": "1.17.0",
+        "threadpoolctl": "3.6.0",
+        "python": "3.12.16",
+        "FLINT": "3.6.0"
+      },
+      "exit_code": 0
+    },
+    {
+      "id": "symmetry-boundary",
+      "tier": "certificate",
+      "stages": [
+        {
+          "arguments": [
+            "symbols.py"
+          ],
+          "returncode": 0,
+          "seconds": 0.996,
+          "stdout_sha256": "1857c0602a22b98f40554c88e2b50a97f6e911ea84bda547e2266ae2addfbe33",
+          "log": "symmetry-boundary.1.txt"
+        },
+        {
+          "arguments": [
+            "lie_check.py"
+          ],
+          "returncode": 0,
+          "seconds": 0.409,
+          "stdout_sha256": "465efe154ede78f73a846fdd1e02f5c8c6f25f8a1d6c2802a84ccd902b0c1ca3",
+          "log": "symmetry-boundary.2.txt"
+        },
+        {
+          "arguments": [
+            "operator_check.py"
+          ],
+          "returncode": 0,
+          "seconds": 1.273,
+          "stdout_sha256": "21a13ef022efc6684d9dbb190455a8c61f05a90c1f0ea766577b89e587cfb04c",
+          "log": "symmetry-boundary.3.txt"
+        },
+        {
+          "arguments": [
+            "tangent.py"
+          ],
+          "returncode": 0,
+          "seconds": 6.374,
+          "stdout_sha256": "e89c4e4845c2d3ead3e9def196f1169926ca7fee63bf8c392cefb1e9c55cdd45",
+          "log": "symmetry-boundary.4.txt"
+        },
+        {
+          "arguments": [
+            "replay.py"
+          ],
+          "returncode": 0,
+          "seconds": 17.622,
+          "stdout_sha256": "5c61b2d9ede832d4cfcbd67f542ceff5da38360cdffdea0aa4ddfb65bea5a4c6",
+          "log": "symmetry-boundary.5.txt"
+        }
+      ],
+      "status": "passed",
+      "input_group_sha256": "8ebea085b1edaf7520fbeeb0889fa7ced82d89e09ee803dd70c5fb62ea4bb6c8",
+      "target": "\u00a7\u00a7J.1.5\u2013J.1.9, generator lifts, benchmark directions, constant states and ambient Heisenberg tangent minors",
+      "seconds": 26.713,
+      "environment": {
+        "sympy": "1.14.0",
+        "mpmath": "1.3.0",
+        "python-flint": "0.9.0",
+        "numpy": "2.3.5",
+        "scipy": "1.17.0",
+        "threadpoolctl": "3.6.0",
+        "python": "3.12.16",
+        "FLINT": "3.6.0"
+      },
+      "exit_code": 0
+    },
+    {
+      "id": "stationary-cylinder-ray",
+      "tier": "certificate",
+      "stages": [
+        {
+          "arguments": [
+            "geometry.py"
+          ],
+          "returncode": 0,
+          "seconds": 0.893,
+          "stdout_sha256": "334439ed5e0c2476367fdbb368740a1f4b91b61e65e177bf49c8200634152c5e",
+          "log": "stationary-cylinder-ray.1.txt"
+        },
+        {
+          "arguments": [
+            "verify.py"
+          ],
+          "returncode": 0,
+          "seconds": 63.357,
+          "stdout_sha256": "ea90871b28e3482f97722b6c4812cb5475b88829724fad9dfbd907bcd110c2f0",
+          "log": "stationary-cylinder-ray.2.txt"
+        }
+      ],
+      "status": "passed",
+      "input_group_sha256": "6baaa8b7d6a94c70b8307adf197a073e675ce889ddf88bb4e12b34da2d3d77c2",
+      "target": "\u00a7J.2, stationary rays",
+      "seconds": 64.262,
+      "environment": {
+        "sympy": "1.14.0",
+        "mpmath": "1.3.0",
+        "python-flint": "0.9.0",
+        "numpy": "2.3.5",
+        "scipy": "1.17.0",
+        "threadpoolctl": "3.6.0",
+        "python": "3.12.16",
+        "FLINT": "3.6.0"
+      },
+      "exit_code": 0
+    },
+    {
+      "id": "moving-curve-center",
+      "tier": "certificate",
+      "stages": [
+        {
+          "arguments": [
+            "verify.py"
+          ],
+          "returncode": 0,
+          "seconds": 1.271,
+          "stdout_sha256": "d3f351ea4af0c2ccde9801ba645cb61348facb44164679c385e2cee2b1f7bd64",
+          "log": "moving-curve-center.1.txt"
+        }
+      ],
+      "status": "passed",
+      "input_group_sha256": "d3f46bf4930de74188df5cd6aefa7a6ff335e3fe8e3e3a691350ac58e19f2d3d",
+      "target": "J.S2, moving projective curve",
+      "seconds": 1.273,
+      "environment": {
+        "sympy": "1.14.0",
+        "mpmath": "1.3.0",
+        "python-flint": "0.9.0",
+        "numpy": "2.3.5",
+        "scipy": "1.17.0",
+        "threadpoolctl": "3.6.0",
+        "python": "3.12.16",
+        "FLINT": "3.6.0"
+      },
+      "exit_code": 0
+    },
+    {
+      "id": "cylinder-normal-sections",
+      "tier": "certificate",
+      "stages": [
+        {
+          "arguments": [
+            "replay.py"
+          ],
+          "returncode": 0,
+          "seconds": 261.58,
+          "stdout_sha256": "3e08c2645dfee15ebd238b7b9c575875c3192bc2fb1f4e35e29455fed3c1eb87",
+          "log": "cylinder-normal-sections.1.txt"
+        }
+      ],
+      "status": "passed",
+      "input_group_sha256": "abf77203d5c14c49120e0299bc7b4a8364d36b03c5ef16f1cd78aaac5f0761a1",
+      "target": "\u00a7\u00a7J.2.9 and J.5, normal sections at the specified cylinder controls",
+      "seconds": 261.585,
+      "environment": {
+        "sympy": "1.14.0",
+        "mpmath": "1.3.0",
+        "python-flint": "0.9.0",
+        "numpy": "2.3.5",
+        "scipy": "1.17.0",
+        "threadpoolctl": "3.6.0",
+        "python": "3.12.16",
+        "FLINT": "3.6.0"
+      },
+      "exit_code": 0
+    },
+    {
+      "id": "cylinder-angle-relative",
+      "tier": "certificate",
+      "stages": [
+        {
+          "arguments": [
+            "replay.py"
+          ],
+          "returncode": 0,
+          "seconds": 37.996,
+          "stdout_sha256": "5a998e99d985130f0f442b4079da8a952f40f5b0d69b5fd7c0a1c7bcee9010cb",
+          "log": "cylinder-angle-relative.1.txt"
+        },
+        {
+          "arguments": [
+            "good_point.py"
+          ],
+          "returncode": 0,
+          "seconds": 2.61,
+          "stdout_sha256": "b89a6797c1e2c1ae2cbc7823c0f61dd5d576374d332368f6b8858ba7d6e8cb2b",
+          "log": "cylinder-angle-relative.2.txt"
+        }
+      ],
+      "status": "passed",
+      "input_group_sha256": "0ba4aa59816faa261af09b7248ee1ccd2cc116b87162a38060b41a058ce5d1cd",
+      "target": "\u00a7J.5 and J.S3, fixed-mixing normal equations and an ordinary point on every cylinder line",
+      "seconds": 40.615,
+      "environment": {
+        "sympy": "1.14.0",
+        "mpmath": "1.3.0",
+        "python-flint": "0.9.0",
+        "numpy": "2.3.5",
+        "scipy": "1.17.0",
+        "threadpoolctl": "3.6.0",
+        "python": "3.12.16",
+        "FLINT": "3.6.0"
+      },
+      "exit_code": 0
+    },
+    {
+      "id": "cylinder-collision-E3",
+      "tier": "certificate",
+      "stages": [
+        {
+          "arguments": [
+            "replay.py"
+          ],
+          "returncode": 0,
+          "seconds": 72.732,
+          "stdout_sha256": "35259f12877cd0bec34f831233a4b41b503da8404d6f512f43ff33720c3b6675",
+          "log": "cylinder-collision-E3.1.txt"
+        }
+      ],
+      "status": "passed",
+      "input_group_sha256": "c82c3b9e7a17efff18cb3c1a2353d2bf02999c42e0042fcafb9fe0171ab2b3d2",
+      "target": "J.S4, first exceptional divisor and collision",
+      "seconds": 72.743,
+      "environment": {
+        "sympy": "1.14.0",
+        "mpmath": "1.3.0",
+        "python-flint": "0.9.0",
+        "numpy": "2.3.5",
+        "scipy": "1.17.0",
+        "threadpoolctl": "3.6.0",
+        "python": "3.12.16",
+        "FLINT": "3.6.0"
+      },
+      "exit_code": 0
+    },
+    {
+      "id": "cylinder-endpoints-E4",
+      "tier": "certificate",
+      "stages": [
+        {
+          "arguments": [
+            "replay.py"
+          ],
+          "returncode": 0,
+          "seconds": 15.13,
+          "stdout_sha256": "e45b6866673e17a4301e58b6069603beaca69811bed347117dda429e621f691f",
+          "log": "cylinder-endpoints-E4.1.txt"
+        },
+        {
+          "arguments": [
+            "discovery/check.py"
+          ],
+          "returncode": 0,
+          "seconds": 72.803,
+          "stdout_sha256": "e7f705ad59922eb059bffca7555234cdbfefb9cee71fa8c26b06a30bcf19e89b",
+          "log": "cylinder-endpoints-E4.2.txt"
+        }
+      ],
+      "status": "passed",
+      "input_group_sha256": "7eb7f08a806f7d0dddc1e660895157571545f0e85556e01af8f4195648a2701d",
+      "target": "J.S5 and \u00a7J.7, endpoints and second divisor",
+      "seconds": 87.961,
+      "environment": {
+        "sympy": "1.14.0",
+        "mpmath": "1.3.0",
+        "python-flint": "0.9.0",
+        "numpy": "2.3.5",
+        "scipy": "1.17.0",
+        "threadpoolctl": "3.6.0",
+        "python": "3.12.16",
+        "FLINT": "3.6.0"
+      },
+      "exit_code": 0
+    },
+    {
+      "id": "reselect-symmetry-minors",
+      "tier": "full",
+      "stages": [
+        {
+          "arguments": [
+            "replay.py",
+            "--reselect"
+          ],
+          "returncode": 0,
+          "seconds": 67.921,
+          "stdout_sha256": "5c61b2d9ede832d4cfcbd67f542ceff5da38360cdffdea0aa4ddfb65bea5a4c6",
+          "log": "reselect-symmetry-minors.1.txt"
+        }
+      ],
+      "status": "passed",
+      "input_group_sha256": "8ebea085b1edaf7520fbeeb0889fa7ced82d89e09ee803dd70c5fb62ea4bb6c8",
+      "target": "\u00a7J.1.6, independent reselection of the weight-six minors at the seventeen benchmark directions",
+      "seconds": 67.928,
+      "environment": {
+        "sympy": "1.14.0",
+        "mpmath": "1.3.0",
+        "python-flint": "0.9.0",
+        "numpy": "2.3.5",
+        "scipy": "1.17.0",
+        "threadpoolctl": "3.6.0",
+        "python": "3.12.16",
+        "FLINT": "3.6.0"
+      },
+      "exit_code": 0
+    }
+  ],
+  "requested": [
+    "six-constitutive-laws",
+    "energy-jet-coefficients",
+    "phase-and-projector-identities",
+    "family-jacobians",
+    "straight-director-twist",
+    "bending-pressure",
+    "mixed-hessian-and-shear",
+    "marked-curve-and-coordinate-models",
+    "paired-surface-curvature",
+    "repeated-stretch-curvature",
+    "paired-leaf-curvature",
+    "screw-quotient-hessian",
+    "orthogonal-net-defects",
+    "frame-reconstruction",
+    "zero-bracket-fibre",
+    "kernel-transport",
+    "orbit-boundary",
+    "circle-continuation",
+    "principal-stream-area",
+    "twist-transport",
+    "cylinder-rigidity",
+    "two-screws-at-infinity",
+    "paired-squared-norms",
+    "quotient-pressure-divergence",
+    "mixed-homothety",
+    "paired-pole-angle",
+    "symmetry-boundary",
+    "stationary-cylinder-ray",
+    "moving-curve-center",
+    "cylinder-normal-sections",
+    "cylinder-angle-relative",
+    "cylinder-collision-E3",
+    "cylinder-endpoints-E4",
+    "reselect-symmetry-minors"
+  ],
+  "environment": {
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "python-flint": "0.9.0",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "threadpoolctl": "3.6.0",
+    "python": "3.12.16",
+    "FLINT": "3.6.0"
+  },
+  "passed": true,
+  "seconds": 273.796
+}

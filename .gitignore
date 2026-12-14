@@ -1,0 +1,11 @@
+.venv/
+verification-output/
+__pycache__/
+*.pyc
+*.aux
+*.toc
+*.figpos
+*.readpos
+
+build/
+.lake/

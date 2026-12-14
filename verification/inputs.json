@@ -1,0 +1,212 @@
+{
+  "checks/bending-pressure": {
+    "check_bend.py": "c1c2ce1b7028212e7fe6a2752a02f5ba256615261fd872ee82d82e124f6293c9"
+  },
+  "checks/circle-continuation": {
+    "verify_circle_continuation.py": "32d312d37626049dbc6e6b6f1c968237424891c0ee95c55dae456ca268c4a703"
+  },
+  "checks/cylinder-angle-relative": {
+    "analyze.py": "b712308faab9d03a4a948d47b41930f87cabfb338d10abd27feddc7dd2f6f919",
+    "attachment.py": "9e1cd00f100acbf13bb48c055521a0263caed7f8cab337cc9f841336beeed787",
+    "certificates/dual_denominators.json": "50f5590385b9884f0bfc48de8623c84a1541e8f164606a2c4cc586c065a9846d",
+    "certificates/forms.json": "3d421138419e3a4c0cbdd625bea46d98eca356536b8893f9d02457e40ef64473",
+    "certificates/plane_forms.json": "fe1e284c156e2fce03b45292381ac5106c061e69ce09aaf85eff5d8cd15f5887",
+    "circuit.json": "c077197052bb79c88c36227acae45ea380122a539f1c861e6d9a48cc6266914f",
+    "circuit.py": "d65614d6f146e4d23a52aac80761eb43305e5c317349b68d1b65330fd64d700d",
+    "cubic_audit.py": "9e33747a04100a6de91de228d82308964132ae90e1d0372e67d0e07208a7e8e1",
+    "derive.py": "8bed7c05015a6af4273f45ddc69835c2b2fe4cac1e735dee66c317e552e2b460",
+    "mixing_cut.py": "d836618749fa539ad50e67b7ecd8f34033c6c26115da30f0d0adf24567ec73b8",
+    "quartic_controls.py": "953378bc9286194c74bb65a2f223a6f0d44823bb29a0f5adaa86b58e3b68cd66",
+    "replay.py": "152b4ec7b054e50864a3727f76989cc7768b1f178d65cca0eb29c6a313263fcc",
+    "symbolic.py": "6c626b2167d296c063ec3b6bbc178de3a16ff878cd0c2fbae6b1155d6c88b138",
+    "verify_forms.py": "a147acda7855c8abe9439de7bdbef720a4c6122021298191b5c22c7ee97019da",
+    "good_point.py": "606e7c6e7f2b1cd8e7fb827cdf59300b5c3b4017647eff9dd2aeed51eea7c801"
+  },
+  "checks/cylinder-collision-E3": {
+    "Kpoints.py": "b6b1de17d4774c0b61aaa9fa670d67930b98c8f88d81746c3a8e36bfaabf5801",
+    "attachment.py": "9e1cd00f100acbf13bb48c055521a0263caed7f8cab337cc9f841336beeed787",
+    "certificates/Kquadratic.json": "c82f4950665d533d97e8e29de63d897719bd2ccccc80fd5c209d99466523af5d",
+    "certificates/Kquartic.json": "5a4a52db3d7291da803ee3f229b670d6bce7717a088984dab3c460d389c7a793",
+    "certificates/certA.json": "5703825f2d15953b5fde226a0fc96b48f92f46d78a1d5808321cb08bed5f7082",
+    "certificates/certB.json": "aa6ed188e04d88c3cc2aa1871fcd156114ed03210ae6929daa0c04bb68ae9961",
+    "certificates/pg4_lin.json": "35c6f2c56f4349e63619bbd1b463dc8945a432e29d099c645fa90834f26331f8",
+    "certificates/pgcert.json": "9e6b33b72b41dc5b83747aa739221151e79cd9335f6c50142650b193ad39bf86",
+    "certificates/pgsquare.json": "5a63f0b585ea7955c50d511387ab2b09d6a6e33225c77857942741bbd69e8162",
+    "circuit.json": "c077197052bb79c88c36227acae45ea380122a539f1c861e6d9a48cc6266914f",
+    "circuit.py": "d65614d6f146e4d23a52aac80761eb43305e5c317349b68d1b65330fd64d700d",
+    "compute.py": "ea6139d6408f69b761cba6f5cda0e56f3d011a75a33a41850e890b97b3eea456",
+    "cover.py": "eaa58ecdf9d203837673d64d18cda00220b2140da074c27a6b5637bc2d4efc25",
+    "crossing.py": "c1b6a46b31e58cb1f340182bb368691286cfab5f0bfb01493462bd294b6cec54",
+    "derive.py": "8bed7c05015a6af4273f45ddc69835c2b2fe4cac1e735dee66c317e552e2b460",
+    "pgpoints.py": "dff40e3601a4f667cb29c1e54c21f7b4b4e6e23dfe0f2adeee7f7a22ecf492cd",
+    "progression.py": "4f71bf21fc2e1daedbdfbbbe05f358929cebdb0bd2bf4216a71326e6470ec5f6",
+    "replay.py": "69ac924751041960d214a6a6a86e853213577ff3747f5d862593b63d9cba8b82",
+    "spectrum.py": "d180c7b216bf2bb3ddd6abfe96410bee3815b68e02fe687b3f3382a0c57749b7",
+    "symbolic.py": "6c626b2167d296c063ec3b6bbc178de3a16ff878cd0c2fbae6b1155d6c88b138",
+    "verify.py": "7a98b8b2c3a2bf096d342372a225c553b475edef807846ea2231472a6e1aeb04"
+  },
+  "checks/cylinder-endpoints-E4": {
+    "attachment.py": "9e1cd00f100acbf13bb48c055521a0263caed7f8cab337cc9f841336beeed787",
+    "certificates/alt11.json": "3b59a4e2641003d41f4c33f7a4e0ad2188a446caf9b808a09e272a305fa996da",
+    "certificates/endC3.json": "7fc5f96014d5ca477c9a03e2e45c524aeb61c89ddfd5c3efe33a15d5c8e3d514",
+    "certificates/endC4.json": "9cb104e08a0dc800ded6acdb5c94fc433a7c5a4308749c7eaa7f0eb37a78c2c8",
+    "certificates/endC5.json": "e647aa1e08431ceb5ca95313660908700a979935e29dc1f51f33c6e1397f340c",
+    "certificates/genminus.json": "ff42182bcbee8b991219ee7e0e8927a9426254da9e95a510f78f3e7916979eb3",
+    "certificates/h2cert15.json": "1db1c86295ba1652cbb1f70e98ed47e4acfce9d81379f057dc16818fdb12e055",
+    "certificates/ordinary_quartic.json": "2fc9f6d559901c6324ccf8bec960900841c5e65cbfaa8f09d14a2ff4a82c960d",
+    "certificates/pluscert.json": "88267a9ba285d807addac6b4a0e1f0b05022bab499d2a4cf6bc27930c1e79e57",
+    "certificates/progminuscert.json": "1903ca5821ee8b3bba9b07b7ebfdcafc9278f9a2d86ba8cbb8e5f02d46c18824",
+    "certificates/relcert.json": "1b5e78f06acc8deb1417d92642a229f620f941b0eecdd0d750981f508dc169e6",
+    "circuit.json": "c077197052bb79c88c36227acae45ea380122a539f1c861e6d9a48cc6266914f",
+    "circuit.py": "d65614d6f146e4d23a52aac80761eb43305e5c317349b68d1b65330fd64d700d",
+    "confluent.py": "514bb638aeedf33db7816bda74c436fecbc01edf603f8c8e624a55267cc9caab",
+    "coverend.py": "4f7678ead95e349f01d4a16f4f4932b0175e1d4da409f45e4e53b54789330e64",
+    "derive.py": "8bed7c05015a6af4273f45ddc69835c2b2fe4cac1e735dee66c317e552e2b460",
+    "discovery/build.py": "232e559af379410c68525db3b3875ed1ff6a1527d856159244c7a59d496a3fa2",
+    "discovery/check.py": "e9065aa5cb682690034a809ab6bc3b71509615e5b40658db4e8674137b57cc5e",
+    "discovery/compute.py": "92c54e08e0cadd2f582e0a367701e3a1fd2ec46232c72da9a3d45fb8abf4bd85",
+    "end.py": "fa0556d36ceb5dc71f0ffbb652811377088742038893b948da3b376b3542e573",
+    "plus.py": "136078df31c6b033c3ddf8b170ae7bb181ab0f6d62b2bd7ee68bad9e2089c265",
+    "progminus.py": "03269cce20020e7095d09661ef1b38b56a8ee63a80588c735d22fec1a76212b0",
+    "relative.py": "fa6d7e97ea737ce8c75a7ea3580cfd698a1d43ff7eff851583f31b440433691e",
+    "replay.py": "0b6aba03f985f68cae05401888edabb2bc3b50625d3de48e05b1490d7b85c60c",
+    "symbolic.py": "6c626b2167d296c063ec3b6bbc178de3a16ff878cd0c2fbae6b1155d6c88b138"
+  },
+  "checks/cylinder-normal-sections": {
+    "attachment.py": "9e1cd00f100acbf13bb48c055521a0263caed7f8cab337cc9f841336beeed787",
+    "circuit.json": "c077197052bb79c88c36227acae45ea380122a539f1c861e6d9a48cc6266914f",
+    "circuit.py": "d65614d6f146e4d23a52aac80761eb43305e5c317349b68d1b65330fd64d700d",
+    "cover.py": "644cfcac9a38c7914e60205af28644949dd6bfcbfbda9df37ab718757fa29345",
+    "emit.py": "d746d07fd3bb66fba351d71845056e2fb92d93fa27452fcb2eda67fe81ef8747",
+    "exact_conic.py": "bb949e8fc7039b8eb25a3437a84380f5aa4493d2c9e52ffbfa0a462dbce0a250",
+    "expected.json": "dfdacf196100d71be17105813c7a1e3cbbf041a1011f5d2e1467a3825b183bb0",
+    "local.py": "c0a558e88a0e90145a1c2b4525c80d154a487b9bd323f94edfc079c837e233b6",
+    "quartic.py": "61ede7f523a50ae3b29e8a49b7a5bc4f27663eee9f9b51adafbd9ebaf497c9db",
+    "replay.py": "f103179f99201a48dd547baa5de4803bb581091162251fa4586a6b1b11a36da3",
+    "rulergcd.py": "12292955315ff528c9ab40aee9da37a88c632cb19de6981fb6966f3fdefd3ff8",
+    "seven.py": "c680a4a1c3f6b1c736917e6e7494d02a7eaafcd86b433db4bc98d894a4d9516b"
+  },
+  "checks/cylinder-rigidity": {
+    "check_identities.py": "c59d2aad51e25b40380843eb6703e3ba8653ff13712e8c68895951e785f9dc6c"
+  },
+  "checks/energy-jet-coefficients": {
+    "check_algebra.py": "0b2dce6b56fb5f06f516ad64cd708a9903750fc3457a09766364f95277b42a5c"
+  },
+  "checks/family-jacobians": {
+    "check_family_jacobians.py": "6090d897d9282be341c9b3a6dd8767b4ad02703505b540544c054c90ddd8ab89"
+  },
+  "checks/frame-reconstruction": {
+    "audit.py": "45f06e49e6d1c55dd3a3abb010d5ca246bb301690af53ccabadc5171deac72d1",
+    "central.py": "b17828790599dc4590fc9e94369ac24ab162b3d4fb34e625aab169e6c6577272",
+    "curvature_control.py": "e469d5fae1029309c6fbed4ebae3c1e8ce5e7fa6bc44e67d295497a13b0bdf99",
+    "state.py": "a80966182ffc3a7c318b1f6b89e99062a0e71c409f333a308132535910d5749e"
+  },
+  "checks/kernel-transport": {
+    "similarity/benchmark_model.json": "e73dc2359dca1c7a20ae132f6276754e93917d294a983c447e1ed457d32e482e",
+    "unified/geometry_check.py": "12df0d3424f1dbfdd7aa912028a18bcd8de1f287d8e4eeef65611fdb3b3c6d40",
+    "unified/rank_incidence.py": "e2b667bc74ee7093d7c9c1e005d0b8d310459473416b77f3fe0451671401f923"
+  },
+  "checks/marked-curve-and-coordinate-models": {
+    "check_case_tree_models.py": "1c3c52a57fc314c7a32fdb735825b6cd30d21e62881abef8174b34a4ec005bbb"
+  },
+  "checks/mixed-hessian-and-shear": {
+    "check_reconstruction.py": "21755794fda539fc3b04af97806ee84e29ab9ca55332808244ab1bce5f7f0658"
+  },
+  "checks/mixed-homothety": {
+    "check.py": "1f61096ff0f770f63953053e931d7c5dfa320ac29b951477c27287843da607fc"
+  },
+  "checks/moving-curve-center": {
+    "verify.py": "30dce1d1de5b0e5209798c886aa870604926b156ecf363f1319a2252f2bdff55"
+  },
+  "checks/orbit-boundary": {
+    "verify.py": "dda9a0eef001196d00cfccefd89b37a0503f5251c1c5f3c47959bcb7868f56a9"
+  },
+  "checks/orthogonal-net-defects": {
+    "check_cone_transitions.py": "6e911badc8551a0c1f4d0c7acb7ab4c85c4f718189bbaadc4a4b9089bb3f0719",
+    "check_proof_transitions.py": "8e89ec98f6d5ad1f732242c278376502c5eccb0fb88195a23d3665d47ef320e7"
+  },
+  "checks/paired-leaf-curvature": {
+    "archived_step_1/substep2_verify_paired_normal_algebra.py": "23d5f1d4c51939496fd4a0edc372dee5fc78056c45886e464f786bc0f5978e47",
+    "archived_step_1/substep3_verify_codazzi_mixed.py": "cc4582b49ae942dfec01e6430e53a89b2395082b406d54117262201ee26bb97f",
+    "check_proof_transitions.py": "8e89ec98f6d5ad1f732242c278376502c5eccb0fb88195a23d3665d47ef320e7",
+    "historical_controls/code/verify_affirmative_and_ghost_controls.py": "eaa9438edaec3999bc3308a25789e57b583ca2d7f1a05b7f1cfe2d17406d2d79",
+    "historical_controls/source_equations/bend_coordinates.py": "7f74f6a20e9af724cd4e003a99069e06f8c0cb2a95930322f19fb1d8fc735496",
+    "historical_controls/source_equations/geometry_core.py": "f23ccfd78e56d44e32a8051943302ca7e99884a9b8f286793629af8cd6b5e897",
+    "independent_slice_check.py": "2771f34cd93fa8de776586b447263a7a1e58a8c1a59fe76cd1581c53735bcc27",
+    "independent_work_check.py": "5c121a1a1751e07b51eb4aeb50f7be73906ec94cd5d5501e23d5ba007ccb14f0"
+  },
+  "checks/paired-pole-angle": {
+    "check_angle.py": "389e5ca7e3f34cad75f38a86b6361d824ad4c0bcdfab2f9c89f95449c9d1048b",
+    "check_pressure.py": "e1c4b63763db1c6f64043fe102df263d269be83bfdb73734395b814a735b39de"
+  },
+  "checks/paired-squared-norms": {
+    "check_paired_norm.py": "163be66b9d5f15db83063409803858638581d3d367a5eb60f1efb513d26050bd"
+  },
+  "checks/paired-surface-curvature": {
+    "verification_checks.py": "e152a9ece90cf6d8ce307a30d527a347251c3b2dce42e5b87acb4a95d827cf9c"
+  },
+  "checks/phase-and-projector-identities": {
+    "check_phase.py": "9e2d8f96d22c61df915ccd1e91051aec3e0cf387b0f433c3a36351f884714bca"
+  },
+  "checks/principal-stream-area": {
+    "check_pressure.py": "e1c4b63763db1c6f64043fe102df263d269be83bfdb73734395b814a735b39de",
+    "check_stream.py": "ee94fb9baedf04ddb2ee314ccd698429d6aa89736a40c3bc61bb8b5a8fc48872"
+  },
+  "checks/quotient-pressure-divergence": {
+    "check.py": "4c59b4603706906f476be61920950de4356348d71a578535130976f1e658ca56"
+  },
+  "checks/repeated-stretch-curvature": {
+    "check_double_stretch.py": "9707464b9cc2a45c5cf7d57ace4307beeb84d4f056e4612ab78c497e63e9ba0c"
+  },
+  "checks/screw-quotient-hessian": {
+    "check_screw_hessian.py": "a72ad1fe5899600b189aaca38defa1a6ab571d1161c5b60f4742a7df71de80e7"
+  },
+  "checks/six-constitutive-laws": {
+    "check_kinematics.py": "faa9083255f967c8eb040ec083dc7fa2b1d8bf33e36f2ce75a3e2b6fa482c651"
+  },
+  "checks/stationary-cylinder-ray": {
+    "attachment.py": "9e1cd00f100acbf13bb48c055521a0263caed7f8cab337cc9f841336beeed787",
+    "circuit.json": "c077197052bb79c88c36227acae45ea380122a539f1c861e6d9a48cc6266914f",
+    "circuit.py": "d65614d6f146e4d23a52aac80761eb43305e5c317349b68d1b65330fd64d700d",
+    "geometry.py": "b5415a9411bab458c60bdc9ea4a0dfa48db3d382a01ad7503bfe852b4db079c0",
+    "raw_coframe.py": "a80966182ffc3a7c318b1f6b89e99062a0e71c409f333a308132535910d5749e",
+    "verify.py": "6899e925a03e17ebfeed7cf6e83bcd649b25403acf3b22385831f8083922861a"
+  },
+  "checks/straight-director-twist": {
+    "check_twist_example.py": "7dc6b1179bedd2b5da2e08fec3e86196ff549fd8feb80b0a9ac3ab641234fabe"
+  },
+  "checks/symmetry-boundary": {
+    "circuit.json": "c077197052bb79c88c36227acae45ea380122a539f1c861e6d9a48cc6266914f",
+    "circuit.py": "d65614d6f146e4d23a52aac80761eb43305e5c317349b68d1b65330fd64d700d",
+    "independent_benchmark.json": "e73dc2359dca1c7a20ae132f6276754e93917d294a983c447e1ed457d32e482e",
+    "lie_check.py": "d5355b3777670d56e8a7869cca6aff8a7a559887788b43c9fa813b266dfe1d38",
+    "operator_check.py": "eda8aa38c1f375415f69106a22a57ec7fc1451087278f4213963f71095f1fd8f",
+    "raw_coframe.py": "a80966182ffc3a7c318b1f6b89e99062a0e71c409f333a308132535910d5749e",
+    "replay.py": "54d5dbb6e54610af1569c5052c943dfc50b0b786bf9a711b203651e4a17050cb",
+    "symbols.py": "bf5857bfb8ebe2bb5b2b23d3da377f0a81ec4b91d9bb1a3cdd80accd3d9b8296",
+    "tangent.py": "7eac98ff2c752ae9a2b1cd4c0d752c2913300ba449528093a33fc4e0fcdc7c78",
+    "witnesses/witness_persist_0_0_1.json": "78a6f158c95f45bc06d23d1886985ccc007dd3f6961e4e69429cff95f5d4b135",
+    "witnesses/witness_persist_0_1_-1.json": "5bbf1f6c3c7f4c4c3081d5414e2660e499412b36c6d0c08d380ebb03c93dabb9",
+    "witnesses/witness_persist_0_1_0.json": "29383907a08c217f6effee5a79da3a164faa35b7967fb34aef463f4c6f6bdfec",
+    "witnesses/witness_persist_0_1_1.json": "b763996591dd49bafefc9803ff56351d02bb47b95674d279aa0ecf27b8e8beeb",
+    "witnesses/witness_persist_1_-1_-1.json": "cf257db1c9f05f97cdc751d49ea2742e911c9fc6a3480eaf74b15af92a5e9ec2",
+    "witnesses/witness_persist_1_-1_0.json": "50b1bb6a9cb43af4416d57659bf6149ec8996d62dd710b7ed0073475bdf1ed7d",
+    "witnesses/witness_persist_1_-1_1.json": "429809528650b93b88e9cb515f3c6b3cdc550aa9d88370510906b5853728e467",
+    "witnesses/witness_persist_1_0_-1.json": "6ef98a25ef16384b71129501e5efa4655a6c8bbd8e675e7950a35d81666f0945",
+    "witnesses/witness_persist_1_0_0.json": "c9655f291f9c2cb9ddaa8c23b1440a1d2d0c1e8c21cbdac98c6ede32d40b66dd",
+    "witnesses/witness_persist_1_0_1.json": "31ef662ec48227989c9659db40ed15781bb4415cb85e6ac54b7041ad4e8f1026",
+    "witnesses/witness_persist_1_1_-1.json": "5fd6597be4714b30e42f5e2399ea447e9e40642304eac483ba52f49ee65f711e",
+    "witnesses/witness_persist_1_1_0.json": "ffb8b5537d6a29ab26c048922106322eacec2e2baee305c6721e3fc27c39a153",
+    "witnesses/witness_persist_1_1_1.json": "53e3568f3692fb2b7f4153b79efbc337bd3b2fe75e41d314ce49da4c6b2ba4a4",
+    "witnesses/witness_persist_2_-13_-1.json": "140d53b8f3792ec81588cc0dbd409ed985a2881f605bed66d0a99151a7364566",
+    "witnesses/witness_persist_2_-13_1.json": "09d7e57b3edf45f5d08450f0fd029c5bf72e7f612a15cb57fdc225d01aa84721",
+    "witnesses/witness_persist_2_13_-1.json": "83e640a277e13c5217dfa2d92a6c1ee59369ab8885ad38baa6c52b11880dcc9e",
+    "witnesses/witness_persist_2_13_1.json": "aad96e9c413040b0cb00bc4e3aea489db1228e97deaca578aa530fd08c1c22a1"
+  },
+  "checks/twist-transport": {
+    "verify.py": "e1c4b63763db1c6f64043fe102df263d269be83bfdb73734395b814a735b39de"
+  },
+  "checks/two-screws-at-infinity": {
+    "check.py": "4beebf7f02e742f5b0e1cf1345c6ca88651617744605a2869ce52122cd30596f"
+  }
+}

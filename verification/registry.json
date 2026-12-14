@@ -1,0 +1,895 @@
+{
+  "jobs": [
+    {
+      "id": "six-constitutive-laws",
+      "directory": "checks/six-constitutive-laws",
+      "stages": [
+        [
+          "check_kinematics.py"
+        ]
+      ],
+      "legacy_aliases": [
+        "KINEMATICS"
+      ],
+      "cost": "smoke",
+      "target": "§9, six constitutive tests and Table 9",
+      "expected": "Differentiate all six stored energies; recover their displayed elastic forces with the half-force convention.",
+      "branch": "Constitutive tests and Case 1",
+      "coefficient_ring": "Real Euclidean charts; rational tensor jets over Q, trigonometric and radical expressions on the oriented real branch.",
+      "hypotheses_and_localizations": "Use the stated regular coordinate factors and positive radii; constitutive tests are on J=1.",
+      "does_not_prove": "Level continuation requires the analytic regularity lemma and regularity of the actual map.",
+      "input_manifest": "verification/inputs.json",
+      "input_group": "checks/six-constitutive-laws",
+      "command": "python verification/run.py --only six-constitutive-laws",
+      "input_group_sha256": "7a38d7b683bec7635c7fc60776a68624f22341b53db21cc5b1a6db51b4f07ad8",
+      "group_digest_encoding": "SHA256 of sorted compact UTF-8 JSON path-to-SHA256 object"
+    },
+    {
+      "id": "energy-jet-coefficients",
+      "directory": "checks/energy-jet-coefficients",
+      "stages": [
+        [
+          "check_algebra.py"
+        ]
+      ],
+      "legacy_aliases": [
+        "JET"
+      ],
+      "cost": "smoke",
+      "target": "§9, nine curl coefficients and quadratic determinant",
+      "expected": "Recover the nine energy-jet coefficients and the determinant used to separate real spectral pairs.",
+      "branch": "Constitutive tests and Case 1",
+      "coefficient_ring": "Real Euclidean charts; rational tensor jets over Q, trigonometric and radical expressions on the oriented real branch.",
+      "hypotheses_and_localizations": "Use the stated regular coordinate factors and positive radii; constitutive tests are on J=1.",
+      "does_not_prove": "Level continuation requires the analytic regularity lemma and regularity of the actual map.",
+      "input_manifest": "verification/inputs.json",
+      "input_group": "checks/energy-jet-coefficients",
+      "command": "python verification/run.py --only energy-jet-coefficients",
+      "input_group_sha256": "9a79ee5c8b4a46000d89a674c3798f9c95d1ecf566178062440d9c16239a7c63",
+      "group_digest_encoding": "SHA256 of sorted compact UTF-8 JSON path-to-SHA256 object"
+    },
+    {
+      "id": "phase-and-projector-identities",
+      "directory": "checks/phase-and-projector-identities",
+      "stages": [
+        [
+          "check_phase.py"
+        ]
+      ],
+      "legacy_aliases": [
+        "PHASE"
+      ],
+      "cost": "smoke",
+      "target": "§6 and Appendix H, phase symbol and projector-work decomposition",
+      "expected": "The phase contraction, pressure Vandermonde and cubic factorization agree identically.",
+      "branch": "Constitutive tests and Case 1",
+      "coefficient_ring": "Real Euclidean charts; rational tensor jets over Q, trigonometric and radical expressions on the oriented real branch.",
+      "hypotheses_and_localizations": "Use the stated regular coordinate factors and positive radii; constitutive tests are on J=1.",
+      "does_not_prove": "Level continuation requires the analytic regularity lemma and regularity of the actual map.",
+      "input_manifest": "verification/inputs.json",
+      "input_group": "checks/phase-and-projector-identities",
+      "command": "python verification/run.py --only phase-and-projector-identities",
+      "input_group_sha256": "ac4f6b46a09b6997ff9b0e42af2a8db308a5701ea5e1277bb1291706ceada629",
+      "group_digest_encoding": "SHA256 of sorted compact UTF-8 JSON path-to-SHA256 object"
+    },
+    {
+      "id": "family-jacobians",
+      "directory": "checks/family-jacobians",
+      "stages": [
+        [
+          "check_family_jacobians.py"
+        ]
+      ],
+      "legacy_aliases": [
+        "JAC"
+      ],
+      "cost": "smoke",
+      "target": "Table 11, local family atlas",
+      "expected": "The six displayed volume factors satisfy their stated Jacobian conditions in the oriented charts.",
+      "branch": "Constitutive tests and Case 1",
+      "coefficient_ring": "Real Euclidean charts; rational tensor jets over Q, trigonometric and radical expressions on the oriented real branch.",
+      "hypotheses_and_localizations": "Use the stated regular coordinate factors and positive radii; constitutive tests are on J=1.",
+      "does_not_prove": "Level continuation requires the analytic regularity lemma and regularity of the actual map.",
+      "input_manifest": "verification/inputs.json",
+      "input_group": "checks/family-jacobians",
+      "command": "python verification/run.py --only family-jacobians",
+      "input_group_sha256": "df91a4fac7d91e4bd86feec8c9d1be9bb11c2240cad6b4daa52526249bab32de",
+      "group_digest_encoding": "SHA256 of sorted compact UTF-8 JSON path-to-SHA256 object"
+    },
+    {
+      "id": "straight-director-twist",
+      "directory": "checks/straight-director-twist",
+      "stages": [
+        [
+          "check_twist_example.py"
+        ]
+      ],
+      "legacy_aliases": [
+        "FRO"
+      ],
+      "cost": "smoke",
+      "target": "§6, straight director example",
+      "expected": "The straight integral lines have the prescribed nonzero Frobenius scalar.",
+      "branch": "Constitutive tests and Case 1",
+      "coefficient_ring": "Real Euclidean charts; rational tensor jets over Q, trigonometric and radical expressions on the oriented real branch.",
+      "hypotheses_and_localizations": "Use the stated regular coordinate factors and positive radii; constitutive tests are on J=1.",
+      "does_not_prove": "Level continuation requires the analytic regularity lemma and regularity of the actual map.",
+      "input_manifest": "verification/inputs.json",
+      "input_group": "checks/straight-director-twist",
+      "command": "python verification/run.py --only straight-director-twist",
+      "input_group_sha256": "bb988a02125627b05f8939a8469bddd581c35890664e0def5a8210d5f444fbbf",
+      "group_digest_encoding": "SHA256 of sorted compact UTF-8 JSON path-to-SHA256 object"
+    },
+    {
+      "id": "bending-pressure",
+      "directory": "checks/bending-pressure",
+      "stages": [
+        [
+          "check_bend.py"
+        ]
+      ],
+      "legacy_aliases": [
+        "BEND"
+      ],
+      "cost": "smoke",
+      "target": "§11, block-bend example",
+      "expected": "Recover energy-specific radial pressure gradients in the polar bending chart.",
+      "branch": "Constitutive tests and Case 1",
+      "coefficient_ring": "Real Euclidean charts; rational tensor jets over Q, trigonometric and radical expressions on the oriented real branch.",
+      "hypotheses_and_localizations": "Use the stated regular coordinate factors and positive radii; constitutive tests are on J=1.",
+      "does_not_prove": "Level continuation requires the analytic regularity lemma and regularity of the actual map.",
+      "input_manifest": "verification/inputs.json",
+      "input_group": "checks/bending-pressure",
+      "command": "python verification/run.py --only bending-pressure",
+      "input_group_sha256": "6918a03ad122801bd92b3957277705650e6f44e099ee3adc0bbedb7ad641b31f",
+      "group_digest_encoding": "SHA256 of sorted compact UTF-8 JSON path-to-SHA256 object"
+    },
+    {
+      "id": "mixed-hessian-and-shear",
+      "directory": "checks/mixed-hessian-and-shear",
+      "stages": [
+        [
+          "check_reconstruction.py"
+        ]
+      ],
+      "legacy_aliases": [
+        "RECONSTRUCTION"
+      ],
+      "cost": "smoke",
+      "target": "Appendices D and E, leaf and mixed-Hessian coefficients",
+      "expected": "Recover the selected shear, Hessian and sign identities printed by the checker.",
+      "branch": "Constitutive tests and Case 1",
+      "coefficient_ring": "Real Euclidean charts; rational tensor jets over Q, trigonometric and radical expressions on the oriented real branch.",
+      "hypotheses_and_localizations": "Use the stated regular coordinate factors and positive radii; constitutive tests are on J=1.",
+      "does_not_prove": "Level continuation requires the analytic regularity lemma and regularity of the actual map.",
+      "input_manifest": "verification/inputs.json",
+      "input_group": "checks/mixed-hessian-and-shear",
+      "command": "python verification/run.py --only mixed-hessian-and-shear",
+      "input_group_sha256": "31b211c60b71f2df6e10fe197cd34a07aad9239a778b44c3aaaa225c56849a8f",
+      "group_digest_encoding": "SHA256 of sorted compact UTF-8 JSON path-to-SHA256 object"
+    },
+    {
+      "id": "marked-curve-and-coordinate-models",
+      "directory": "checks/marked-curve-and-coordinate-models",
+      "stages": [
+        [
+          "check_case_tree_models.py"
+        ]
+      ],
+      "legacy_aliases": [
+        "FIGURES"
+      ],
+      "cost": "smoke",
+      "target": "Figures 3 and 15 and Appendix B, fixed invariant level",
+      "expected": "Positive cell volume and oriented face; fixed-R,Theta helix and fixed-Theta,Z planar spiral; fixed-leaf change of variables.",
+      "branch": "Constitutive tests and Case 1",
+      "coefficient_ring": "Real Euclidean charts; rational tensor jets over Q, trigonometric and radical expressions on the oriented real branch.",
+      "hypotheses_and_localizations": "Use the stated regular coordinate factors and positive radii; constitutive tests are on J=1.",
+      "does_not_prove": "Level continuation requires the analytic regularity lemma and regularity of the actual map.",
+      "input_manifest": "verification/inputs.json",
+      "input_group": "checks/marked-curve-and-coordinate-models",
+      "command": "python verification/run.py --only marked-curve-and-coordinate-models",
+      "input_group_sha256": "d2a69168cf4f0c8463d45394ecdae5d636640fa6aaad53119e1d353f29b7428c",
+      "group_digest_encoding": "SHA256 of sorted compact UTF-8 JSON path-to-SHA256 object"
+    },
+    {
+      "id": "paired-surface-curvature",
+      "directory": "checks/paired-surface-curvature",
+      "stages": [
+        [
+          "verification_checks.py"
+        ]
+      ],
+      "legacy_aliases": [
+        "VAR"
+      ],
+      "cost": "smoke",
+      "target": "Proposition 11.1 and Appendix B, repeated normal",
+      "expected": "The selected Gauss and normal curvature coefficients agree in both developments.",
+      "branch": "Constitutive tests and Case 1",
+      "coefficient_ring": "Real Euclidean charts; rational tensor jets over Q, trigonometric and radical expressions on the oriented real branch.",
+      "hypotheses_and_localizations": "Use the stated regular coordinate factors and positive radii; constitutive tests are on J=1.",
+      "does_not_prove": "Level continuation requires the analytic regularity lemma and regularity of the actual map.",
+      "input_manifest": "verification/inputs.json",
+      "input_group": "checks/paired-surface-curvature",
+      "command": "python verification/run.py --only paired-surface-curvature",
+      "input_group_sha256": "9da310ef8e78d97d647ea193efd1e9c81e0c2ed78d68956198f55408bf4d475f",
+      "group_digest_encoding": "SHA256 of sorted compact UTF-8 JSON path-to-SHA256 object"
+    },
+    {
+      "id": "repeated-stretch-curvature",
+      "directory": "checks/repeated-stretch-curvature",
+      "stages": [
+        [
+          "check_double_stretch.py"
+        ]
+      ],
+      "legacy_aliases": [
+        "DOUBLE"
+      ],
+      "cost": "smoke",
+      "target": "Proposition C.5, Lemmas C.1–C.4",
+      "expected": "Cartesian two-jet curvature identities and angular commutators vanish with the stated signs.",
+      "branch": "Case 2, multiplicity",
+      "coefficient_ring": "Rational Cartesian jets of a real unit director; positive distinct repeated and simple eigenvalues.",
+      "hypotheses_and_localizations": "Unit director; use the positive real metric factors; chartwise commutators on the rank-one leaf.",
+      "does_not_prove": "A parallel line in the repeated plane follows from the real ruling and continuation in C.",
+      "input_manifest": "verification/inputs.json",
+      "input_group": "checks/repeated-stretch-curvature",
+      "command": "python verification/run.py --only repeated-stretch-curvature",
+      "input_group_sha256": "12ef6bdf6cc97f35579d8c3b0cb0aa45d9956abd0c1405d8004a0db1ee0433b4",
+      "group_digest_encoding": "SHA256 of sorted compact UTF-8 JSON path-to-SHA256 object"
+    },
+    {
+      "id": "paired-leaf-curvature",
+      "directory": "checks/paired-leaf-curvature",
+      "stages": [
+        [
+          "independent_slice_check.py"
+        ],
+        [
+          "independent_work_check.py"
+        ],
+        [
+          "check_proof_transitions.py"
+        ],
+        [
+          "archived_step_1/substep2_verify_paired_normal_algebra.py"
+        ],
+        [
+          "archived_step_1/substep3_verify_codazzi_mixed.py"
+        ],
+        [
+          "historical_controls/code/verify_affirmative_and_ghost_controls.py"
+        ]
+      ],
+      "legacy_aliases": [
+        "BQA"
+      ],
+      "cost": "smoke",
+      "target": "Proposition 13.1, D.1–D.2; shared leaf calculations in E",
+      "expected": "Verify the paired normal variation, mixed Gauss and Codazzi coefficients and profile identities.",
+      "branch": "Cases 2.1 and 2.2",
+      "coefficient_ring": "Rational and real algebraic scalar expressions in the paired metrics and shear variables.",
+      "hypotheses_and_localizations": "Simple positive stretches on an open leaf; in the screw calculation use positive orbit length off its singular orbit.",
+      "does_not_prove": "Existence of a common real Killing field and exclusion of persistent shears are geometric implications.",
+      "input_manifest": "verification/inputs.json",
+      "input_group": "checks/paired-leaf-curvature",
+      "command": "python verification/run.py --only paired-leaf-curvature",
+      "input_group_sha256": "fd4b71b6960f7c54ef75570cd3be72cd8045739d2d0cb57cc6ee75d09a46d30f",
+      "group_digest_encoding": "SHA256 of sorted compact UTF-8 JSON path-to-SHA256 object"
+    },
+    {
+      "id": "screw-quotient-hessian",
+      "directory": "checks/screw-quotient-hessian",
+      "stages": [
+        [
+          "check_screw_hessian.py"
+        ]
+      ],
+      "legacy_aliases": [
+        "HESS",
+        "BQA"
+      ],
+      "cost": "smoke",
+      "target": "Proposition 14.1, E.1.2, screw quotient Hessian",
+      "expected": "The two transverse Hessian eigenvalues agree for the screw length in its quotient metric.",
+      "branch": "Cases 2.1 and 2.2",
+      "coefficient_ring": "Rational and real algebraic scalar expressions in the paired metrics and shear variables.",
+      "hypotheses_and_localizations": "Simple positive stretches on an open leaf; in the screw calculation use positive orbit length off its singular orbit.",
+      "does_not_prove": "Existence of a common real Killing field and exclusion of persistent shears are geometric implications.",
+      "input_manifest": "verification/inputs.json",
+      "input_group": "checks/screw-quotient-hessian",
+      "related_legacy_groups": [
+        "BQA"
+      ],
+      "command": "python verification/run.py --only screw-quotient-hessian",
+      "input_group_sha256": "d02f0b4c363178fca5ca2a8f8c75eee78f1a614284fc5d5fdc4ccc104001e4d8",
+      "group_digest_encoding": "SHA256 of sorted compact UTF-8 JSON path-to-SHA256 object"
+    },
+    {
+      "id": "orthogonal-net-defects",
+      "directory": "checks/orthogonal-net-defects",
+      "stages": [
+        [
+          "check_cone_transitions.py"
+        ]
+      ],
+      "legacy_aliases": [
+        "NET",
+        "BQA"
+      ],
+      "cost": "smoke",
+      "target": "Theorem 15.1, Appendix F, nine-coordinate orthogonal-net slice",
+      "expected": "The cyclic changes, commutators, sparse invariant slice and terminal sparse residual agree.",
+      "branch": "Case 2.3",
+      "coefficient_ring": "Rational polynomial identities in the nine orthogonal-net coordinates.",
+      "hypotheses_and_localizations": "Three twists vanish on an open patch. Treat the coupled and sparse charts as in F. The complex nine-coordinate orthogonal-net closure depends on the hypothesized zero-twist patch. The unrestricted seventeen-coordinate cone belongs to G and J.",
+      "does_not_prove": "The net dimension and real fixed-axis conclusion use the written nine-coordinate argument.",
+      "input_manifest": "verification/inputs.json",
+      "input_group": "checks/orthogonal-net-defects",
+      "related_legacy_groups": [
+        "BQA"
+      ],
+      "command": "python verification/run.py --only orthogonal-net-defects",
+      "input_group_sha256": "177e80a19b9156bdf061315961af07ab5dd2cdad7e7279ef4575c10958f3e963",
+      "group_digest_encoding": "SHA256 of sorted compact UTF-8 JSON path-to-SHA256 object"
+    },
+    {
+      "id": "frame-reconstruction",
+      "directory": "checks/frame-reconstruction",
+      "stages": [
+        [
+          "audit.py"
+        ],
+        [
+          "curvature_control.py"
+        ]
+      ],
+      "legacy_aliases": [
+        "STATE"
+      ],
+      "cost": "certificate",
+      "target": "Theorem 16.2, §§G.1.1–G.1.2, reconstruction",
+      "expected": "The pivot ranks, determined weighted fields, curvature controls and Jacobi residuals have the stated values.",
+      "branch": "Case 2.4, G",
+      "coefficient_ring": "Rational functions of distinct stretches; weighted polynomial coframe in x,q,t, with selected rational/modular controls.",
+      "hypotheses_and_localizations": "Nonzero stretches and pairwise spectral gaps; take ambient derivatives before cutting a fibre.",
+      "does_not_prove": "The 17-coordinate invariant closure must contain each actual germ; flat transport must be path independent.",
+      "input_manifest": "verification/inputs.json",
+      "input_group": "checks/frame-reconstruction",
+      "command": "python verification/run.py --only frame-reconstruction",
+      "input_group_sha256": "97301751c23e82e1ff6df0bd790da745b629797dd6a6cd4e90f587290b4d6ebf",
+      "group_digest_encoding": "SHA256 of sorted compact UTF-8 JSON path-to-SHA256 object"
+    },
+    {
+      "id": "zero-bracket-fibre",
+      "directory": "checks/frame-reconstruction",
+      "stages": [
+        [
+          "central.py"
+        ]
+      ],
+      "legacy_aliases": [
+        "STATE"
+      ],
+      "cost": "certificate",
+      "target": "Theorem G.S1, §G.1.3, zero-bracket slice",
+      "expected": "Third-lift quadratics at x=0, their second ambient derivatives, and the terminal derivative-only exclusions agree.",
+      "branch": "Case 2.4, G",
+      "coefficient_ring": "Rational functions of distinct stretches; weighted polynomial coframe in x,q,t, with selected rational/modular controls.",
+      "hypotheses_and_localizations": "Nonzero stretches and pairwise spectral gaps; take ambient derivatives before cutting a fibre.",
+      "does_not_prove": "The 17-coordinate invariant closure must contain each actual germ; flat transport must be path independent.",
+      "input_manifest": "verification/inputs.json",
+      "input_group": "checks/frame-reconstruction",
+      "related_legacy_groups": [
+        "STATE"
+      ],
+      "command": "python verification/run.py --only zero-bracket-fibre",
+      "input_group_sha256": "97301751c23e82e1ff6df0bd790da745b629797dd6a6cd4e90f587290b4d6ebf",
+      "group_digest_encoding": "SHA256 of sorted compact UTF-8 JSON path-to-SHA256 object"
+    },
+    {
+      "id": "kernel-transport",
+      "directory": "checks/kernel-transport",
+      "stages": [
+        [
+          "unified/rank_incidence.py"
+        ],
+        [
+          "unified/geometry_check.py"
+        ]
+      ],
+      "legacy_aliases": [
+        "MOTION"
+      ],
+      "cost": "smoke",
+      "target": "Lemma G.1 and Theorem 16.2, transport of the kernel",
+      "expected": "Bracket and Euler commutator checks and the selected rank incidence controls hold on the compatible locus.",
+      "branch": "Case 2.4, G",
+      "coefficient_ring": "Rational functions of distinct stretches; weighted polynomial coframe in x,q,t, with selected rational/modular controls.",
+      "hypotheses_and_localizations": "Nonzero stretches and pairwise spectral gaps; take ambient derivatives before cutting a fibre.",
+      "does_not_prove": "The 17-coordinate invariant closure must contain each actual germ; flat transport must be path independent.",
+      "input_manifest": "verification/inputs.json",
+      "input_group": "checks/kernel-transport",
+      "command": "python verification/run.py --only kernel-transport",
+      "input_group_sha256": "2d2a80c5c3a948ff3bc477d25cfe39de929b69272b522cb1d46e015a7c6cd0f5",
+      "group_digest_encoding": "SHA256 of sorted compact UTF-8 JSON path-to-SHA256 object"
+    },
+    {
+      "id": "orbit-boundary",
+      "directory": "checks/orbit-boundary",
+      "stages": [
+        [
+          "verify.py"
+        ]
+      ],
+      "legacy_aliases": [
+        "BOUNDARY"
+      ],
+      "cost": "smoke",
+      "target": "Proposition 17.1, Appendix H, speed-ratio Hamiltonian",
+      "expected": "The motion normalization, translation rescaling and radial speed identities agree.",
+      "branch": "Case 2.4, H",
+      "coefficient_ring": "Euclidean tensor jets and symbolic real identities on the positive-radius charts.",
+      "hypotheses_and_localizations": "Simple positive spectrum; use the motion, pitch, nonzero slope or off-axis hypotheses of the indicated result.",
+      "does_not_prove": "Continuation collars, compactness, two-derivative convergence to a spiral, and nonlinear exit control require analytic proofs.",
+      "input_manifest": "verification/inputs.json",
+      "input_group": "checks/orbit-boundary",
+      "command": "python verification/run.py --only orbit-boundary",
+      "input_group_sha256": "380f66620d8cfac00deed4b1d283c527aa28ffd69d4f7cc376c16526806a36e5",
+      "group_digest_encoding": "SHA256 of sorted compact UTF-8 JSON path-to-SHA256 object"
+    },
+    {
+      "id": "circle-continuation",
+      "directory": "checks/circle-continuation",
+      "stages": [
+        [
+          "verify_circle_continuation.py"
+        ]
+      ],
+      "legacy_aliases": [
+        "CIRCLE"
+      ],
+      "cost": "smoke",
+      "target": "Proposition 17.1, Appendix H, closed-circle continuation",
+      "expected": "Check the spiral phase, second-derivative sign and pitch/speed controls used on a circle.",
+      "branch": "Case 2.4, H",
+      "coefficient_ring": "Euclidean tensor jets and symbolic real identities on the positive-radius charts.",
+      "hypotheses_and_localizations": "Simple positive spectrum; use the motion, pitch, nonzero slope or off-axis hypotheses of the indicated result.",
+      "does_not_prove": "Continuation collars, compactness, two-derivative convergence to a spiral, and nonlinear exit control require analytic proofs.",
+      "input_manifest": "verification/inputs.json",
+      "input_group": "checks/circle-continuation",
+      "command": "python verification/run.py --only circle-continuation",
+      "input_group_sha256": "0e97b03e0192080d2081eb6669769d9ae64ed42fdee0858b9e16840fb7e133af",
+      "group_digest_encoding": "SHA256 of sorted compact UTF-8 JSON path-to-SHA256 object"
+    },
+    {
+      "id": "principal-stream-area",
+      "directory": "checks/principal-stream-area",
+      "stages": [
+        [
+          "check_stream.py"
+        ],
+        [
+          "check_pressure.py"
+        ]
+      ],
+      "legacy_aliases": [
+        "STREAM"
+      ],
+      "cost": "smoke",
+      "target": "§17.2.3 and H, director pressure work",
+      "expected": "Stream Jacobian, director transport and the pressure contractions agree with the printed coefficients.",
+      "branch": "Case 2.4, H",
+      "coefficient_ring": "Euclidean tensor jets and symbolic real identities on the positive-radius charts.",
+      "hypotheses_and_localizations": "Simple positive spectrum; use the motion, pitch, nonzero slope or off-axis hypotheses of the indicated result.",
+      "does_not_prove": "Continuation collars, compactness, two-derivative convergence to a spiral, and nonlinear exit control require analytic proofs.",
+      "input_manifest": "verification/inputs.json",
+      "input_group": "checks/principal-stream-area",
+      "command": "python verification/run.py --only principal-stream-area",
+      "input_group_sha256": "4a2cae69b3bce14e3294a1b887bf16f8618e818f4a62bfcda19c7a58b33bfa9d",
+      "group_digest_encoding": "SHA256 of sorted compact UTF-8 JSON path-to-SHA256 object"
+    },
+    {
+      "id": "twist-transport",
+      "directory": "checks/twist-transport",
+      "stages": [
+        [
+          "verify.py"
+        ]
+      ],
+      "legacy_aliases": [
+        "TWIST"
+      ],
+      "cost": "smoke",
+      "target": "§17.2.3 and H, twist exchange",
+      "expected": "Verify radial pressure and the two-ruler principal-twist identities.",
+      "branch": "Case 2.4, H",
+      "coefficient_ring": "Euclidean tensor jets and symbolic real identities on the positive-radius charts.",
+      "hypotheses_and_localizations": "Simple positive spectrum; use the motion, pitch, nonzero slope or off-axis hypotheses of the indicated result.",
+      "does_not_prove": "Continuation collars, compactness, two-derivative convergence to a spiral, and nonlinear exit control require analytic proofs.",
+      "input_manifest": "verification/inputs.json",
+      "input_group": "checks/twist-transport",
+      "command": "python verification/run.py --only twist-transport",
+      "input_group_sha256": "f50fa5eb7f966ffee014ee46aceffb6f6fa5496a268b2141a9ffc6eea4377b38",
+      "group_digest_encoding": "SHA256 of sorted compact UTF-8 JSON path-to-SHA256 object"
+    },
+    {
+      "id": "cylinder-rigidity",
+      "directory": "checks/cylinder-rigidity",
+      "stages": [
+        [
+          "check_identities.py"
+        ]
+      ],
+      "legacy_aliases": [
+        "CYL"
+      ],
+      "cost": "smoke",
+      "target": "§H.8, local linear modes and cylinder rigidity",
+      "expected": "Verify the linear weights and quadratic restrictions at a realized mixed cylinder.",
+      "branch": "Case 2.4, H",
+      "coefficient_ring": "Euclidean tensor jets and symbolic real identities on the positive-radius charts.",
+      "hypotheses_and_localizations": "Simple positive spectrum; use the motion, pitch, nonzero slope or off-axis hypotheses of the indicated result.",
+      "does_not_prove": "Continuation collars, compactness, two-derivative convergence to a spiral, and nonlinear exit control require analytic proofs.",
+      "input_manifest": "verification/inputs.json",
+      "input_group": "checks/cylinder-rigidity",
+      "command": "python verification/run.py --only cylinder-rigidity",
+      "input_group_sha256": "d37416b283d0ec49d44eaf6d04af4daae9c5d474a32b64efb79fdbb720d20015",
+      "group_digest_encoding": "SHA256 of sorted compact UTF-8 JSON path-to-SHA256 object"
+    },
+    {
+      "id": "two-screws-at-infinity",
+      "directory": "checks/two-screws-at-infinity",
+      "stages": [
+        [
+          "check.py"
+        ]
+      ],
+      "legacy_aliases": [
+        "SCREWS"
+      ],
+      "cost": "smoke",
+      "target": "§H.9, two screws at infinity",
+      "expected": "Verify pitch variations, momentum and nonlinear axial controls and stable-mode coefficients.",
+      "branch": "Case 2.4, H",
+      "coefficient_ring": "Euclidean tensor jets and symbolic real identities on the positive-radius charts.",
+      "hypotheses_and_localizations": "Simple positive spectrum; use the motion, pitch, nonzero slope or off-axis hypotheses of the indicated result.",
+      "does_not_prove": "Continuation collars, compactness, two-derivative convergence to a spiral, and nonlinear exit control require analytic proofs.",
+      "input_manifest": "verification/inputs.json",
+      "input_group": "checks/two-screws-at-infinity",
+      "command": "python verification/run.py --only two-screws-at-infinity",
+      "input_group_sha256": "f61f83f91b2014efc68530298612d33ec5ca0a43f01c0e67036302a81f5ca5d6",
+      "group_digest_encoding": "SHA256 of sorted compact UTF-8 JSON path-to-SHA256 object"
+    },
+    {
+      "id": "paired-squared-norms",
+      "directory": "checks/paired-squared-norms",
+      "stages": [
+        [
+          "check_paired_norm.py"
+        ]
+      ],
+      "legacy_aliases": [
+        "NORMS"
+      ],
+      "cost": "smoke",
+      "target": "Lemma I.1, paired squared norms",
+      "expected": "Scalar bases, Wronskian, reciprocal volume, drift, angular work and trace tests agree.",
+      "branch": "Case 2.4, I",
+      "coefficient_ring": "Real rational, trigonometric and scalar logarithmic identities on spherical sections.",
+      "hypotheses_and_localizations": "Positive norm and positive polar distance on regular charts; signs and lifted angle as in I.",
+      "does_not_prove": "Analytic continuation on the scalar interval and uniformity and removability at paired poles require separate proofs.",
+      "input_manifest": "verification/inputs.json",
+      "input_group": "checks/paired-squared-norms",
+      "command": "python verification/run.py --only paired-squared-norms",
+      "input_group_sha256": "56ba641140aae0d58cd2fae38924c8df299a61573ea3a4538e2e3bd239b28742",
+      "group_digest_encoding": "SHA256 of sorted compact UTF-8 JSON path-to-SHA256 object"
+    },
+    {
+      "id": "quotient-pressure-divergence",
+      "directory": "checks/quotient-pressure-divergence",
+      "stages": [
+        [
+          "check.py"
+        ]
+      ],
+      "legacy_aliases": [],
+      "cost": "smoke",
+      "target": "I.2.2, barred longitudinal/transverse quotient divergence",
+      "expected": "Two differently ordered non-diagonal rational first jets agree in all three components with the coordinate divergence.",
+      "branch": "Case 2.4, I",
+      "coefficient_ring": "Real rational, trigonometric and scalar logarithmic identities on spherical sections.",
+      "hypotheses_and_localizations": "Positive norm and positive polar distance on regular charts; signs and lifted angle as in I.",
+      "does_not_prove": "These finite controls support the printed tensor derivation. Passing them cannot imply general closure or uniform estimates.",
+      "input_manifest": "verification/inputs.json",
+      "input_group": "checks/quotient-pressure-divergence",
+      "command": "python verification/run.py --only quotient-pressure-divergence",
+      "input_group_sha256": "c37d720bf08d730b0c5cc0ae131f21db68ab13d413c5fc502c49e1cdadfb8461",
+      "group_digest_encoding": "SHA256 of sorted compact UTF-8 JSON path-to-SHA256 object"
+    },
+    {
+      "id": "mixed-homothety",
+      "directory": "checks/mixed-homothety",
+      "stages": [
+        [
+          "check.py"
+        ]
+      ],
+      "legacy_aliases": [
+        "MIXED"
+      ],
+      "cost": "smoke",
+      "target": "§I.2, mixed proper homotheties",
+      "expected": "The radial Poisson, azimuthal multiplier and quotient identities have the stated coefficients.",
+      "branch": "Case 2.4, I",
+      "coefficient_ring": "Real rational, trigonometric and scalar logarithmic identities on spherical sections.",
+      "hypotheses_and_localizations": "Positive norm and positive polar distance on regular charts; signs and lifted angle as in I.",
+      "does_not_prove": "Analytic continuation on the scalar interval and uniformity and removability at paired poles require separate proofs.",
+      "input_manifest": "verification/inputs.json",
+      "input_group": "checks/mixed-homothety",
+      "command": "python verification/run.py --only mixed-homothety",
+      "input_group_sha256": "c8861186cb68bb643cab392d25acd6896d5940b2ded760e61f4ab29862b6141e",
+      "group_digest_encoding": "SHA256 of sorted compact UTF-8 JSON path-to-SHA256 object"
+    },
+    {
+      "id": "paired-pole-angle",
+      "directory": "checks/paired-pole-angle",
+      "stages": [
+        [
+          "check_angle.py"
+        ],
+        [
+          "check_pressure.py"
+        ]
+      ],
+      "legacy_aliases": [
+        "POLES"
+      ],
+      "cost": "smoke",
+      "target": "Appendix I, paired polar rays and transverse angular transport",
+      "expected": "The limiting angular, radial, and pressure coefficients pass both polar sign checks.",
+      "branch": "Case 2.4, I",
+      "coefficient_ring": "Real rational, trigonometric and scalar logarithmic identities on spherical sections.",
+      "hypotheses_and_localizations": "Positive norm and positive polar distance on regular charts; signs and lifted angle as in I.",
+      "does_not_prove": "Analytic continuation on the scalar interval and uniformity and removability at paired poles require separate proofs.",
+      "input_manifest": "verification/inputs.json",
+      "input_group": "checks/paired-pole-angle",
+      "command": "python verification/run.py --only paired-pole-angle",
+      "input_group_sha256": "645a4abc60a057be587dc51ddf9e61dc6ee38347e51e36a47f1a023d514b107f",
+      "group_digest_encoding": "SHA256 of sorted compact UTF-8 JSON path-to-SHA256 object"
+    },
+    {
+      "id": "symmetry-boundary",
+      "directory": "checks/symmetry-boundary",
+      "stages": [
+        [
+          "symbols.py"
+        ],
+        [
+          "lie_check.py"
+        ],
+        [
+          "operator_check.py"
+        ],
+        [
+          "tangent.py"
+        ],
+        [
+          "replay.py"
+        ]
+      ],
+      "legacy_aliases": [
+        "BOUND"
+      ],
+      "cost": "certificate",
+      "target": "§§J.1.5–J.1.9, generator lifts, benchmark directions, constant states and ambient Heisenberg tangent minors",
+      "expected": "Verify the lift and constant-state identities, the two all-spectrum Heisenberg tangent minors, and the seventeen weight-six witness minors at the benchmark.",
+      "branch": "Case 2.4, J, incidence",
+      "coefficient_ring": "Complex polynomial coframe; rational function fields in spectral gaps, localized minors and specified exact residue fields.",
+      "hypotheses_and_localizations": "Use the minimal component, projective rank strata and nonzero minors specified in J.1–J.3.",
+      "does_not_prove": "The complete curve, divisor degree, and complex-cylinder incidence require the written geometric argument.",
+      "input_manifest": "verification/inputs.json",
+      "input_group": "checks/symmetry-boundary",
+      "command": "python verification/run.py --only symmetry-boundary",
+      "input_group_sha256": "8ebea085b1edaf7520fbeeb0889fa7ced82d89e09ee803dd70c5fb62ea4bb6c8",
+      "group_digest_encoding": "SHA256 of sorted compact UTF-8 JSON path-to-SHA256 object"
+    },
+    {
+      "id": "stationary-cylinder-ray",
+      "directory": "checks/stationary-cylinder-ray",
+      "stages": [
+        [
+          "geometry.py"
+        ],
+        [
+          "verify.py"
+        ]
+      ],
+      "legacy_aliases": [
+        "RAY"
+      ],
+      "cost": "certificate",
+      "target": "§J.2, stationary rays",
+      "expected": "Reproduce the Lie-algebra flatness, Heisenberg and selected normal-section rank controls.",
+      "branch": "Case 2.4, J, incidence",
+      "coefficient_ring": "Complex polynomial coframe; rational function fields in spectral gaps, localized minors and specified exact residue fields.",
+      "hypotheses_and_localizations": "Use the minimal component, projective rank strata and nonzero minors specified in J.1–J.3.",
+      "does_not_prove": "The complete curve, divisor degree, and complex-cylinder incidence require the written geometric argument.",
+      "input_manifest": "verification/inputs.json",
+      "input_group": "checks/stationary-cylinder-ray",
+      "command": "python verification/run.py --only stationary-cylinder-ray",
+      "input_group_sha256": "6baaa8b7d6a94c70b8307adf197a073e675ce889ddf88bb4e12b34da2d3d77c2",
+      "group_digest_encoding": "SHA256 of sorted compact UTF-8 JSON path-to-SHA256 object"
+    },
+    {
+      "id": "moving-curve-center",
+      "directory": "checks/moving-curve-center",
+      "stages": [
+        [
+          "verify.py"
+        ]
+      ],
+      "legacy_aliases": [
+        "CENTER"
+      ],
+      "cost": "certificate",
+      "target": "J.S2, moving projective curve",
+      "expected": "The center lift, flatness, bundle transition and degree sign identities agree.",
+      "branch": "Case 2.4, J, incidence",
+      "coefficient_ring": "Complex polynomial coframe; rational function fields in spectral gaps, localized minors and specified exact residue fields.",
+      "hypotheses_and_localizations": "Use the minimal component, projective rank strata and nonzero minors specified in J.1–J.3.",
+      "does_not_prove": "The complete curve, divisor degree, and complex-cylinder incidence require the written geometric argument.",
+      "input_manifest": "verification/inputs.json",
+      "input_group": "checks/moving-curve-center",
+      "command": "python verification/run.py --only moving-curve-center",
+      "input_group_sha256": "d3f46bf4930de74188df5cd6aefa7a6ff335e3fe8e3e3a691350ac58e19f2d3d",
+      "group_digest_encoding": "SHA256 of sorted compact UTF-8 JSON path-to-SHA256 object"
+    },
+    {
+      "id": "cylinder-normal-sections",
+      "directory": "checks/cylinder-normal-sections",
+      "stages": [
+        [
+          "replay.py"
+        ]
+      ],
+      "legacy_aliases": [
+        "L"
+      ],
+      "cost": "certificate",
+      "target": "§§J.2.9 and J.5, normal sections at the specified cylinder controls",
+      "expected": "Recover the exact conic and residue projective-line witnesses at the three specified spectra against normalized output digests.",
+      "branch": "Case 2.4, J, normal sections",
+      "coefficient_ring": "Rational functions in normalized spectral gaps and mixing parameter; finite-field rank witnesses on indicated integral charts.",
+      "hypotheses_and_localizations": "Cut transversely while the angle varies. Keep the collision, failed pivots and unmixed endpoints.",
+      "does_not_prove": "Relative slicing and spectral positivity yield nonattachment; an algebraic cylinder is not a realized limiting cylinder.",
+      "input_manifest": "verification/inputs.json",
+      "input_group": "checks/cylinder-normal-sections",
+      "command": "python verification/run.py --only cylinder-normal-sections",
+      "input_group_sha256": "abf77203d5c14c49120e0299bc7b4a8364d36b03c5ef16f1cd78aaac5f0761a1",
+      "group_digest_encoding": "SHA256 of sorted compact UTF-8 JSON path-to-SHA256 object"
+    },
+    {
+      "id": "cylinder-angle-relative",
+      "directory": "checks/cylinder-angle-relative",
+      "stages": [
+        [
+          "replay.py"
+        ],
+        [
+          "good_point.py"
+        ]
+      ],
+      "legacy_aliases": [
+        "A"
+      ],
+      "cost": "certificate",
+      "target": "§J.5 and J.S3, fixed-mixing normal equations and an ordinary point on every cylinder line",
+      "expected": "Reproduce the quadratic, cubic and fourth-order ordinary mixing-angle equations and their chart factors. The quadratic and cubic have no common nonzero direction on the two-cut section for some angle at every fixed admissible spectrum.",
+      "branch": "Case 2.4, J, normal sections",
+      "coefficient_ring": "Rational functions in normalized spectral gaps and mixing parameter; finite-field rank witnesses on indicated integral charts.",
+      "hypotheses_and_localizations": "Fix a positive pairwise distinct normalized spectrum (s,1,u). On the independent fixed-angle section set A_1=1, A_0=a and z_4=0. Avoid the recorded construction denominators and the zeros of the common-root obstruction.",
+      "does_not_prove": "Relative slicing and spectral positivity yield nonattachment; an algebraic cylinder is not a realized limiting cylinder.",
+      "input_manifest": "verification/inputs.json",
+      "input_group": "checks/cylinder-angle-relative",
+      "command": "python verification/run.py --only cylinder-angle-relative",
+      "input_group_sha256": "0ba4aa59816faa261af09b7248ee1ccd2cc116b87162a38060b41a058ce5d1cd",
+      "group_digest_encoding": "SHA256 of sorted compact UTF-8 JSON path-to-SHA256 object",
+      "required_output": {
+        "2": [
+          "One ordinary point exists on each cylinder line at every admissible spectrum."
+        ]
+      }
+    },
+    {
+      "id": "cylinder-collision-E3",
+      "directory": "checks/cylinder-collision-E3",
+      "stages": [
+        [
+          "replay.py"
+        ]
+      ],
+      "legacy_aliases": [
+        "E3"
+      ],
+      "cost": "certificate",
+      "target": "J.S4, first exceptional divisor and collision",
+      "expected": "Verify cancelling quartic witnesses, failed quadratic pivot branches, and the mixed collision quartic.",
+      "branch": "Case 2.4, J, normal sections",
+      "coefficient_ring": "Rational functions in normalized spectral gaps and mixing parameter; finite-field rank witnesses on indicated integral charts.",
+      "hypotheses_and_localizations": "On E3 fix the mixing angle and one transverse measurement. At the collision use the repivoted equations, higher ambient derivatives and the listed good reductions for the five exceptional denominator factors.",
+      "does_not_prove": "Relative slicing and spectral positivity yield nonattachment; an algebraic cylinder is not a realized limiting cylinder.",
+      "input_manifest": "verification/inputs.json",
+      "input_group": "checks/cylinder-collision-E3",
+      "command": "python verification/run.py --only cylinder-collision-E3",
+      "input_group_sha256": "c82c3b9e7a17efff18cb3c1a2353d2bf02999c42e0042fcafb9fe0171ab2b3d2",
+      "group_digest_encoding": "SHA256 of sorted compact UTF-8 JSON path-to-SHA256 object"
+    },
+    {
+      "id": "cylinder-endpoints-E4",
+      "directory": "checks/cylinder-endpoints-E4",
+      "stages": [
+        [
+          "replay.py"
+        ],
+        [
+          "discovery/check.py"
+        ]
+      ],
+      "legacy_aliases": [
+        "E4"
+      ],
+      "cost": "certificate",
+      "target": "J.S5 and §J.7, endpoints and second divisor",
+      "expected": "Verify relative two-cut certificates at both ends and the remaining characteristic-zero spectral exceptions.",
+      "branch": "Case 2.4, J, normal sections",
+      "coefficient_ring": "Rational functions in normalized spectral gaps and mixing parameter; finite-field rank witnesses on indicated integral charts.",
+      "hypotheses_and_localizations": "Cut transversely while the angle varies. Keep the collision, failed pivots and unmixed endpoints.",
+      "does_not_prove": "Relative slicing and spectral positivity yield nonattachment; an algebraic cylinder is not a realized limiting cylinder.",
+      "input_manifest": "verification/inputs.json",
+      "input_group": "checks/cylinder-endpoints-E4",
+      "command": "python verification/run.py --only cylinder-endpoints-E4",
+      "input_group_sha256": "7eb7f08a806f7d0dddc1e660895157571545f0e85556e01af8f4195648a2701d",
+      "group_digest_encoding": "SHA256 of sorted compact UTF-8 JSON path-to-SHA256 object"
+    },
+    {
+      "id": "reselect-symmetry-minors",
+      "directory": "checks/symmetry-boundary",
+      "stages": [
+        [
+          "replay.py",
+          "--reselect"
+        ]
+      ],
+      "legacy_aliases": [],
+      "cost": "full",
+      "target": "§J.1.6, independent reselection of the weight-six minors at the seventeen benchmark directions",
+      "expected": "Verify the supplied nonzero square minors and independently compute the full rank of the rectangular weight-six matrix at each of the seventeen benchmark directions.",
+      "branch": "Case 2.4, J, incidence",
+      "coefficient_ring": "Complex polynomial coframe; rational function fields in spectral gaps, localized minors and specified exact residue fields.",
+      "hypotheses_and_localizations": "Use the normalized spectrum (1/4,1,4) and the jointly null pressure covector of §J.1.6. Reduce at 29 and test the thirteen signed directions and four jointly null vector directions.",
+      "does_not_prove": "The complete curve, divisor degree, and complex-cylinder incidence require the written geometric argument.",
+      "input_manifest": "verification/inputs.json",
+      "input_group": "checks/symmetry-boundary",
+      "command": "python verification/run.py --only reselect-symmetry-minors",
+      "input_group_sha256": "8ebea085b1edaf7520fbeeb0889fa7ced82d89e09ee803dd70c5fb62ea4bb6c8",
+      "group_digest_encoding": "SHA256 of sorted compact UTF-8 JSON path-to-SHA256 object"
+    }
+  ],
+  "notation": "verification/notation-map.md",
+  "input_manifest": "verification/inputs.json",
+  "format_version": 2,
+  "branch_identities": {
+    "Constitutive tests and Case 1": "Nine curl coefficients, six test energies, family Jacobians, and paired surface curvatures",
+    "Case 2, multiplicity": "Repeated-plane curvature coefficients and the spherical commutator",
+    "Cases 2.1 and 2.2": "Paired Gauss and Codazzi equations and the orbit-length Hessian",
+    "Case 2.3": "Commutator defects and the zero-defect slice of the nine-coordinate net",
+    "Case 2.4, G": "Frame reconstruction ranks, the zero-bracket fibre, and kernel transport",
+    "Case 2.4, H": "Boundary speeds, closed-circle and stream-area identities, and cylinder modes",
+    "Case 2.4, I": "Paired squared norms, quotient divergence, and the polar angle equations",
+    "Case 2.4, J, incidence": "Spatial-rank minors, stationary rays, and the moving-curve equations",
+    "Case 2.4, J, normal sections": "Relative normal sections, collision quartics, and endpoint obstructions"
+  }
+}

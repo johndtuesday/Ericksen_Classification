@@ -1,0 +1,30 @@
+{
+  "id": "energy-jet-coefficients",
+  "tier": "smoke",
+  "stages": [
+    {
+      "arguments": [
+        "check_algebra.py"
+      ],
+      "returncode": 0,
+      "seconds": 8.742,
+      "stdout_sha256": "e97faee845f3b11a996a042c66d2ca2fca41c89d26f08b30d71412a40acbf64a",
+      "log": "energy-jet-coefficients.1.txt"
+    }
+  ],
+  "status": "passed",
+  "input_group_sha256": "9a79ee5c8b4a46000d89a674c3798f9c95d1ecf566178062440d9c16239a7c63",
+  "target": "\u00a79, nine curl coefficients and quadratic determinant",
+  "seconds": 8.749,
+  "environment": {
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "python-flint": "0.9.0",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "threadpoolctl": "3.6.0",
+    "python": "3.12.16",
+    "FLINT": "3.6.0"
+  },
+  "exit_code": 0
+}

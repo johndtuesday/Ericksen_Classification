@@ -1,0 +1,17 @@
+(0, 0, 1): 2082 x 2082, determinant 17 modulo 29
+(0, 1, -1): 1715 x 1715, determinant 2 modulo 29
+(0, 1, 0): 2082 x 2082, determinant 2 modulo 29
+(0, 1, 1): 1715 x 1715, determinant 4 modulo 29
+(1, -1, -1): 1715 x 1715, determinant 3 modulo 29
+(1, -1, 0): 1715 x 1715, determinant 22 modulo 29
+(1, -1, 1): 1715 x 1715, determinant 6 modulo 29
+(1, 0, -1): 1715 x 1715, determinant 13 modulo 29
+(1, 0, 0): 2082 x 2082, determinant 27 modulo 29
+(1, 0, 1): 1715 x 1715, determinant 28 modulo 29
+(1, 1, -1): 1715 x 1715, determinant 10 modulo 29
+(1, 1, 0): 1715 x 1715, determinant 1 modulo 29
+(1, 1, 1): 1715 x 1715, determinant 22 modulo 29
+(2, -13, -1): 1715 x 1715, determinant 16 modulo 29
+(2, -13, 1): 1715 x 1715, determinant 13 modulo 29
+(2, 13, -1): 1715 x 1715, determinant 1 modulo 29
+(2, 13, 1): 1715 x 1715, determinant 10 modulo 29

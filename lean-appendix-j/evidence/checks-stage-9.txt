@@ -1,0 +1,135 @@
+Appendix J stage 9 verification record
+
+Lean 4.19.0 (commit 6caaee842e94)
+mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b
+
+A fresh checkout of the standalone sources was built with bash check.sh.
+Lake's --packages option pointed at local copies of the manifest revisions.
+Dependency build products were cached. All 67 mathematical modules, the
+umbrella, and the audit tool were built. No project source was patched.
+The audit starts from all 356 standalone roots in paper-map.tsv.
+The free-mixing regression, four constant-state and generator examples,
+and 74 generated layout examples passed.
+The examples check indices, signs, and powers. The polynomial identities
+and the pairwise elimination result remain explicit hypotheses.
+
+The 79 new theorems cover generator lifts, the 21 constant coframe
+equations, the implications of spatial rank zero, and the stationary
+rank-one equations. The four normalized jets are exhaustive for the
+constant system. The original quotient still needs to be connected to
+the pointwise coframe. The component theorem takes the two minor tests
+as inputs. The stationary classification itself remains open.
+
+Separate negative controls in a temporary test directory
+Bad.lean:4:0: error: Unapproved axiom rogue
+Bad.lean:4:0: error: Missing declaration absent
+WrongSign.lean:71:52: error: tactic 'decide' proved that the proposition
+  endpointGap.slots.first.sign = -1
+is false
+
+The integration and original classification sources were unchanged and
+were not rebuilt. Their last checks are recorded in checks-stage-7.txt.
+There are 66 integration and 8,193 main theorems. Stage 9 adds 1,527
+physical Lean lines. The Appendix J package totals 314 mapped theorems
+and 6,678 lines. Combined totals are 8,507 theorems and 212,998 lines.
+
+The release checker compared 34 stored contracts, 32 input groups, the
+stage logs, and 2,572 main Lean source hashes. The registered computations
+were not rerun. No new external certificate was introduced.
+
+Manuscript checks
+Italic statement openings verified at 55 distinct theorem, lemma, proposition and corollary destinations.
+222 pages, 15 guides, 385 labels, 879 internal links, 9430 main declarations, 356 Appendix J declarations and 89 integration declarations verified.
+
+Standalone build transcript (local dependency paths omitted)
++ set -euo pipefail
+++ dirname check.sh
++ cd .
++ lake build AppendixJ AuditTools
+✔ [2793/2804] Built AppendixJ.ExceptionalCharts
+✔ [2794/2804] Built AppendixJ.ScaleChart
+✔ [2795/2815] Built AppendixJ.OrdinaryAngle
+✔ [2797/2815] Built AppendixJ.MovingCenter
+✔ [2803/2815] Built AppendixJ.RelativeSection
+✔ [2804/2818] Built AppendixJ.CylinderLine
+✔ [2807/2881] Built AppendixJ.MinimalFamily
+✔ [2855/2881] Built AppendixJ.FixedSpectrum
+✔ [2858/2994] Built AppendixJ.HeisenbergTangent
+✔ [3047/3076] Built AppendixJ.HeisenbergCenters
+✔ [3048/3076] Built AppendixJ.ImplicitGraph
+✔ [3049/3076] Built AppendixJ.CertifiedNormals
+✔ [3050/3076] Built AppendixJ.CoordinateFlag
+✔ [3052/3076] Built AppendixJ.LocalHeight
+✔ [3053/3078] Built AppendixJ.JacobianDimension
+✔ [3054/3078] Built AppendixJ.OrdinaryCovers
+✔ [3056/3078] Built AppendixJ.HeisenbergFlat
+✔ [3057/3086] Built AppendixJ.RelativeContact
+✔ [3061/3091] Built AppendixJ.TwoCutDimension
+✔ [3064/3091] Built AppendixJ.AmbientContact
+✔ [3065/3095] Built AppendixJ.NormalFiltration
+✔ [3067/3097] Built AppendixJ.ZeroLayer
+✔ [3068/3097] Built AppendixJ.AlgebraicContact
+✔ [3071/3097] Built AppendixJ.NormalGoingDown
+✔ [3074/3097] Built AppendixJ.JacobianAtPoint
+✔ [3076/3098] Built AppendixJ.MinorTransport
+✔ [3077/3104] Built AppendixJ.PointCoordinates
+✔ [3078/3104] Built AppendixJ.HomogeneousRows
+✔ [3080/3104] Built AppendixJ.GoodReduction
+✔ [3083/3135] Built AppendixJ.ClosedPointDimension
+✔ [3087/3135] Built AppendixJ.HeisenbergMinors
+✔ [3088/3135] Built AppendixJ.DeterminantalIdeal
+✔ [3090/3135] Built AppendixJ.RankLossDomains
+✔ [3092/3135] Built AuditTools
+✔ [3094/3135] Built AppendixJ.ConstantBracket
+✔ [3095/3135] Built AppendixJ.WeightSeparation
+✔ [3099/3135] Built AppendixJ.MinorRank
+✔ [3100/3135] Built AppendixJ.HeisenbergSigns
+✔ [3103/3135] Built AppendixJ.GeneratorRows
+✔ [3104/3135] Built AppendixJ.OrdinaryLocalRing
+✔ [3106/3135] Built AppendixJ.ConstantTraces
+✔ [3107/3135] Built AppendixJ.CylinderParameters
+✔ [3108/3135] Built AppendixJ.SectionLayouts
+✔ [3109/3135] Built AppendixJ.FrameMinorIdeal
+✔ [3110/3135] Built AppendixJ.JetRemainder
+✔ [3111/3135] Built AppendixJ.PointRestriction
+✔ [3112/3135] Built AppendixJ.AxisLifts
+✔ [3113/3135] Built AppendixJ.CylinderRestriction
+✔ [3114/3135] Built AppendixJ.ConstantMinors
+✔ [3115/3135] Built AppendixJ.CylinderDensity
+✔ [3116/3135] Built AppendixJ.SectionRows
+✔ [3117/3135] Built AppendixJ.GeneratorLifts
+✔ [3118/3135] Built AppendixJ.ConstantNormalization
+✔ [3119/3135] Built AppendixJ.SectionDimension
+✔ [3120/3135] Built AppendixJ.CollisionQuartics
+✔ [3121/3135] Built AppendixJ.SectionComponent
+✔ [3122/3135] Built AppendixJ.EndpointCover
+✔ [3123/3135] Built AppendixJ.CollisionDimension
+✔ [3124/3135] Built AppendixJ.CollisionPoles
+✔ [3125/3135] Built AppendixJ.ConstantCoframe
+✔ [3126/3135] Built AppendixJ.ConstantClassification
+✔ [3127/3135] Built AppendixJ.FiniteMixing
+✔ [3128/3135] Built AppendixJ.ConstantPressure
+✔ [3129/3135] Built AppendixJ.SpatialZero
+✔ [3130/3135] Built AppendixJ.SpatialGenerators
+✔ [3131/3135] Built AppendixJ.StationaryDerivations
+✔ [3132/3135] Built AppendixJ.StationaryFrame
+✔ [3133/3135] Built AppendixJ.StationaryCurvature
+✔ [3134/3135] Built AppendixJ
+Build completed successfully.
++ lake env lean tests/Audit.lean
+Audited 356 distinct declarations, including 248 theorems. Transitive axiom union: [propext,
+ Quot.sound,
+ Classical.choice].
++ lake env lean tests/FreeMixing.lean
++ lake env lean tests/ConstantStates.lean
++ python3 tests/section_layouts.py
++ lake env lean --stdin
++ python3 size.py
+core_theorems	248
+integration_theorems	66
+core_declarations	356
+integration_declarations	89
+core_lines	5255
+integration_lines	1305
+support_lines	118
+total_lines	6678

@@ -1,0 +1,29 @@
+\begin{tikzpicture}[x=1cm,y=1cm]
+\coordinate (r0c0x) at (0,0);
+\node[road box,anchor=north,text width=14.9cm] (r0c0) at (0,0) {{\bfseries Exactly two nonzero principal twists}\\[-.6pt]One perpendicular plane field integrates on the open patch.};
+\node[fit=(r0c0),inner sep=0pt] (floor0) {};
+\coordinate (r1c0x) at (0,0);
+\node[road box,anchor=north,text width=14.9cm] (r1c0) at ([yshift=-12pt]floor0.south -| r1c0x) {{\bfseries A shared leaf chart}\\[-.6pt]The two rulers use common leaf labels. In the chosen gauge $NAB=1$.};
+\node[fit=(r1c0),inner sep=0pt] (floor1) {};
+\draw[road arrow] (r0c0.south) -- (r1c0.north);
+\coordinate (r2c0x) at (0,0);
+\node[road box,anchor=north,text width=14.9cm] (r2c0) at ([yshift=-12pt]floor1.south -| r2c0x) {{\bfseries Separated shear readings}\\[-.6pt]$p=P_y$, $q=Q_x$; the two twists are $U=A^2p$ and $-V=-B^2q$.};
+\node[fit=(r2c0),inner sep=0pt] (floor2) {};
+\draw[road arrow] (r1c0.south) -- (r2c0.north);
+\coordinate (r3c0x) at (0,0);
+\node[road box,anchor=north,text width=14.9cm] (r3c0) at ([yshift=-12pt]floor2.south -| r3c0x) {{\bfseries Mixed curvatures and the two Codazzi equations}\\[-.6pt]$K_{xy}=-(U+V)/(2N)$,\qquad $\widehat K_{xy}=-(d_1U+d_2V)/(2\sqrt{d_3}N)$.\\[1pt]Codazzi gives $\partial_y(A^4p)=0$ and $\partial_x(B^4q)=0$.};
+\node[fit=(r3c0),inner sep=0pt] (floor3) {};
+\draw[road arrow] (r2c0.south) -- (r3c0.north);
+\coordinate (r4c0x) at (0,0);
+\node[road box,anchor=north,text width=14.9cm] (r4c0) at ([yshift=-12pt]floor3.south -| r4c0x) {{\bfseries Gauss and normal-curvature equations}\\[-.6pt]Compare the two shapes on a real leaf and retain the sign restrictions.};
+\node[fit=(r4c0),inner sep=0pt] (floor4) {};
+\draw[road arrow] (r3c0.south) -- (r4c0.north);
+\coordinate (r5c0x) at (0,0);
+\node[road box,anchor=north,text width=14.9cm] (r5c0) at ([yshift=-12pt]floor4.south -| r5c0x) {{\bfseries Paired shear obstruction}\\[-.6pt]Both scalar shears cannot persist on an open rectangle.};
+\node[fit=(r5c0),inner sep=0pt] (floor5) {};
+\draw[road arrow] (r4c0.south) -- (r5c0.north);
+\coordinate (r6c0x) at (0,0);
+\node[road return,anchor=north,text width=14.9cm] (r6c0) at ([yshift=-12pt]floor5.south -| r6c0x) {{\bfseries Case 2.1 excluded}\\[-.6pt]A single principal foliation cannot coexist with two persistently twisting planes.};
+\node[fit=(r6c0),inner sep=0pt] (floor6) {};
+\draw[road arrow] (r5c0.south) -- (r6c0.north);
+\end{tikzpicture}

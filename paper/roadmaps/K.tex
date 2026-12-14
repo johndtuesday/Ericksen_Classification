@@ -1,0 +1,21 @@
+\begin{tikzpicture}[x=1cm,y=1cm]
+\coordinate (r0c0x) at (0,0);
+\node[road box,anchor=north,text width=14.9cm] (r0c0) at (0,0) {{\bfseries Start from a claim in the classification}\\[-.6pt]Identify the theorem, its hypotheses, and the proof branch.};
+\node[fit=(r0c0),inner sep=0pt] (floor0) {};
+\coordinate (r1c0x) at (-3.91,0);
+\node[road branch,anchor=north,text width=7.05cm] (r1c0) at ([yshift=-12pt]floor0.south -| r1c0x) {{\bfseries Computational check}\\[-.6pt]Which identity is tested, and for which values of the parameters?};
+\coordinate (r1c1x) at (3.91,0);
+\node[road branch,anchor=north,text width=7.05cm] (r1c1) at ([yshift=-12pt]floor0.south -| r1c1x) {{\bfseries Lean proof}\\[-.6pt]What does the theorem assume, and what conclusion does it supply?};
+\node[fit=(r1c0)(r1c1),inner sep=0pt] (floor1) {};
+\draw[road arrow] (r1c0.north |- r0c0.south) -- (r1c0.north);
+\draw[road arrow] (r1c1.north |- r0c0.south) -- (r1c1.north);
+\coordinate (r2c0x) at (0,0);
+\node[road box,anchor=north,text width=14.9cm] (r2c0) at ([yshift=-12pt]floor1.south -| r2c0x) {{\bfseries Compare the conclusions}\\[-.6pt]Does the result establish the whole step or one of the identities used in its proof?};
+\node[fit=(r2c0),inner sep=0pt] (floor2) {};
+\draw[road arrow] (r1c0.south) -- (r1c0.south |- r2c0.north);
+\draw[road arrow] (r1c1.south) -- (r1c1.south |- r2c0.north);
+\coordinate (r3c0x) at (0,0);
+\node[road return,anchor=north,text width=14.9cm] (r3c0) at ([yshift=-12pt]floor2.south -| r3c0x) {{\bfseries Return to the written proof}\\[-.6pt]Follow the result to its first use in the classification.};
+\node[fit=(r3c0),inner sep=0pt] (floor3) {};
+\draw[road arrow] (r2c0.south) -- (r3c0.north);
+\end{tikzpicture}

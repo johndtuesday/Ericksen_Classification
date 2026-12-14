@@ -1,0 +1,30 @@
+{
+  "id": "paired-squared-norms",
+  "tier": "smoke",
+  "stages": [
+    {
+      "arguments": [
+        "check_paired_norm.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.9,
+      "stdout_sha256": "1649bd0e256b6ede3bfb604d4b400d6030d13fcec9fa3ab0b87003a29debf631",
+      "log": "paired-squared-norms.1.txt"
+    }
+  ],
+  "status": "passed",
+  "input_group_sha256": "56ba641140aae0d58cd2fae38924c8df299a61573ea3a4538e2e3bd239b28742",
+  "target": "Lemma I.1, paired squared norms",
+  "seconds": 0.901,
+  "environment": {
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "python-flint": "0.9.0",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "threadpoolctl": "3.6.0",
+    "python": "3.12.16",
+    "FLINT": "3.6.0"
+  },
+  "exit_code": 0
+}

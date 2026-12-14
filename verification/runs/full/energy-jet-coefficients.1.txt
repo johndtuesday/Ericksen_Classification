@@ -1,0 +1,14 @@
+Nine-monomial jet determinant: 576 at each checked center (hand proof: translation triangular).
+Ws: +curl g
+Wt: -curl h
+Wss: +u x g +curl a
+Wst: +v x g -u x h +curl b
+Wtt: -v x h -curl d
+Wsss: +u x a
+Wsst: +v x a +u x b
+Wstt: +v x b -u x d
+Wttt: -v x d
+Spectral pair factor: 200 exact rational samples including repeated-value pairs passed.
+Quadratic matrix determinant checked.
+F1,F2,F3,F5 sample Jacobians and both F4 orientation branches passed; bending critical r=1 confirmed.
+Not verified by this script: arbitrary-field compatibility, geometric completeness, critical continuation, global pressures.

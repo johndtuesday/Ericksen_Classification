@@ -1,0 +1,31 @@
+import AppendixJ.EndptLift
+import AppendixJ.EndptPivot
+import AppendixJ.EndptSpecial
+import AppendixJ.MinusFirst
+
+namespace Ericksen.AppendixJ.Ends
+open MvPolynomial Jet Section Pivot Normal Quadratic
+noncomputable section
+set_option maxHeartbeats 16000000
+set_option maxRecDepth 16000
+set_option synthInstance.maxHeartbeats 300000
+local notation "P" => MvPolynomial (Fin 17) ℂ
+local notation "V" => Fin 17 → ℂ
+
+variable {s u a : ℂ} (spec : Angle.Simple s u)
+include spec
+
+theorem cancel178 (a : ℂ) : Minus.Flat a (corrected s u a 178) := by
+  have d := Minus.coordinates spec
+  constructor
+  · simp [corrected,adjust,(Minus.seed178 spec a).1,(Minus.seed40 spec a).1,(pivot55 spec a).1]
+  intro z
+  rw [corrected,adjust_map]
+  simp only [adjust,Nat.reduceMod,Function.comp_apply,(Minus.seed178 spec a).2,(Minus.seed40 spec a).2,(pivot55 spec a).2,smul_eq_mul]
+
+  simp [Minus.diff,Minus.slope,Pencil.v51,v55,d.eh]
+  field_simp (config := {maxDischargeDepth := 60}) [d.hm,d.hp,d.jm]
+  ring
+
+end
+end Ericksen.AppendixJ.Ends

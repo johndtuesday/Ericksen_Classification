@@ -1,0 +1,213 @@
+Appendix J stage 43 verification record
+
+Lean 4.19.0 (commit 6caaee842e94)
+mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b
+Stage 42 base archive, SHA-256
+704d046e6b48fb119fcd77df1b98bbb952fc85daf3db6ad7f40a269de06fb4c0
+
+Scope
+J.6.5, p. 199, the positive collision and the exceptional values of Table 26.
+Verified the cached source and object hashes for 1,075 pairs.
+Rebuilt 531 prior standalone dependencies and the other 23 missing modules from source.
+The full standalone import graph contains 1,677 mathematics modules. Compiled the
+umbrella with Lean using these modules and the hash-checked objects. This is an
+incremental build, with the standalone axiom audit applied to the full project.
+Compiled 49 new standalone modules individually with Lean in dependency order.
+Checked tests/Clasp.lean and applied AuditTools to the entire new ledger.
+All large arithmetic comparisons used decide +kernel. For the targeted replay,
+imported the ClaspProof modules with their dependencies, then
+reconstructed all new modules outside that environment. The optional full
+tests/ReplayClasp.lean replay and the combined project builds were not run.
+See checks-stage-42.txt and earlier records for prior evidence.
+
+Counts
+New standalone declarations 8688, including 71 theorems
+New Lean lines 13572 (13405 mathematics and 167 support)
+Standalone 22332 mapped declarations, including 5224 theorems
+Integration 297 mapped declarations, including 246 theorems
+Appendix J total 22629 mapped declarations, 5470 theorems, 133557 Lean lines
+Both projects 32059 mapped declarations, 13663 theorems, 339877 Lean lines
+
+Scope of the result
+J.6.5, printed page 199. The five quadratic and six cubic comparisons
+are proved on the full tangent space. All 21 corrected rows now enter
+the comparison on one graph. Both roots, including the exceptional
+values of Table 26, satisfy the binary test and the local bound.
+The 31 batches use checked intermediate coefficients. Their data
+are part of the Lean expressions, with no external arithmetic premise.
+J.S1, pp. 175 and 202. Contact.sections proves Exact.Tasks, and
+Contact.finite supplies Jet.finiteTests. Contact.dimension needs only
+the ordered ratios, invariant structure, and spatial coframe hypotheses.
+The application in the original classification ring and the separate
+regularity input are distinguished in STAGE.md and the guide.
+
+Additional regressions from check.sh
+Matched all six numerators and denominators for B, C, and k to forms.json.
+74 declarations from tests/section_layouts.py compiled against AppendixJ.
+
+
+Standalone audit and earlier statement tests
+Audited 22332 distinct declarations, including 5224 theorems. Transitive axiom union: [propext,
+ Quot.sound,
+ Classical.choice].
+FreeMixing.lean passed
+ConstantStates.lean passed
+StationaryRays.lean passed
+MovingCurve.lean passed
+ScaleGeometry.lean passed
+Coframe.lean passed
+Slices.lean passed
+Projective.lean passed
+Residues.lean passed
+Projection.lean passed
+ProjectionMap.lean passed
+Ramification.lean passed
+Family.lean passed
+Labels.lean passed
+Invariant.lean passed
+Jet.lean passed
+Angles.lean passed
+Pivots.lean passed
+Normal.lean passed
+Quadratics.lean passed
+Pencil.lean passed
+Polar.lean passed
+Balance.lean passed
+Transverse.lean passed
+Third.lean passed
+Sweep.lean passed
+Radix.lean passed
+Plus.lean passed
+Minus.lean passed
+Exact.lean passed
+Ends.lean passed
+Unmixed.lean passed
+Axial.lean passed
+Flash.lean passed
+Arcs.lean passed
+
+New Lean examples and axiom reports
+'Ericksen.AppendixJ.Contact.all_quadratics' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Contact.all_cubics' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Contact.values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Contact.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Contact.task' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Contact.binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Contact.local_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Contact.sections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Contact.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Contact.chart_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Contact.frame_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Contact.dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Targeted ledger, filtered by the prefix Ericksen.AppendixJ.Contact.
+Audited 8688 distinct declarations, including 71 theorems. Transitive axiom union: [propext,
+ Quot.sound,
+ Classical.choice].
+
+Separate replay of the coefficient and section lemmas
+Ran tests/ReplayClasp.lean without arguments from a scratch directory
+with the same compiled declarations and a filtered paper-map.tsv.
+The ledger contained the maximal import-closed subset of the new modules
+after excluding the ClaspProof modules.
+Kernel replay passed for 6706 mapped declarations in 4 modules.
+
+lean -s 131072 --run tests/ReplayClasp.lean -- --after-arithmetic
+Kernel replay passed for 16 mapped declarations in 4 modules.
+
+Python comparison against the complete checkout
+python3 tests/check_axial.py
+seed length 52
+seed length 52
+Seven independent pivots, eight corrections, and thirteen zero first variations checked.
+seed length 52
+seed length 52
+graph [3, 10, 12, 5, 14, 8, 16]
+Checked 21 coframe rows, 151 quadratic and 482 cubic coefficients.
+Checked all 21 plane restrictions and 32 fourth-order axis readings.
+Mixed combination verified with 6 multipliers.
+Axes combination verified with 43 multipliers.
+Both combinations agree with the E3 coframe data in characteristic zero.
+
+Registered external replay
+python3 verification/run.py --only cylinder-collision-E3
+cylinder-collision-E3: passed (123.493 s)
+cylinder-collision-E3 output identical to Stage 42
+
+Publication checks
+python3 verification/render_tables.py --check
+python3 paper/check.py
+Italic statement openings verified at 55 distinct theorem, lemma, proposition and corollary destinations.
+221 pages, 15 guides, 397 labels, 928 internal links, 9430 main declarations, 22332 Appendix J declarations and 297 integration declarations verified.
+python3 verification/check_release.py
+Verified 34 contracts, 32 input groups, all stage logs and 2572 Lean source hashes.
+python3 lean/scripts/check_sources.py
+2571 production modules plus the umbrella; 913 removed module paths absent; 9430 unique mapped declarations; graph closed and acyclic.
+Progress guide 140 pages 140 bookmarks 678 internal links
+Changed pages within margins.
+Unresolved document paths: [] 0
+49 new math modules. Forbidden declarations: []
+22629 distinct declarations in the two maps.
+Ericksen_Alternate/paper/Universal_Deformations.pdf 221 133 976 928 ['204'] ['204'] 1
+Ericksen_Alternate/Appendix_J.pdf 28 8 61 33 [] [] 0
+
+New Lean mathematics sources, successful exits and SHA-256
+ClaspCollision  exit 0  1099748e5daec53978767b73d7a9270af10235ab46c9b07cff861838a6c3bc83
+ClaspCompare  exit 0  cb2f15340cfac58f3300dad878c79d45fc1c919bb4600b0bf2560279739b7f98
+ClaspFinish  exit 0  9ea0f2361046c936c0760ad973d394b03c06c2c0806cddec872b66b06468c655
+ClaspProofC056  exit 0  c10112438c3aeaddf8b5577f71491048385fe31352129624ded986be91db4d12
+ClaspProofC057  exit 0  1fc6517f64057d2d228e577f86250367acf49c8f146857d0f174b739ea62b8d5
+ClaspProofC178  exit 0  fd405d118868d2b7c8c7c85ead9cf49dc4037ffd51ffb6928a41a3a17fc39a2e
+ClaspProofC592  exit 0  0c5294bac776a71d107f0458aa27ac38c0fdf1dfbf1d912cabe0b4dce6e350b7
+ClaspProofC677  exit 0  ac04549c354b9903edecf62cbf2413ad013cfcb61fc9352f93832e4e0009b343
+ClaspProofC681  exit 0  0abca7573901c82338c488ebcc67c0d3c95bdaf03df275b6e7f123cd92b59c6c
+ClaspProofNodes01  exit 0  926534cfcdd90eaf951c9fa4df28a10789ac756083a0cadbbe0175af827053d8
+ClaspProofNodes02  exit 0  426b4edfd292d8b03e8dd324f82580047acc5127ea6642e49a1f8a2a79c8010c
+ClaspProofNodes03  exit 0  1c5fdd6ae193d4b57718d924ac46d6e51dab07395709789696f927c2acb65d67
+ClaspProofNodes04  exit 0  133c9b9ba411a989457cf74602df4260571fa02b8624f5519010ab637f60210a
+ClaspProofNodes05  exit 0  27c43dd066239745ab43bb1f6b554b1413033b6c2eeb0833c50f1feb19f372b1
+ClaspProofNodes06  exit 0  26366738f73b77a32be3b669a0475987a4db4b8b52c970515538be1c4d38e479
+ClaspProofNodes07  exit 0  b909f1dc998b75e5136dd28efc9668319c71c35e180b0323a4d65b569aeaf045
+ClaspProofNodes08  exit 0  3bc5b8e57b1e18876a9f1eb3b9d2a064e895b6a01005efc91a961e8aa75c6967
+ClaspProofNodes09  exit 0  32bc2a2ccf4304c95c1be96e6d30b04e3f8a373141c6eab35b7763c83affe6eb
+ClaspProofNodes10  exit 0  cd61f512ca0eb178d6e712de49862ae8659e78f8b6f1aa4f9c3b3d6ac7d361ba
+ClaspProofNodes11  exit 0  ebfd0324644fb16fa43e9abaf196ae054e6530dde2b366f4a7dd6df07d82723c
+ClaspProofNodes12  exit 0  be9cee509e4ec6546e34244d2524d905dc8b4adaa7ea66027e5b4f572343bcdb
+ClaspProofNodes13  exit 0  8ce0d101ab8cd2ad217192c9831165f15ff9e48db9558268910bcd1c890496f3
+ClaspProofNodes14  exit 0  7285a85fd2127dac27e419962845aa1fd98b92cc7e71bf48739fbc5a16ba1bf8
+ClaspProofNodes15  exit 0  bd427f919f69c8b8dbc2dce8046908369771d28cafc24efe9aa3a91734446c1e
+ClaspProofNodes16  exit 0  d7d3434d365f450fcd3ec7c4b9d06ad27a6e5213db6878c8ed9107e2294e9ebb
+ClaspProofNodes17  exit 0  c4a5eb8084021f0c698b15f93438ef4bec76a5b2c21128462af88b769ac5b81f
+ClaspProofNodes18  exit 0  8b4375efa614637d5bb97dad14732ef685bb592a5c883f8ca7fa597f7d154d2c
+ClaspProofNodes19  exit 0  b980f7a1ccbeb8181096ab2193fcde76656ae4b41f002db6103d15951d5afa8f
+ClaspProofNodes20  exit 0  910b86e073868b52d51ff1b25af0803f00fb73394747f045e4f85d714f23d861
+ClaspProofNodes21  exit 0  e4492c417ed0bb7970ca352628e0ca596377d548d592bf25cc6a1324cbca5e69
+ClaspProofNodes22  exit 0  a8925dffb21c83607ea098473b59273c7e71e4cd6187e6d29139a2ead33afe53
+ClaspProofNodes23  exit 0  e6921e03d57eff15d6b608394f9c4311c83f59e69966218ae903664bdf969435
+ClaspProofNodes24  exit 0  e05ec7813c07f94bba679c9468fb81d2a70b673a8fd6139704b71d27d458782d
+ClaspProofNodes25  exit 0  380ebde03618f2c05797e1ed2fcf51dd7bc94f55790e54759db9af10aed99fd7
+ClaspProofNodes26  exit 0  694d45d54a261f79b4731df40321151215bb671de03f3f6d90436cf586f7767f
+ClaspProofNodes27  exit 0  271c3801812ccdd99ab6511606140087ea1313ef0c706efba56cbf5f3571b7af
+ClaspProofNodes28  exit 0  98e20cfbee2c3dd0e7e6da2bc97d2d4a83e14cbebefbcbcf14ed6cbbc1479281
+ClaspProofNodes29  exit 0  c4bea4b7af4454d17d59d6f01faf42bc1a0788e741e203deb1e61636872409d1
+ClaspProofNodes30  exit 0  fc6d5bcc3b06c94a9ba9a33535beec463dbb641293aab3a9a0c9f11d2a1f0721
+ClaspProofNodes31  exit 0  86f0f3982ba3618b929c9e68e8d612df476d57e4c035853e753f4a0e4f73ee0f
+ClaspProofQ056  exit 0  cb416d03d20b5922a7965977533acb2fb5fabfdc32367eea1b0442cde7ff192a
+ClaspProofQ057  exit 0  95a21db465bf63c59280e54d3f71f9d62a8b453fab09dcc3d36196d3e109fe51
+ClaspProofQ592  exit 0  c944aeef5ab9f070b43a34c09ece91486f8f3b30a4d998c20ad49be3189351b7
+ClaspProofQ677  exit 0  f19cbf6c0e064789ded3273e011d3f48f1c33ae501e888f0b221f536978332f1
+ClaspProofQ681  exit 0  dc44bc2b7805d5979747a6a34daa19b59c838288fc9acac0d7c33dad06c2d9e3
+ClaspQuadratics  exit 0  86219b26da09a13dd7f31a84b4b5933d118690efbe672fd11d43c94b379227d0
+ClaspScalars  exit 0  67e1e94c31c82e9594ecb597b7e9eaedcaee0897a90e6b3f53f87ced0575ff49
+ClaspSections  exit 0  f04f9858a2f85732a4f54b960c05c14aa5e1236fb304c7f88b1e7f019395051c
+ClaspSteps  exit 0  b5ac69062f3affeea2682bbc57a2ced3b51960f7f8495a92ee3d6db6887278a9
+
+Supporting files, SHA-256
+de0aaeba3293d3c5ddeb17c514e8e2d1531faa1916df367af45086644b196f1b  AppendixJ.lean
+aae00964a8516ac9331e2be9f8c173a50fec4f69071015da6bb24807a7363c7a  check.sh
+e8f76af191f8ef487ba54d271424b7c34dda91ec6b4f8a086bbf989bc02edd26  tests/Clasp.lean
+20258deb7cdc29413bace2439517e9135a6478d04484b60e13044c28a26b071b  tests/ReplayClasp.lean
+1962023c9b36869e9237243bc18d1f8f8610bf0107263f95cbd5fa4b6ffbae28  tests/check_axial.py
+d7c50f1589be8ac29096951a782cb3056c37e92eca4ef09cd07f330aa5be1745  paper-map.tsv
+46e8a09f1fa4c70f0fdda30d642052a683ea49a11a9ff776facba8a9d4962e66  integration/paper-map.tsv
+ba3784c84cfa1da851b522dec976aa594b8a9ab1199655d5cdf5923b6cdce8ca  evidence/growth.tsv

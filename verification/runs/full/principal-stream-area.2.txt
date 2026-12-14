@@ -1,0 +1,4 @@
+PASS: Frobenius frame change and both diagonal Laplacian forms
+PASS: all three differences of the weighted twist squares
+PASS: forward and inverse log-determinant traces with all six bends
+PASS: pointwise pressure and displacement radial work divergences

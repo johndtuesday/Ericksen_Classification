@@ -1,0 +1,30 @@
+{
+  "id": "bending-pressure",
+  "tier": "smoke",
+  "stages": [
+    {
+      "arguments": [
+        "check_bend.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.558,
+      "stdout_sha256": "15306ba7a989c3a855ef4f3b8f3f29398e7b1f3e7f443ed40ab9d340fbe289aa",
+      "log": "bending-pressure.1.txt"
+    }
+  ],
+  "status": "passed",
+  "input_group_sha256": "6918a03ad122801bd92b3957277705650e6f44e099ee3adc0bbedb7ad641b31f",
+  "target": "\u00a711, block-bend example",
+  "seconds": 0.566,
+  "environment": {
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "python-flint": "0.9.0",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "threadpoolctl": "3.6.0",
+    "python": "3.12.16",
+    "FLINT": "3.6.0"
+  },
+  "exit_code": 0
+}

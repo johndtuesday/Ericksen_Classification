@@ -1,0 +1,3 @@
+PASS: positive quartic and quadratic coefficients in axial trace-square test
+PASS: linear pitch mismatch invisible to both trace and pressure tests
+PASS: diagonal cylinder angular slope linearization and phase weights

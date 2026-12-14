@@ -1,0 +1,65 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.02in,bottom=1in,left=1.02in,right=1.02in,headheight=16pt,headsep=17pt,footskip=31pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,mathtools,array,booktabs,tabularx,xcolor,fancyhdr,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\definecolor{pine}{HTML}{155B5E}\definecolor{clay}{HTML}{934523}\definecolor{ink}{HTML}{1D3447}
+\usepackage[colorlinks=true,linkcolor=pine,urlcolor=pine,bookmarksopen=true,bookmarksnumbered=false,pdfencoding=auto]{hyperref}
+\urlstyle{same}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{pine} ERICKSEN'S PROBLEM\quad / \quad\shortvol}
+\fancyhead[R]{\sffamily\small\color{ink}\running}
+\fancyfoot[L]{\sffamily\footnotesize\color{pine}\hyperlink{index}{Contents}\quad $\cdot$\quad Manuscript and Lean}
+\fancyfoot[R]{\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\color{pine!65}\hrule height .48pt}
+\newcommand{\running}{A mathematical comparison}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus .7pt minus .5pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\C}{\mathbb C}\newcommand{\R}{\mathbb R}\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}\newcommand{\F}{\mathcal F}\newcommand{\E}{\mathcal E}
+\newcommand{\dd}{\mathrm d}\newcommand{\tr}{\operatorname{tr}}\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ad}{\operatorname{ad}}\newcommand{\ord}{\operatorname{ord}}\newcommand{\res}{\operatorname{res}}
+\newcommand{\rank}{\operatorname{rank}}\newcommand{\Div}{\operatorname{div}}\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\pa}{\partial}\newcommand{\lie}{\mathcal L}
+\newcommand{\ii}{\mathrm i}\newcommand{\id}[1]{{\small\ttfamily\color{pine}\detokenize{#1}}}
+\newcommand{\lead}[1]{\par\smallskip{\bfseries\color{ink}#1}\enspace}
+\newcommand{\studytop}[3]{\thispagestyle{empty}\pdfbookmark[1]{\vol}{cover}
+{\sffamily\bfseries\small\color{pine}ERICKSEN'S PROBLEM\hfill MATHEMATICAL COMPANION\quad / \quad\vol}
+\par\smallskip{\color{pine}\hrule height 1pt}\vspace{25pt}
+{\fontsize{28}{31}\selectfont\bfseries\color{ink}#1\par}
+\vspace{7pt}{\large\itshape\color{clay}#2\par}\vspace{13pt}
+#3\par}
+\newcommand{\versionnote}{\vfill{\color{pine}\hrule}\smallskip
+{\small\textbf{Text and proof.} Folio numbers refer to the printed manuscript. The formal record uses Lean 4.19.0. The comparison on each page concerns the step under discussion. See the \emph{Reader's Guide} for the five labels and the limits of the audit. The companion adds no new formal verification.\par}}
+\newcommand{\contentspage}{\clearpage\hypertarget{index}{}\pdfbookmark[1]{Contents}{overview}\renewcommand{\running}{Reading guide}
+{\LARGE\bfseries\color{ink}Contents\par}\smallskip
+\begingroup\small\setlength{\parskip}{1.7pt}\makeatletter\input{\jobname.list}\par\endgroup\par}
+\newcommand{\projectlabel}[1]{\textbf{\color{pine}#1}\enspace}
+\newcommand{\filenameat}[2]{\mbox{#1\textcolor{pine}{:#2}}}
+\newcommand{\moduleline}[1]{\par\vspace{2pt}{\raggedright\linespread{1.0}\sffamily\fontsize{9.6}{11.9}\selectfont\color{ink}\textbf{Lean}\enspace #1\par}}
+\newcommand{\study}[4]{\clearpage\linespread{1.045}\selectfont\setlength{\parskip}{4.6pt plus .3pt minus .4pt}\gdef\keynow{#1}\renewcommand{\running}{Manuscript\enspace #3}\phantomsection\label{#1}\pdfbookmark[1]{#1. #2}{s#1}
+{\fontsize{19.5}{22}\selectfont\bfseries\color{ink}#2\par}}
+\newcommand{\comparison}[3]{\begingroup\setlength{\parskip}{0pt}
+\csname modules\keynow\endcsname
+\vspace{6pt}\noindent\begingroup\setlength{\fboxsep}{7pt}\colorbox{pine!5}{%
+\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+\linespread{1}\fontsize{10.8}{13.2}\selectfont\raggedright
+{\bfseries\sffamily\color{pine}\keynow\enspace\textcolor{clay}{/}\enspace #1}\enspace #2\par\vspace{2.5pt}
+{\bfseries\sffamily\color{ink}Formal scope}\enspace #3
+\end{minipage}}\endgroup\par
+\vspace{4pt}\endgroup}
+\newcommand{\entry}[3]{\par\hyperref[#1]{\makebox[34pt][l]{\bfseries #1}#2\hfill{\footnotesize\color{ink}#3}\hspace{9pt}\makebox[13pt][r]{\pageref*{#1}}}}
+\newcommand{\bridge}[1]{\par\vfill\smallskip\noindent{\color{pine}\vrule width 1.6pt}\hspace{7pt}\begin{minipage}[c]{.967\linewidth}\linespread{1}\fontsize{10.6}{12.9}\selectfont\color{pine}\textbf{Key point.} #1\end{minipage}\par}
+\newcommand{\locationrow}[2]{\noindent\hspace*{3pt}\texttt{\detokenize{#1}}\hfill{\color{pine}\textsf{\detokenize{#2}}}\par}
+\newcommand{\sources}[1]{\par\nobreak\begingroup\linespread{1}\fontsize{9.1}{11}\selectfont\color{black!80}
+\setlength{\parskip}{1pt}\noindent{\color{pine}\rule{\linewidth}{.3pt}}\par\nobreak
+\noindent{\sffamily\bfseries\color{ink}Selected declarations\hfill Module and source line}\par\nobreak
+\csname trail\keynow\endcsname\endgroup}
+\newcommand{\hlink}[2]{\hyperref[#1]{#2}}
+\newcommand{\refline}[1]{\smallskip{\small\color{black!83}#1\par}}
+\newcommand{\knot}[1]{\textsf{\bfseries\small\color{pine}#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\tikzset{nodebox/.style={draw=pine!75,fill=pine!4,rounded corners=2pt,inner sep=6pt,align=center,font=\small},jump/.style={-{Stealth[length=5pt]},draw=pine,semithick}}
+\renewcommand{\arraystretch}{1.17}
+\AtBeginDocument{\setlength\abovedisplayskip{7pt plus 2pt minus 3pt}\setlength\belowdisplayskip{7pt plus 2pt minus 3pt}\IfFileExists{\jobname.trails}{\input{\jobname.trails}}{}}
+

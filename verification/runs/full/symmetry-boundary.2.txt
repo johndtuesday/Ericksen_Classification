@@ -1,0 +1,3 @@
+Non-null one-dimensional commutator: the three flatness tests agree.
+Nondegenerate abelian ideal: sectional and normal curvature formulas agree.
+162 constant-bracket curvature entries vanish for the two benchmark rulers; both force curls vanish.

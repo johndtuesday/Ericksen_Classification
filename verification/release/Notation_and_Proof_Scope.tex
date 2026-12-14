@@ -1,0 +1,43 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=0.90in,right=0.90in,top=0.77in,bottom=0.76in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,tabularx,xcolor,microtype}
+\usepackage[hidelinks,pdftitle={Ericksen's problem | Notation and proof scope}]{hyperref}
+\definecolor{water}{HTML}{24555C}
+\definecolor{ink}{HTML}{253C4B}
+\definecolor{rust}{HTML}{9B4629}
+\linespread{1.065}\pagestyle{empty}\setlength\parindent{0pt}\setlength\parskip{4pt}
+\newcommand{\heading}[1]{\par\addvspace{10pt}{\large\bfseries\color{water}#1}\par\nobreak}
+\begin{document}
+{\sffamily\bfseries\small\color{water}ERICKSEN'S PROBLEM\hfill A GUIDE TO THE NOTATION}\par
+{\color{water}\hrule height 0.7pt}\vspace{8pt}
+{\color{ink}\fontsize{23}{26}\selectfont\bfseries Notation and proof scope\par}
+The frame of a deformation is measured in two bodies. This guide identifies the corresponding symbols in the geometric argument, in the algebraic dimension proof, and in the formalization.
+
+\heading{From mechanical vectors to local coordinates}
+\textbf{Parts I--IV and Part V (pp.~12, 17, 57, and 62).}
+Section 3 distinguishes mechanical objects from their component arrays. Material and spatial positions, vectors, and coordinate indices come in uppercase and lowercase pairs. A principal label follows a direction in either body. Part V uses notation adapted to individual arguments, as in the centered chart $X(x)$ on p.~155.
+
+\begingroup\renewcommand\arraystretch{1.14}\small
+\begin{tabularx}{\linewidth}{@{}p{.224\linewidth} X p{.278\linewidth}@{}}
+\toprule
+\textbf{Quantity}&\textbf{Section 16 and Appendix G}&\textbf{Appendix J}\\
+\midrule
+Frame, $i=0,1,2$ & $\mathbf N_{i+1}=e_{i+1}$ & $\epsilon_i=e_{i+1}$\\
+Squared stretches & $d_{i+1}$ & $\widehat d_i=d_{i+1}$\\
+Measurements & $(b,q,\tau)$, with $x=b$ in \S G.1 & $(x,q,t)$, with $t_j=\tau_j$\\
+Direction fields & $\mathcal D_{i+1}$ in \S16, $D_{i+1}$ in G & $F_i=\widehat D_i=D_{i+1}$\\
+Scale variation & Euler field $\mathcal E$ & $E=\mathcal E S=(x,2q,3t)$\\
+\bottomrule
+\end{tabularx}\par\endgroup
+\textbf{Appendices G and J (pp.~112--117 and 175--202).}
+The zero-based labels follow the verification files. Ordinary $E$ in \S G.1.1 stacks derivatives of $q$. The local scalar uses of $\tau$, $x$, and $t$ remain in place because they serve different calculations. The missing axis retains its symbol $\epsilon_m$ throughout the argument on p.~185.
+
+\heading{What the coordinate example establishes}
+At fixed ordered frame and spectrum, \S G.2 shows how to recover the two derivative blocks successively when both coefficient matrices are invertible. The argument carries along the full compatibility system. It gives no equivalence of separately truncated systems and makes no minimality claim. The example is expository. The certified measurements and their ordering are unchanged.
+
+\heading{Reading the formal statements}
+The main classification consumes an ordered dimension bound. The joint proof supplies that bound in the original seventeen coordinates. It also proves the dimension bound for any ordering of the distinct positive squared stretches. Morrey's interior regularity theorem remains an explicit input for the general $C^3$ necessity argument when the invariants vary.
+
+For the difference between changing coordinates and changing a proof, compare A22--A24 in the first companion volume and J01--J03 in the second. Appendix K explains how to locate the statements and their dependencies.
+\end{document}

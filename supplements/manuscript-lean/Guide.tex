@@ -1,0 +1,172 @@
+\input{format}
+\newcommand{\vol}{Reader's guide}
+\newcommand{\shortvol}{Reader's guide}
+\hypersetup{pdftitle={Where the proofs meet | A reader's guide to the manuscript and Lean},pdfsubject={Directions and mathematical highlights for the two comparison volumes}}
+\newcommand{\leaf}[3]{\clearpage\renewcommand{\running}{#2}\hypertarget{g#1}{}\pdfbookmark[1]{#3}{pg#1}
+{\fontsize{22}{26}\selectfont\bfseries\color{ink}#3\par}\vspace{5pt}}
+\newcommand{\topic}[1]{\par\vspace{8pt}{\large\bfseries\color{pine}#1\par}\nobreak\vspace{2pt}}
+\newcommand{\take}[2]{\par\vfill\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{pine!6}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\textbf{\sffamily\color{pine}#1}\enspace #2\end{minipage}}\endgroup\par}
+\newcommand{\seek}[2]{\hyperlink{g#1}{\textbf{#2}}\hfill\hyperlink{g#1}{\textbf{#1}}}
+\newcommand{\hereat}[1]{\par\smallskip{\small\sffamily\color{clay}#1\par}\nobreak}
+\renewcommand{\arraystretch}{1.23}
+\begin{document}
+\linespread{1.05}\selectfont\setlength{\parskip}{6pt plus .4pt minus .6pt}
+\renewcommand{\running}{The two volumes}
+\hypertarget{index}{}\pdfbookmark[1]{Where the proofs meet}{start}
+{\fontsize{28}{32}\selectfont\bfseries\color{ink}Where the proofs meet\par}
+{\large\itshape\color{clay}A reader's guide to the manuscript and its Lean proofs\par}
+\vspace{5pt}
+
+In Appendix G, the paper carries a vector from one point to the next. Lean writes down a vector field at once. Could the two procedures give different fields? Once the frame, initial velocity, and dilation rate have been fixed, the frame equations leave room for just one field. Proving that it exists is where the two arguments part company.
+
+Look for the point at which the two proofs supply the same result to the next step. Sometimes this happens after a change of basis. Sometimes it takes an entire new proof. The shaded note on each page tells you where to look.
+
+\topic{Choose a question}
+\textbf{I}\enspace \emph{The marked deformation} covers the classification through Appendix I.\\
+\textbf{II}\enspace \emph{A cylinder on every oversized component} follows Appendix J.
+
+\begin{tabularx}{\linewidth}{@{}Y p{.32\linewidth}@{}}
+\toprule
+\textbf{What would you like to compare?} & \textbf{Open these pages}\\
+\midrule
+What counts as the same argument? Compare the nine test energies with the six. & I\quad A03--A04, pp.\ 5--6\\[4pt]
+Where does the construction itself change? Compare the affine shifts in F with the generator in G. & I\quad A20, p.\ 22\newline I\quad A24, p.\ 26\\[4pt]
+Can a degree or an intersection number be recognized in a calculation with polynomials? & II\quad J08, J12, J17\newline pp.\ 10, 14, 19\\[4pt]
+Do the proofs use the same final tests? & II\quad J23--J27, pp.\ 25--29\\[2pt]
+What is assumed in the final theorem? & I\quad A36, p.\ 38\newline II\quad J28, p.\ 30\\
+\bottomrule
+\end{tabularx}
+\topic{In this guide}
+\seek{2}{How to read a comparison page}\par
+\seek{3}{Appendices F and G, side by side}\par
+\seek{4}{Appendix J and the geometry inside the algebra}\par
+\seek{5}{The local tests at the cylinder}\par
+\seek{6}{What the recorded verification establishes}
+\take{For a first reading}{Start with A20 and A24. Then read J17. It shows how a scalar that looks incidental in the formal proof measures exactly the degree that drives the argument in the paper.}
+
+\leaf{2}{Using the comparisons}{How to read a comparison page}
+\textbf{A} identifies an essay in Volume I, \emph{The marked deformation}. It can refer to the main text or to any of Appendices A--I. \textbf{J} identifies an essay in Volume II, \emph{A cylinder on every oversized component}. Neither code is a manuscript section number. Each contents page links to the essays by title and by comparison type. Add two to the essay number for its page.
+
+\topic{Read the shaded note first}
+The first line compares the step named in the title. \textbf{Formal scope} tells you what the formal result supplies, under what conditions, or which part of the printed discussion it leaves aside. One label cannot describe a whole appendix.
+
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash\bfseries\color{pine}}p{.28\linewidth}Y@{}}
+\toprule
+Same argument & The decisive inference agrees. In A22 the same three systems recover the same frame readings.\\[4pt]
+Translation & A change of representation accounts for the apparent difference. A03 uses two descriptions of one triangular change of basis.\\[4pt]
+Different proof & A substantive inference changes. Find the next shared conclusion. In A04 a determinant identity replaces an open-set argument at a double eigenvalue.\\[4pt]
+Scope & Check the precise claim or hypothesis. In J23 the proved bound suffices even though the paper gives a sharper one.\\[4pt]
+Companion interpretation & J05 and J12 supply a mathematical explanation of the correspondence. The explanation itself is separate from the formal proof.\\
+\bottomrule
+\end{tabularx}
+
+\topic{Follow one reference}
+At the top of A20, the running header points to \emph{printed} pp.\ 104--106 of the paper. The Lean line gives one starting line per cited module. For example, \textsf{Main AffineShiftRigidity:99} means line 99 of \path{lean/Ericksen/AffineShiftRigidity.lean}. Use these three directories and append \texttt{.lean} to the module name.
+
+{\small\begin{tabularx}{\linewidth}{@{}lY@{}}
+\knot{Main} & \path{lean/Ericksen/}\quad The classification project\\
+\knot{J} & \path{lean-appendix-j/AppendixJ/}\quad The standalone dimension proof\\
+\knot{Joint} & \path{lean-appendix-j/integration/}\quad The combined results\\
+\end{tabularx}}
+\take{For a closer reading}{The foot of the page names three declarations. Search the essay code in \path{sources.md} for the complete selection and linked lines, or filter \path{correspondence.tsv} by \texttt{study}. Read each statement with its surrounding variables and hypotheses.}
+
+\leaf{3}{Volume I \quad / \quad A17--A24}{What changes in F and G?}
+\topic{F\quad A different reason the shifts cannot vary}
+\hereat{A20, p.\ 22\quad $\cdot$\quad Manuscript pp.\ 104--106\quad $\cdot$\quad Main AffineShiftRigidity:99}
+Suppose continuous branches of $(F(z)+A(x)+B(x)z)^{-1/2}$ lie in a fixed finite-dimensional space, with $F''\ne0$. Could a continuously changing pair $(A,B)$ escape detection because the functions become linearly dependent?
+
+The paper splits by the nature of $F$. For a transcendental profile, independently reversing signs of square roots detects each term of a relation. For an algebraic profile, a new zero on the compact curve makes a new inverse square root unbounded where a putative basis stays bounded.
+
+Lean squares the functions. Let $c(x)$ be the coordinate column of a square in a fixed basis of their span. The matrix
+\[
+                    M_x=c(x)\,(1,A(x),B(x))
+\]
+has rank one. Multiplication by the denominator is now a family of \emph{linear} measurements of this matrix. The key fact becomes finiteness of a fiber on the rank-one cone. A20 explains why the zero fiber controls the others. Recovering the shifts gives a finite set. Connectedness makes the pair constant.
+
+The stronger formal version accepts a fixed right side that is nonzero somewhere. This lets the proof use (N6) directly after clearing the curvature normalization. Both routes give $d=0$ and $G_{xx}=g_0(t)x^{-5/2}$.
+
+\topic{G\quad A different construction of the same field}
+\hereat{A24, p.\ 26\quad $\cdot$\quad Manuscript p.\ 117\quad $\cdot$\quad Main AffineGerm:59, CommonSimilarity:54}
+Both arguments start with a relation among four variations of the state. The paper transports it using a connection whose curvature vanishes on the kernel. Lean uses a Euclidean development. Given $Y(z)=v$ and rate $\gamma$, the frame equation $[Y,e_i]=-\gamma e_i$ prescribes
+\[
+          A e_i(z)=D_v e_i(z)+\gamma e_i(z),\qquad Y(y)=v+A(y-z).
+\]
+Why must this be the very same field? A constant-rate Euclidean infinitesimal similarity is affine. The three frame equations specify its derivative on a basis. What remains is to prove the trial field works away from $z$. Lean propagates zero errors along short segments. That replaces the path-independence argument.
+\take{Where the proofs meet}{F changes the finiteness proof. G keeps the differential equations and changes how their solution is obtained. A18 shows a related construction for the lower-rank case of F.}
+
+\leaf{4}{Volume II \quad / \quad J04--J18}{The geometry inside the algebra}
+The most substantial change in Appendix J occurs on the way to a curve. Three comparisons explain why recognizing the same obstruction can coexist with a quite different proof.
+
+\topic{A projection degree survives}
+\hereat{J04--J08, pp.\ 6--10\quad $\cdot$\quad Manuscript pp.\ 177, 182\quad $\cdot$\quad J ProjectionTrace:46}
+The paper integrates a top power of the class of the scale bundle. Lean selects a coefficient after taking a field trace. What do these operations see? A general fiber of the finite projection has degree $[Q:F]$. Intersecting the pullbacks of hyperplanes counts this degree. The trace of $1$ gives it back. In the chosen order of logarithmic differentials the formal answer is $(-1)^m[Q:F]$.
+
+Recognizing the degree leaves two questions open. J06--J08 explain why the trace is regular at a branch or why the coefficient vanishes on the allowed corrections.
+
+\topic{A curve bound without intersection theory}
+\hereat{J09--J13, pp.\ 11--15\quad $\cdot$\quad Manuscript pp.\ 185--186\quad $\cdot$\quad J FlagGrid:28}
+The paper obtains the quadratic class $\ell^2+\ell j+j^2$ from a line inside a plane inside a trivial rank-three bundle. Lean counts independent polynomial readings of two degrees. The same three pieces of the dual flag give shifts $(1,1),(-1,0),(0,-1)$. Try pairing the shifts with two indeterminates $X,Y$. Their first powers cancel, and their squares give
+\[
+                    \tfrac12\big((X+Y)^2+X^2+Y^2\big)=X^2+XY+Y^2 .
+\]
+J12 explains why the quadratic expression agrees. The proof in use establishes an \emph{inequality} for the dimensions of the generated spaces. A discrete maximum principle then precludes quadratic growth. Replacing these dimensions by Euler characteristics would erase the main difficulty.
+
+\topic{One degree, used in the opposite order}
+\hereat{J17, p.\ 19\quad $\cdot$\quad Manuscript pp.\ 186--187\quad $\cdot$\quad J CurvePressure:10}
+A force row evaluated on the kernel gives a section of $K^*\otimes L$. The paper uses positive degree to find a zero, then propagates it. Lean first computes a transport rate. Contracting the equation gives $(1-\lambda)f(v)=0$, where
+\[
+                  1-\lambda=\frac{\deg(K^*\otimes L)}{\deg L}>0 .
+\]
+The number that permits cancellation measures the very obstruction that forces a zero in the paper. The pressure row annihilates the kernel in both proofs.
+
+\leaf{5}{Volume II \quad / \quad J19--J28}{The local tests at the cylinder}
+Finding a cylindrical point on a component is only the beginning. Could extra states approach it? The most revealing differences concern which quantities must stay free as one approaches the cylinder, and which polynomial witnesses rule out escape.
+
+\topic{Same obstruction, different local proof}
+\hereat{J24, p.\ 26\quad $\cdot$\quad Manuscript p.\ 200\quad $\cdot$\quad J SectionRows:99}
+If the cylinder angle moves, the displacement must be measured from the cylinder at the \emph{current} angle. The elementary equation $y(y-t)=0$ shows the danger. At $t=0$ only $y=0$ remains. For arbitrarily small nonzero $t$ there is another solution, $y=t$. Testing just the central angle misses that branch.
+
+The paper argues by taking the first nonzero normal direction of a sequence leaving the line. Lean proves that a power of the ideal of normal displacements vanishes in the local ring. Both arguments require the cancellation of terms linear in the normal variables as the angle varies. Nilpotence also allows infinitesimal thickening of the line while excluding a new branch of points.
+
+\topic{A different last calculation}
+\hereat{J27, p.\ 29\quad $\cdot$\quad Manuscript p.\ 199\quad $\cdot$\quad J AxialSeparation:39}
+At the last collision the remaining coordinates are $x,T$. Both proofs first force $x^2T^2=0$. The paper tests each axis separately. The formal proof finds one combination that restricts on the union of the axes to a nonzero multiple of
+\[
+                               x^4+T^4 .
+\]
+On either axis this forces the remaining coordinate to vanish. Over $\mathbb C$ it would be wrong to conclude this from the sum of fourth powers alone. The order of the tests matters. Lean proves isolation using its own witnesses. There is no need to verify the paper's particular choices of denominators to reach that conclusion.
+
+\topic{A useful limit on what may be claimed}
+\hereat{J23, p.\ 25\quad $\cdot$\quad Manuscript pp.\ 192--197\quad $\cdot$\quad Joint PaperThird:72}
+The argument needs an ordinary angle outside a finite exceptional set. A bound of 38 per axis suffices. The sharper count of 32 discussed in the paper entails further analysis. The joint proof supplies the former bound.
+\take{Read back toward the theorem}{J28 returns from the local dimension tests to the original seventeen coordinates. A23 then explains how the dimension bound gives a relation on a real deformation. A24 turns that relation into a motion.}
+
+\leaf{6}{The combined theorem}{What the record establishes}
+\hereat{A01, A06, A35--A36, J28\quad $\cdot$\quad Manuscript pp.\ 34, 78, 175, 203--205}
+Compare the assumptions and the conclusion at the point of use. A new proof can justify the next step while leaving a printed derivation or an optional strengthening for the reader to assess.
+
+\topic{Which inputs reach which conclusions?}
+The recorded checks track two dependencies separately. These are the proof by polynomial sections in J and the external analytic interior principle.
+
+{\small
+\begin{tabularx}{\linewidth}{@{}Y cc@{}}
+\toprule
+\textbf{Result in the combined project} & \textbf{J sections} & \textbf{Interior input}\\
+\midrule
+Dimension bound in the paper's coordinates & Yes & No\\
+Ordered bound consumed by the classification & Yes & No\\
+Classification with fixed invariants & Yes & No\\
+Classification for an analytic germ & Yes & No\\
+Classification at the original $C^3$ mark & Yes & Yes\\
+Listed germ implies universal equilibrium & No & No\\
+\bottomrule
+\end{tabularx}\par}
+
+\lead{What has been supplied?} The main project accepts a dimension bound as an input. The joint project proves it for every positive simple spectrum, with arbitrary ordering, and provides the ordered version used by the classification. Reading only the earlier statement would make that assumption look outstanding.
+
+\lead{What remains external?} The forward implication at $C^3$ uses Morrey’s analytic interior principle. An audit of kernel axioms alone would miss it. The principle enters as a theorem argument.
+
+\topic{Where to check}
+Read \textsf{Joint PaperDimension:16} and \textsf{Joint PaperClassification:13, 26, 55, 74}. For the last two statements inspect the variables and \texttt{include} commands in force at their declarations. Compare \path{lean-appendix-j/evidence/checks.txt}, lines 90--114, with \path{lean-appendix-j/integration/Audit.lean}.
+\take{Scope}{The 64 essays compare the manuscript with the accompanying Lean proofs. They add no new Lean results. The labels apply to selected arguments and cannot measure a percentage of the paper verified.}
+\end{document}

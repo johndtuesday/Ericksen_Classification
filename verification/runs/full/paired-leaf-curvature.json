@@ -1,0 +1,75 @@
+{
+  "id": "paired-leaf-curvature",
+  "tier": "smoke",
+  "stages": [
+    {
+      "arguments": [
+        "independent_slice_check.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.64,
+      "stdout_sha256": "a3a8c51b066a2ecac3237fff336652973787b7a75d2d8e626d4f473c1be163b9",
+      "log": "paired-leaf-curvature.1.txt"
+    },
+    {
+      "arguments": [
+        "independent_work_check.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.344,
+      "stdout_sha256": "a21d02deed6cf3fa5623ecff0e84461a64d4a104fcada52b5b07009bb92b2c82",
+      "log": "paired-leaf-curvature.2.txt"
+    },
+    {
+      "arguments": [
+        "check_proof_transitions.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.64,
+      "stdout_sha256": "3e0b83d1a868d1e9d329c8caad3a5199e005911125a860d81ad81c960d0cfceb",
+      "log": "paired-leaf-curvature.3.txt"
+    },
+    {
+      "arguments": [
+        "archived_step_1/substep2_verify_paired_normal_algebra.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.455,
+      "stdout_sha256": "3f84f9b3af136152ad519c21c3bd77627449ac10e6673efbeeed871552506973",
+      "log": "paired-leaf-curvature.4.txt"
+    },
+    {
+      "arguments": [
+        "archived_step_1/substep3_verify_codazzi_mixed.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.635,
+      "stdout_sha256": "c7aa59d1b70aff77c082b64bb954cd440741be18160b7d00259aaf715dcc7330",
+      "log": "paired-leaf-curvature.5.txt"
+    },
+    {
+      "arguments": [
+        "historical_controls/code/verify_affirmative_and_ghost_controls.py"
+      ],
+      "returncode": 0,
+      "seconds": 2.85,
+      "stdout_sha256": "3e8c1faddb2bd7a7fc3570cd5c6bb68a8c0e9384c39e258ed79692b40f28364b",
+      "log": "paired-leaf-curvature.6.txt"
+    }
+  ],
+  "status": "passed",
+  "input_group_sha256": "fd4b71b6960f7c54ef75570cd3be72cd8045739d2d0cb57cc6ee75d09a46d30f",
+  "target": "Proposition 13.1, D.1\u2013D.2; shared leaf calculations in E",
+  "seconds": 5.571,
+  "environment": {
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "python-flint": "0.9.0",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "threadpoolctl": "3.6.0",
+    "python": "3.12.16",
+    "FLINT": "3.6.0"
+  },
+  "exit_code": 0
+}

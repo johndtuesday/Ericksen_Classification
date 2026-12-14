@@ -1,0 +1,161 @@
+Appendix J, Stage 44
+From the complex frame cone to the marked deformation
+
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b
+Stage 43 ZIP, SHA-256
+ad2ee3694a4bfe3c0d7943f217ea77ddf7fc35e0452212f8bd15245350f5db6c
+
+Scope
+Theorem J.S1 (pp. 175 and 202), Theorem 16.1 (p. 50), and Theorem 10.1 (p. 34).
+With positive, distinct squared stretches the dimension bound holds in
+the original seventeen-coordinate ring. The classification already orders
+the stretches and thus uses the ordered proof directly. The proof type
+retains analyticConstraintInterior for general C^3 necessity. This restricted
+form of Morrey's interior regularity theorem is an explicit hypothesis.
+Neither the dimension estimate nor a certificate is a hypothesis of
+finite_classification. No claim is made here to formalize every intermediate
+argument in the paper, the optional count in J.S4, or the external programs.
+
+Build
+The two projects were kept separate until the joint imports. The compiler
+used the pinned dependency objects and explicit LEAN_PATH entries. From
+an empty main project object directory, compiled 2,571 production modules
+and the umbrella in dependency order, with a retry after memory pressure.
+All 2,572 source hashes match lean/evidence/module-build.tsv.
+2,572 of 2,572 newly compiled main object hashes match that earlier record.
+Each accepted output was checked against its build-time SHA-256.
+Compiled the 47 integration modules, including the two new final modules,
+on these projects. The main proof sources and its ledger did not change.
+The reproducible joint build target in a checkout is make lean-joint.
+The checks below used explicit compiler invocations with the same inputs.
+
+Standalone project
+Verified the source and object hashes for the 1,677 earlier mathematics
+modules. Compiled CenterLabels, AnyLabels, and the umbrella. Checked all
+38 standalone Lean tests listed in check.sh, including AllLabels, as well
+as the separate ComplexSlot test against the integration. Checked the
+section layouts in Lean. The exact angle-form check reported
+Matched all six numerators and denominators for B, C, and k to forms.json.
+
+'Ericksen.AppendixJ.Unordered.dimension_any_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audited 22341 distinct declarations, including 5232 theorems. Transitive axiom union: [propext,
+ Quot.sound,
+ Classical.choice].
+
+Additional kernel replay
+The full standalone graph consists of 1,679 mathematics modules and the
+umbrella. The original pass reached module 1,451 before being interrupted
+by the memory limit. Its completed prefix through 1,410 is used here.
+Resumed at 1,411, overlapping 40 completed modules. Counted only completed
+groups, restarting unfinished groups at smaller sizes. Checked the import
+order and the mapped declaration counts for each completed group.
+Replayed 1,678 modules covering 22,339 mapped declarations.
+For the other two modules, ClaspProofQ592 and ClaspProofQ677, used fresh
+source compilation with decide +kernel. The extra replay of the former
+exhausted memory even in isolation. Compiled both separately. Their
+.olean files are byte-for-byte identical to those used in the build.
+Together the two checks cover all 1,680 modules and 22,341 declarations.
+Each replay group was checked against its preceding imports. The Lean replay
+omits axiom stubs and checks the kernel declarations from the group.
+The standalone ledger audit above independently traversed all 22,341
+declarations and the union of their proof and type dependencies. Reproduction instructions for
+tests/replay_project.py are in the standalone README.
+
+Dimension in the original ring
+Type-checked the transcendence-degree and reduced Krull-dimension bounds.
+Audited 298 distinct declarations, including 247 theorems. Transitive axiom union: [propext,
+ Quot.sound,
+ Classical.choice].
+'Ericksen.AppendixJ.Integration.paper_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Integration.ordered_paper_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Main project
+tests/Classification.lean passed without diagnostics.
+tests/Route.lean
+No retired module or designated legacy declaration is loaded.
+
+Audit.lean
+Audited 9430 distinct declarations. Transitive axiom union: [propext, Quot.sound, Classical.choice].
+'Ericksen.Variable.finite_incompressible_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.Variable.incompressible_iff_listed_of_interior_and_dimension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Ericksen.Variable.finite_universal_of_listed_germ' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Negative controls, scripts/test_audit.py
+Correctly rejected: Unapproved axiom unexpectedControlAxiom
+Correctly rejected: Missing declaration MissingConditionalControl.theorem
+
+Joint results
+integration/Audit.lean checks the exact statements and the occurrence
+of the section proof, coframe, and analytic input in the dependency graph.
+An axiom check alone would not detect a theorem hypothesis.
+Audited 312 distinct declarations, including 261 theorems. Transitive axiom union: [propext,
+ Quot.sound,
+ Classical.choice].
+Ericksen.AppendixJ.Integration.paper_dimension: section proof true, interior input false, axioms [propext,
+ Quot.sound,
+ Classical.choice].
+Ericksen.AppendixJ.Integration.ordered_spectral_dimension: section proof true, interior input false, axioms [propext,
+ Quot.sound,
+ Classical.choice].
+Ericksen.AppendixJ.Integration.fixed_classification: section proof true, interior input false, axioms [propext,
+ Quot.sound,
+ Classical.choice].
+Ericksen.AppendixJ.Integration.analytic_germ_classification: section proof true, interior input false, axioms [Quot.sound,
+ propext,
+ Classical.choice].
+Ericksen.AppendixJ.Integration.finite_classification: section proof true, interior input true, axioms [propext,
+ Quot.sound,
+ Classical.choice].
+Ericksen.Variable.finite_universal_of_listed_germ: section proof false, interior input false, axioms [Quot.sound,
+ propext,
+ Classical.choice].
+
+Both umbrellas and the three public declaration maps in one environment
+Audited 32083 distinct declarations, including 13686 theorems. Transitive axiom union: [propext,
+ Quot.sound,
+ Classical.choice].
+
+Stage 44 adds 23 theorems and one definition to the maps.
+The standalone and integration projects add 329 lines of mathematics
+and 143 lines of Lean support. Their 134,029 lines and the main project's
+206,320 lines total 340,349 Lean lines. See evidence/growth.tsv.
+
+Independent calculations
+Re-ran all 34 verification jobs, covering 50 stages. The environment,
+arguments, input group hashes, and all 50 standard-output SHA-256 values
+match verification/runs/full/report.json. No certificate was added.
+Verified 34 contracts, 32 input groups, all stage logs and 2572 Lean source hashes.
+
+The additional collision check tests/check_axial.py reported
+seed length 52
+seed length 52
+Seven independent pivots, eight corrections, and thirteen zero first variations checked.
+seed length 52
+seed length 52
+graph [3, 10, 12, 5, 14, 8, 16]
+Checked 21 coframe rows, 151 quadratic and 482 cubic coefficients.
+Checked all 21 plane restrictions and 32 fourth-order axis readings.
+Mixed combination verified with 6 multipliers.
+Axes combination verified with 43 multipliers.
+Both combinations agree with the E3 coframe data in characteristic zero.
+
+Release checks
+Compared the 221 manuscript pages with Stage 43. Only the verification
+record on p. 204 changed in extracted text or rendering. The 28-page
+Appendix J extract is unchanged in both tests.
+python3 verification/render_tables.py --check
+python3 paper/check.py
+Italic statement openings verified at 55 distinct theorem, lemma, proposition and corollary destinations.
+221 pages, 15 guides, 397 labels, 929 internal links, 9430 main declarations, 22341 Appendix J declarations and 312 integration declarations verified.
+python3 verification/check_release.py
+Verified 34 contracts, 32 input groups, all stage logs and 2572 Lean source hashes.
+python3 lean/scripts/check_sources.py
+2571 production modules plus the umbrella; 913 removed module paths absent; 9430 unique mapped declarations; graph closed and acyclic.
+Progress guide 141 pages 141 bookmarks 685 internal links
+Changed pages within margins.
+Unresolved document paths: [] 0
+4 new math modules. Forbidden declarations: []
+22653 distinct declarations in the two maps.

@@ -1,0 +1,30 @@
+{
+  "id": "orbit-boundary",
+  "tier": "smoke",
+  "stages": [
+    {
+      "arguments": [
+        "verify.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.744,
+      "stdout_sha256": "fb15f7893bf8c2a55ba20871ecbd3d1f5cd0c91a10b02956ced623172b6b6dd2",
+      "log": "orbit-boundary.1.txt"
+    }
+  ],
+  "status": "passed",
+  "input_group_sha256": "380f66620d8cfac00deed4b1d283c527aa28ffd69d4f7cc376c16526806a36e5",
+  "target": "Proposition 17.1, Appendix H, speed-ratio Hamiltonian",
+  "seconds": 0.745,
+  "environment": {
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "python-flint": "0.9.0",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "threadpoolctl": "3.6.0",
+    "python": "3.12.16",
+    "FLINT": "3.6.0"
+  },
+  "exit_code": 0
+}

@@ -1,0 +1,104 @@
+name: Joint Lean classification
+
+'on':
+  workflow_dispatch:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+# Bound simultaneous Lean work on the memory-intensive polynomial modules.
+env:
+  LEAN_NUM_THREADS: '2'
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build:
+    if: github.event_name == 'workflow_dispatch' || github.event.release.prerelease == false
+    name: Build ${{ matrix.project }}
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [lean, lean-appendix-j]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    env:
+      PROJECT: ${{ matrix.project }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check sources and prepare Lean and mathlib
+        run: bash .github/scripts/prepare-lean.sh "$PROJECT"
+      - name: Build the project from source
+        working-directory: ${{ matrix.project }}
+        run: |
+          if [[ "$PROJECT" == lean ]]; then
+            lake build Ericksen
+          else
+            lake build AppendixJ AuditTools
+          fi
+      - name: Pack only this project's build outputs and Lake traces
+        run: tar --zstd -cf "$RUNNER_TEMP/$PROJECT.tar.zst" "$PROJECT/.lake/build"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: objects-${{ matrix.project }}
+          path: ${{ runner.temp }}/${{ matrix.project }}.tar.zst
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
+          overwrite: true
+
+  joint:
+    name: Check the combined classification and its dependencies
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Prepare one shared copy of the pinned dependencies
+        run: bash .github/scripts/prepare-lean.sh joint
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: objects-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/objects
+          digest-mismatch: error
+      - name: Restore both builds from this workflow run
+        run: |
+          for project in lean lean-appendix-j; do
+            tar --zstd -xf "$RUNNER_TEMP/objects/$project.tar.zst"
+          done
+          test -s lean/.lake/build/lib/lean/Ericksen.olean
+          test -s lean-appendix-j/.lake/build/lib/lean/AppendixJ.olean
+          test -s lean-appendix-j/.lake/build/lib/lean/AuditTools.olean
+      - name: Compile the integration and check both audits
+        run: |
+          set -euo pipefail
+          log="$RUNNER_TEMP/lean-joint.log"
+          printf 'Commit %s\n' "$GITHUB_SHA" | tee "$log"
+          make lean-joint 2>&1 | tee -a "$log"
+          # The union audit is conditional in integration/check.sh. Require it here.
+          maps=(lean/results.tsv lean-appendix-j/paper-map.tsv lean-appendix-j/integration/paper-map.tsv)
+          total=$(awk 'FNR > 1 && NF {n++} END {print n}' "${maps[@]}")
+          integration=$(awk 'FNR > 1 && NF {n++} END {print n}' "${maps[2]}")
+          grep -F "Audited $integration distinct declarations," "$log"
+          grep -F "Audited $total distinct declarations," "$log"
+          grep -F 'finite_classification: section proof true, interior input true' "$log"
+          printf 'Lean checked %s integration declarations and %s declarations across both projects.\n' \
+            "$integration" "$total" >> "$GITHUB_STEP_SUMMARY"
+      - name: Preserve the joint transcript when available
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: lean-joint-log
+          path: ${{ runner.temp }}/lean-joint.log
+          if-no-files-found: warn
+          retention-days: 14
+          overwrite: true

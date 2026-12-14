@@ -1,0 +1,2 @@
+PASS: cyclic relabeling and re-normalization preserve the 18 bending equations
+PASS: selected commutators, slice residuals, sparse invariance, and sparse obstruction

@@ -1,0 +1,3 @@
+PASS: phase div-div-curl symbol and one free slot
+PASS: exact Schur determinant used in the two-zoom identity
+PASS: angular multiplier divergence and energy boundary terms

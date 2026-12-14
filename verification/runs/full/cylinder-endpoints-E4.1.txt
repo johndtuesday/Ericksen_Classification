@@ -1,0 +1,18 @@
+seed length 52
+Ordinary angles: six powers on both covers verified.
+seed length 52
+Positive-sign pivot: all six squares and original normal inversions verified.
+seed length 52
+regularized 29 rows
+Negative-sign pivot: confluent cancellations and both power certificates verified.
+seed length 52
+endC3 endpoint powers verified.
+endC5 endpoint powers verified.
+endC4 endpoint powers verified.
+groups [(6, 1), (6, 1), (7, 2)]
+common gap factors [h, h - 1, h - 2]
+residual [(h - 2, [u**3 - 9043581*u**2/357728 + 490871*u/25552 - 173339/44716, h - 2])]
+Entire admissible gap h=2 covered in characteristic zero.
+d=(59,1,30) a=0 mod 101; 214 ambient equations; 6 linear pivots; local Hilbert counts [1, 9, 15, 5, 0]
+Endpoint cover and the good reduction of the last cubic verified.
+PASS: all cylinder charts.

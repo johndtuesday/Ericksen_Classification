@@ -1,0 +1,130 @@
+Appendix J stage 40 verification record
+
+Lean 4.19.0 (commit 6caaee842e94)
+mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b
+Stage 39 base archive, SHA-256
+3ebe16b98208219daa8dc34f0ff4c01909fcab842c74fc11ac5eddfd75d1122b
+
+Scope
+J.6.5, p. 199, the positive collision and the exceptional values of Table 26.
+Standalone changes only. Verified SHA-256 for 717 cached source and module
+pairs. Compiled 113 additional existing dependencies from source.
+Compiled 27 new modules individually with Lean in dependency order.
+Checked tests/Axial.lean, ran AuditTools on every new ledger entry, and
+replayed their proof terms against the earlier imports. The full standalone
+umbrella, integration, and main projects were not rebuilt in this pass.
+See checks-stage-39.txt and earlier records for their existing evidence.
+
+Counts
+New standalone declarations 136, including 64 theorems
+New Lean lines 1987 (1888 mathematics and 99 support)
+Standalone 7329 mapped declarations, including 4646 theorems
+Integration 297 mapped declarations, including 246 theorems
+Appendix J total 7626 mapped declarations, 4892 theorems, 106354 Lean lines
+Both projects 17056 mapped declarations, 13085 theorems, 312674 Lean lines
+
+Scope of the result
+Lean checks the two combinations, the second and third order cancellations
+in seven free coordinates, the mixed restriction on the plane, and the
+second quartic on the axes. It proves nonvanishing for all positive spectra.
+There are six multipliers in the first combination and 43 in the second.
+The latter treats both axes without separate positive pole cases.
+The local bound depends on 21 coframe comparisons. The exact Python test
+checks them externally. These comparisons, the final assembly, and the
+separate analytic input remain open in Lean.
+
+Lean examples and axiom reports
+'Ericksen.AppendixJ.Axial.axes_third' depends on axioms: [propext]
+'Ericksen.AppendixJ.Axial.mixed_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Axial.axes_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Axial.axes_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Axial.binary_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Axial.component_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Axial.positive_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Axial.along' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Axial.from_readings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Axial.four_readings' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Targeted ledger, filtered by the prefix Ericksen.AppendixJ.Axial.
+Audited 136 distinct declarations, including 64 theorems. Transitive axiom union: [propext,
+ Quot.sound,
+ Classical.choice].
+
+lean -s 131072 --run tests/ReplayAxial.lean
+Kernel replay passed for 136 mapped declarations in 27 modules.
+
+Python comparison against the complete checkout
+python3 tests/check_axial.py
+seed length 52
+seed length 52
+Seven independent pivots, eight corrections, and thirteen zero first variations checked.
+seed length 52
+seed length 52
+graph [3, 10, 12, 5, 14, 8, 16]
+Checked 21 coframe rows, 151 quadratic and 482 cubic coefficients.
+Checked all 21 plane restrictions and 32 fourth-order axis readings.
+Mixed combination verified with 6 multipliers.
+Axes combination verified with 43 multipliers.
+Both combinations agree with the E3 coframe data in characteristic zero.
+
+Registered external replay
+python3 verification/run.py --only cylinder-collision-E3
+cylinder-collision-E3: passed (65.684 s)
+cylinder-collision-E3 1 output(s) identical
+1 jobs 1 outputs
+
+Publication checks
+python3 verification/render_tables.py --check
+python3 paper/check.py
+Italic statement openings verified at 55 distinct theorem, lemma, proposition and corollary destinations.
+221 pages, 15 guides, 397 labels, 928 internal links, 9430 main declarations, 7329 Appendix J declarations and 297 integration declarations verified.
+python3 verification/check_release.py
+Verified 34 contracts, 32 input groups, all stage logs and 2572 Lean source hashes.
+python3 lean/scripts/check_sources.py
+2571 production modules plus the umbrella; 913 removed module paths absent; 9430 unique mapped declarations; graph closed and acyclic.
+Progress guide 134 pages 134 bookmarks 631 internal links
+Changed pages within margins.
+Unresolved document paths: [] 0
+27 new math modules. Forbidden declarations: []
+7626 distinct declarations in the two maps.
+Ericksen_Alternate/paper/Universal_Deformations.pdf 221 133 976 928 ['204'] ['204'] 1
+Ericksen_Alternate/Appendix_J.pdf 28 8 61 33 [] [] 0
+
+New Lean mathematics sources, successful exits and SHA-256
+AxialApply  exit 0  2470f49ff5838fd30d39cf6bc74432c429a04ac659d5636f92d7ce4f7b0b40cf
+AxialApproximation  exit 0  e1e4bb3ac0366ebcebd59c2d17af0bd08d0c5857a81ca67bc832b0ae02db67ad
+AxialAxes  exit 0  2f23a5ae38974e1ff024f24d02919ddf56e701f3f8bf391ddc98955b5dcdbe66
+AxialAxes2  exit 0  832c4ff0387146329d1b2e8b56db8ea0634310fa688c20def4cc0e10d6be8d69
+AxialAxes3  exit 0  458ec1f17b00c85b46f52889ea677b9f9be8c434a9ea8afab945da045bc298e6
+AxialAxes4  exit 0  bd92dfdb821d8252f941dab37d43f4971fbe64f1948fb876ee6e771b249b02e2
+AxialBound  exit 0  f76260210a0de75eb52761c3ba182b539ceac9ed6cdd5e52e830a5ce92478beb
+AxialCorrection  exit 0  13ea4d77490a09ec7d8347a1c2d01fd6b917a6ea64a948f49f5f3c8431cb8570
+AxialDirection  exit 0  0f98fc6e815d8805ac86e84b0bd5d852301ff08016d07d8d266688ac49e7e566
+AxialLedger  exit 0  01d6059cbf2fe4bd00da8c392dc1643900ea54c48865b7efd511a235aba1fafe
+AxialMixed  exit 0  188f9676d6c92d0cf8342d352f15476d46064374a483f27e528175812c57d0e2
+AxialMixed2  exit 0  c0904d2a0bdeddb96f7479c73eeb4440f66076a3cb130dfd4571e2fd70e9e015
+AxialMixed3  exit 0  86d6ab5f33317260ba04a094c4192e465144cacc3008e51fc0a70af69f7f6fed
+AxialMixed4  exit 0  23934b07d874a207e6639d7f3b90d96139157b2d9832d4879c235e6b38f1abe1
+AxialOrders  exit 0  d3a3e0122941337c497be457d13da79a5276725bab5703abf5baaa878731457d
+AxialPaths  exit 0  dc7fd2889bc61a49e189a7aeafae22bad239123a89d194fc2c1e643e61f9e974
+AxialPositive  exit 0  9e0e87f32f52d00124e129a097b36de0ef004a413d067de40cd5f0e239b54f0e
+AxialProjection  exit 0  d225206c3fe9145d531ff0d02df86daecbe6c9ebdf8a17733de3e0dd393ca8ae
+AxialRows0  exit 0  10f595cf8ed527b69fac0dc9596a9003c76d47645c4b26b932f13955946521fc
+AxialRows1  exit 0  ce80fa9b5947523aeb20e96d67311a431a75838209a8704cb282227704f43114
+AxialRows2  exit 0  1d4af7a4e399f8035f6a3a0f9f52ed86f75dc89b22accb05fb67fe11d672aade
+AxialRows3  exit 0  c5b0671b07fd2d7b045ae193541024847801c19d45e7dd6b923ffa6dd1f1896b
+AxialRows4  exit 0  4324352d27d509d81d0c56ffe90ef036c5b2e195381a7f0bfff0e26dec22483b
+AxialRows5  exit 0  5fdc46b53b9964d02b5ce26ff06c77019b8e9d8cca5b7d8c663cacba715cc703
+AxialSeparation  exit 0  17ff84def6163048572ea81420c6eea979b9b603c08cc2ea7409ed048f22bcf6
+AxialSource  exit 0  1caf8fbe5d883b5990b63e8b1708878fd06430c0b84a82b18f3315faa4900463
+AxialTable  exit 0  f6135ec4fb0620a22724fd44f9a4e3c1bc164cadb2d7dd6acb9b09af6f56dd23
+
+Supporting files, SHA-256
+2c2438340cd8b0a571472ef871d0a4f27a266f2ac369c2885bbdcd28ec7c0a9a  AppendixJ.lean
+e9094ce46f5ee317208345babd2e1a996e307580216ae348b0389f5e17e188e2  check.sh
+f75824a6e8d51145dc4207c0668c28b406a257fd83968d20ff33afd8b8d178b2  tests/Axial.lean
+78a66558aa7c61372431783b94b140859b6d13603053a6774dc2536773382018  tests/ReplayAxial.lean
+1962023c9b36869e9237243bc18d1f8f8610bf0107263f95cbd5fa4b6ffbae28  tests/check_axial.py
+0749f9d736026fd341b1cd12129b94b8211e18dcd8d9cc4713411845803bd2c6  paper-map.tsv
+46e8a09f1fa4c70f0fdda30d642052a683ea49a11a9ff776facba8a9d4962e66  integration/paper-map.tsv
+f165423290744b131af20d585a4f726464aadf3d84cfc625a50795802da90e1e  evidence/growth.tsv

@@ -1,0 +1,30 @@
+{
+  "id": "cylinder-collision-E3",
+  "tier": "certificate",
+  "stages": [
+    {
+      "arguments": [
+        "replay.py"
+      ],
+      "returncode": 0,
+      "seconds": 72.732,
+      "stdout_sha256": "35259f12877cd0bec34f831233a4b41b503da8404d6f512f43ff33720c3b6675",
+      "log": "cylinder-collision-E3.1.txt"
+    }
+  ],
+  "status": "passed",
+  "input_group_sha256": "c82c3b9e7a17efff18cb3c1a2353d2bf02999c42e0042fcafb9fe0171ab2b3d2",
+  "target": "J.S4, first exceptional divisor and collision",
+  "seconds": 72.743,
+  "environment": {
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "python-flint": "0.9.0",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "threadpoolctl": "3.6.0",
+    "python": "3.12.16",
+    "FLINT": "3.6.0"
+  },
+  "exit_code": 0
+}

@@ -1,0 +1,687 @@
+\input{format}
+\newcommand{\vol}{I -- The classification}
+\newcommand{\shortvol}{I -- Classification}
+\hypersetup{pdftitle={The marked deformation | Reading the classification with Lean}}
+\begin{document}
+\studytop{The marked deformation}{Reading the classification with Lean}{Take a deformation from the classical list, written in cylindrical coordinates. What happens if the particle one is asked to classify lies on the axis? It is surprisingly easy to give a correct argument at every regular point of a dense set and still have no answer to this question. Keeping track of the particle illuminates why so many of the intermediate theorems have the form they do.}
+\begin{center}
+\begin{tikzpicture}
+\node[nodebox,text width=115mm] (a) {Local pressures for six specified energies\\Regularity on a smaller ball when needed};
+\node[nodebox,below left=9mm and -52mm of a,text width=46mm] (b) {Varying invariants\\Regular levels, then return\\to the marked particle};
+\node[nodebox,below right=9mm and -48mm of a,text width=55mm] (c) {Fixed stretches\\Repeated plane, or simple spectrum\\split by principal twists};
+\node[nodebox,below=12mm of c,text width=55mm] (d) {Three twists\\Dimension bound from Volume II\\then a common similarity};
+\node[nodebox,below=12mm of d,xshift=-32mm,text width=113mm] (e) {One listed deformation in fixed frames at the mark\\Local pressure recovery proves the converse};
+\draw[jump](a.south)--(b.north);\draw[jump](a.south)--(c.north);
+\draw[jump](b.south)--(b.south |- e.north);
+\draw[jump](c)--(d);\draw[jump](d.south)--(d.south |- e.north);
+\draw[jump](c.east)--++(4mm,0) |- (e.east);
+\end{tikzpicture}
+\end{center}
+Think of the deformation as providing two Euclidean rulers on the same set of particles. Pressure tests restrict their relative motion. The question then becomes geometric. Which directions can the two rulers carry along together? We shall see a normal, a ruling, an orbit, and finally a vector obtained as a relation among four variations.
+\versionnote
+\renewcommand{\entry}[3]{\par\hyperref[#1]{\makebox[30pt][l]{\bfseries #1}#2\hfill{\color{ink}#3}\hspace{9pt}\makebox[12pt][r]{\pageref*{#1}}}}
+\let\normalsmall\small
+\renewcommand{\small}{\fontsize{9.8}{12}\selectfont}
+\contentspage
+\let\small\normalsmall
+\smallskip
+\refline{Read A01, A06, and A36 for assumptions, or compare A20 with A24 for two ways a proof can change. Each header gives printed manuscript pages. Lean modules are followed by a source line. Main, J, and Joint refer to \path{lean/Ericksen}, \path{lean-appendix-j/AppendixJ}, and \path{lean-appendix-j/integration}. See \path{sources.md} for every linked declaration.}
+\par\vspace{6pt}{\sffamily\bfseries\color{ink}Find an essay by comparison type\par}\vspace{2pt}
+\begingroup\linespread{1}\fontsize{9.5}{11.1}\selectfont\setlength{\parskip}{1.4pt}
+\comparisonindex\endgroup
+\study{A01}{What is classified at a point?}{Thm. 10.1, p. 34}{Statement and scope}
+\comparison{Scope}{Both classify the original marked particle, even if a coordinate formula fails there.}{Lean takes interior regularity as an input for general necessity. It obtains one listed family in fixed frames.}
+Let $x$ belong to the source of a local homeomorphism $f$ of Euclidean three-space, of class $C^3$ as a germ at $x$. Require $\det Df=1$ near $x$. For each $C^3$ energy on an open neighborhood of the two measured invariants there must exist a local spatial pressure balancing its elastic stress. Given the interior regularity principle described in \hlink{A06}{A06}, this is equivalent to belonging locally to the list
+\[
+\begin{array}{lll}
+\text{affine},&\text{plane to cylinder},&\text{cylinder to plane},\\
+\text{cylinder to cylinder},&\text{sphere to sphere},&\text{logarithmic cylinder}.
+\end{array}
+\]
+Here the names describe the coordinate representations. They do not impose a topology on the whole body.
+
+\lead{Read the quantifiers on the right.} There is one pair of rigid motions $g,h$, one row with parameterizations $X(t),y(t)$, a connected open neighborhood $N$ of $x$, and a connected open regular parameter domain $T$. On $T$ the map $gX$ is injective and
+\[
+        gX(T)\subset N\subset\overline{gX(T)},\qquad
+        f(gX(t))=hy(t).
+\]
+The smooth chart witnessing the finite version retains the given placement and inverse as functions. Regularity of the Cartesian extension comes from that chart. A parameter singularity need not represent a physical singularity.
+
+For example, if the radius tends to zero, an angle need not converge. The image of the particle must nevertheless converge to a single Cartesian point. Density determines that value once the row and motions are fixed. Allowing a fresh pair of motions at each regular point would destroy this reasoning.
+\bridge{The strength of the conclusion lies in the order of the quantifiers. One row and one pair of frames serve on the dense regular image around the original mark.}
+\sources{PaperClassification:finite_classification Statement:listed FiniteSixPressures:finiteUniversal Statement:Family.current FiniteListedSufficiency:finiteListedGerm}
+
+\study{A02}{Two rulers and one work form}{Secs. 3--9, pp. 12--31}{Common calculation}
+\comparison{Translation}{Pulling back the spatial work form gives the material pressure equation by the chain rule.}{Lean proves local pressure recovery. The compressible affine theorem is a separate result.}
+Write $F=Df(X)$, $y=f(X)$, $C=F^tF$, and $B=FF^t$. The second ruler at $X$ reads $v^tCw$. Stress is measured at $y$, so the formal spatial field evaluates $F$ at the inverse image of its argument. The identity $FC=BF$ carries the principal lines across, with normalization by the corresponding stretch. It also carries an entire repeated eigenspace without selecting axes inside it.
+
+For unit determinant, $\operatorname{adj}B=B^{-1}$. Put $s=\tr B$, $t=\tr(\operatorname{adj}B)$. In the pressure convention used by the source, the elastic part is
+\[
+ T_W=2 W_s B-2 W_t\operatorname{adj}B .
+\]
+Adding an isotropic term changes only the pressure representative. If $q=\Div T_W$, the same pressure equation in the two bodies reads
+\[
+ q\cdot\dd y=\dd p,\qquad
+ F^t(q\circ f)\cdot\dd X=\dd(p\circ f).
+\]
+Taking exterior derivatives removes $p$. Conversely the closed form has a primitive on a sufficiently small ball. This explains why a work equation in a moving material frame can be tested using a Cartesian spatial derivative.
+
+\lead{A useful control.} In the smooth compressible comparison the energy also sees the determinant and nominal divergence must vanish directly. The affine conclusion uses harmonicity and a constant squared gradient norm. Indeed
+$\Delta|Df|^2=2|D^2 f|^2$ for harmonic $f$. Componentwise sums of squares in the source realize precisely this rigidity. A free pressure would spoil the harmonicity inference.
+\bridge{The compressible comparison is a separate theorem. It supplies neither the pressure nor a regularity hypothesis for the incompressible proof.}
+\sources{Statement:pulledMetric Statement:spatialB Statement:elastic NecessityTests:pressure_pullback NecessityTests:incompressible_iff_closed_work Compressible:compressibleAffine Affine:affineCompressible}
+
+\study{A03}{Why nine laws can be fixed in advance}{Lemma 9.3, p. 31}{Change of basis}
+\comparison{Translation}{Centering a test at the particle and eliminating lower derivatives of fixed monomials invert the same triangular matrix.}{Lean proves the nine-law criterion directly at finite regularity.}
+At a fixed point the curl of the elastic force depends linearly on the jet of $W$. One derivative enters the stress, another the divergence, and a third the curl. The constant term never appears. Thus the relevant space has dimension $2+3+4=9$, with one vector coefficient per scalar derivative. The five fields in the first product rule occur one step earlier.
+
+\lead{The apparent choice of the test material.} Suppose the measured pair is $(s_0,t_0)$. For $1\le i+j\le3$, put
+\[
+ P_{ij}(s,t)=\frac{(s-s_0)^i(t-t_0)^j}{i!j!}.
+\]
+At the chosen pair exactly one of the nine derivatives is one and all others vanish. A law chosen this way appears to depend on the particle. Expand $P_{ij}$ in the ordinary monomials. Modulo constants the change of basis is triangular by total degree, with nonzero diagonal. For instance $s^2t$ contributes to the lower derivatives, but once those coefficients vanish the surviving reading is twice the coefficient of $W_{sst}$.
+
+Lean uses the uncentered laws and separates their evaluated jets. This is the same triangular inversion. One can center afresh at each particle because inversion is pointwise on an already common open set. The nine pressure neighborhoods can first be intersected. There is no intersection over infinitely many materials.
+
+For an arbitrary law restrict once more to keep the strain pair in its domain. The contraction with the now zero coefficient fields vanishes there. Local exactness recovers a pressure unique up to an additive constant on a connected ball.
+\bridge{Centering is a dual basis calculation. The formal nine-law criterion works at finite regularity directly and does not need the classification or analytic regularity.}
+\sources{FiniteNineCoefficientCriterion:pressure_iff_nine_contraction MonomialJetSeparation:monomial_jets_separate FiniteNineCoefficientCriterion:nine_monomials_iff_coefficients FiniteNineCoefficientCriterion:finite_universal_iff_table_eight FiniteNineCoefficientCriterion:finite_universal_iff_nine_monomials}
+
+\study{A04}{Six laws and the missing derivative}{Theorem 9.4, p. 33}{Different intermediate proof}
+\comparison{Different proof}{At a double root the paper rules out independence on an open set. Lean differentiates the determinant at one point.}{The same rank bound follows even at a splitting root. The complex cubic step agrees.}
+The six real energies are the two parts of $z,z^2/2,z^3/6$ with $z=s+\ii t$. They cannot span nine independent jets. Centering the last pair by the first four removes the lower terms. Let $w_i$ be the components of $\nabla s+\ii\nabla t$ in a principal frame. The skew part of the remaining two real matrices is exactly the real and imaginary parts of
+\[
+      (d_j-d_i)\left(1+\frac{\ii}{d_i d_j}\right) w_i w_j=0.
+\]
+Here $d_i$ are eigenvalues of $B$. The complex product is present in Lean itself. Its second factor has real part one. Thus both gradients lie in a common eigenspace. In a simple spectrum they are dependent.
+
+\lead{What if the eigenspace is a plane?} The paper excludes independent gradients on an open set by parameterizing the double spectrum. The source proves a pointwise differential identity. At $B=\diag(d,d,e)$, $d^2e=1$, write $a=\dot B_{11}+\dot B_{22}$ and $b=\dot B_{33}$. Along any isochoric variation,
+\[
+ de\,a+d^2 b=0,\quad \dot s=a+b,\quad
+ \dot t=(d+e)a+2d b .
+\]
+Hence $\dot t-d\dot s=e a+d b=0$. Off-diagonal entries contribute nothing at first order. The variation may split the double root immediately. At the identity both derivatives vanish by the determinant equation.
+
+This also illustrates the difference between the two uses of volume. The complex equation needs the determinant value there. Differentiating the constraint requires a germ.
+\bridge{The formal argument proves the missing rank bound even at a multiplicity transition, with no differentiation of an eigenvector or choice of a nearby repeated root.}
+\sources{SixPressureInvariantRank:six_pressure_invariant_rank SixPressurePrincipalNormal:six_pressures_principal_equations SixConstitutiveGerms:sixTrialEnergy PhysicalCubicForceRows:physical_centered_cubic_rows SixPressurePrincipalNormal:six_pressures_common_principal_space}
+
+\study{A05}{Recovering a normal force from two tests}{Sec. 9.5, pp. 32--33}{Same obstruction}
+\comparison{Scope}{The regular-level argument agrees. The two routes use different regularity when passing from the six tests to arbitrary energies.}{Lean proves the smooth criterion directly. Its general finite route uses the interior principle.}
+On a sufficiently small ball where one invariant $u$ is regular, the rank bound gives $s=S(u),\,t=T(u)$ locally. This is the submersion theorem in use. In coordinates with $u$ first, the two tangential derivatives vanish. Along a connected level the principal value picked out by $\nabla u$ varies continuously among the roots of
+\[
+                    X^3-sX^2+tX-1 .
+\]
+It is constant there. Its smooth local profile $D(u)$ can be recovered by a Rayleigh quotient.
+
+The three nonlinear force fields in the formal calculation have coefficient functions, relative to $\nabla u$,
+\[
+ DS',\qquad DT'-D^{-1}S',\qquad D^{-1}T'.
+\]
+The sign of the last term in the stress expansion is accounted for separately. Each such field is locally exact. Write $g_+,g_-$ for the two signed linear forces, dropping the common factor two. The centered quadratic tests therefore leave
+\[
+ \begin{pmatrix} S'&T'\\ T'&-S'\end{pmatrix}
+ \binom{\nabla u\times g_+}{\nabla u\times g_-}=0.
+\]
+One of $S',T'$ is one. Inverting this matrix makes both forces normal. Closedness then makes their scalar coefficients constant along each connected local level. Every elastic work form is now locally a multiple of $\dd u$ by a function of $u$.
+
+Where both invariants are locally constant the linear tests alone suffice. These interiors together with regular points are dense. Continuity propagates zero curl to the remaining points. One need never glue the primitives along a possibly complicated critical set.
+\bridge{A proof by rank and profiles recovers far more constitutive freedom than linear combinations of the six laws could give. The dense-set argument propagates a differential identity.}
+\sources{SixConstitutiveCriterion:incompressible_iff_six_trial_pressures FiniteSixPressures:finite_six_criterion_of_interior SixTestForceChannels:six_test_force_channels SixConstitutiveCriterion:six_pressures_close_arbitrary_work}
+
+\study{A06}{Where the classical theorem enters}{Lemma B.18, p. 78}{Conditional input}
+\comparison{Scope}{The paper invokes analytic regularity. Lean states the precise part it needs as a hypothesis.}{Lean checks the system, estimates, and symbol conditions. The interior theorem remains external.}
+The first pressure already supplies an elliptic system. After pulling the pressure back and absorbing constants, the leading terms are a placement Laplacian coupled to a pressure gradient through the cofactor, and the first-order constraint $\det F=1$. Linearize at an invertible $F$. With $A$ the constraint gradient in the matrix convention of the symbol, a choice of signs gives
+\[
+ \det\begin{pmatrix}|\xi|^2 I&-A\xi\\ (A\xi)^t&0\end{pmatrix}
+       =|\xi|^4 |A\xi|^2 .
+\]
+The Schur complement proves this away from zero. The polynomial identity extends to zero. On a smaller ball this has a uniform positive lower bound times $|\xi|^6$. On replacing $\xi$ by $a+zb$, with $a,b$ independent real vectors, the two real positive definite quadratic forms give three roots in each half-plane, counted with multiplicity.
+
+\lead{The exact remaining assumption.} The formal analytic interior principle takes an analytic scalar constraint, a $C^2$ placement, a $C^1$ multiplier, half-Hölder bounds for their top derivatives on a ball, the system, and the two symbol conditions. Its output is analyticity of the placement at the center. The specialization, including the estimates on a smaller ball, is proved. The interior implication itself is a parameter.
+
+This explains a logical asymmetry. The finite six-law route can upgrade regularity early using one pressure. The smooth six-law proof and the direct finite nine-law separation do not require that upgrade. An already smooth chart of locally constant spectrum can pass through the fixed branch without the analytic input. A bare $C^3$ germ does not supply such a chart by definition.
+\bridge{One must specify the entry theorem before counting outside assumptions. The written proof of the six-law test uses finite differentiability directly.}
+\sources{ProperEllipticInterior:analyticConstraintInterior ProperEllipticInterior:mixed_of_analytic_constraint_interior PaperClassification:fixed_classification FiniteSixPressures:finite_first_pressure PaperClassification:analytic_germ_classification PaperClassification:six_classification}
+
+\study{A07}{What can be read from an immersed leaf?}{Apps. A--B, pp. 65--70}{Geometric infrastructure}
+\comparison{Translation}{Normal and tangent projections of Cartesian second derivatives give the two surface equations used in the paper.}{Lean obtains the needed symmetries for actual developments. No general immersion theorem is required.}
+Let $X(a,b)$ immerse a surface in Euclidean space. Put $g_{ij}=X_i\cdot X_j$, $\nu=X_a\times X_b/\sqrt{\det g}$, and $h_{ij}=\nu\cdot X_{ij}$. The tangent part of $X_{ij}$ has covariant components
+\[
+ 2X_{ij}\cdot X_k=\pa_i g_{jk}+\pa_j g_{ik}-\pa_k g_{ij}.
+\]
+Commuting the next derivatives and projecting onto the normal and tangent parts gives Codazzi and Gauss. In particular $K\det g=h_{11}h_{22}-h_{12}^2$. These calculations explain what the formal immersion hypotheses buy. The second form is tied to an actual map. No reconstruction of an immersion from an arbitrary compatible pair is needed.
+
+\lead{When the normal is simple.} On a regular spectral patch of fixed multiplicity the two force balances resolve the curvatures of the normal lines and constrain the bending of the levels. A straight unit gradient normal makes distance a local label. For a parallel surface $X+r\nu$, the tangent differential is $(I-rS)\dd X$ in the convention $S=-\dd\nu$. Thus the area ratio is $1-r\tr S+r^2\det S$. The coefficients explain geometrically why constant parallel mean-curvature readings determine both principal curvatures.
+
+The physical symmetry result in Lean supplies plane, sphere, or circular cylinder actions for the other ruler too. In the spherical case the tangential stretches must agree. The transfer matters. A homogeneous level in one body alone gives no reason for the other development to carry its rotations.
+\bridge{Euclidean surface identities are derived in coordinates, and the result used for integration is a common local action. This is stronger information than the shape name of a single level.}
+\sources{MeasuredVariableShapes:both_measured_shapes PhysicalSurfaceRows:physical_surface_forms PhysicalSimpleNormalSymmetries:simple_normal_physical_symmetries SimpleNormalOrbitClassification:simple_normal_physical_orbit_models}
+
+\study{A08}{How an orbit gives a classical formula}{Prop. B.5, pp. 70, 77}{Integration}
+\comparison{Same argument}{Both proofs compare orbit volumes after using orthogonality to remove transverse drift.}{Lean recovers the classical rows on a regular patch. Return to the original particle is a separate step.}
+Why do radial squares and cubes appear in the classical list? Along a common orbit the two maps use the same particle parameters. For cylinders the angular and axial generators act on the orbit coordinates by a constant linear transformation, up to the choice of origins. Put
+\[
+ (R,\Theta,Z)\longmapsto
+ (r(R),k\Theta+\delta Z,a\Theta+bZ),\qquad D=kb-\delta a .
+\]
+Normal orthogonality removes transverse drift in the two independent orbit directions. Comparing volume forms gives $Drr'=R$. Consequently $r^2=AR^2+C$ and $AD=1$. The constant in the formal constructor is exactly the integration constant allowed by this equation.
+
+Start with planar orbits and the factor $R$ on the right disappears. This gives a square affine in the normal Cartesian coordinate. Reversing the pair gives the cylinder-to-plane row. For spheres the area density is quadratic in radius. Allowing the orientation of the angular isometry to contribute $\varepsilon=\pm1$ gives $r^3=\varepsilon R^3+C$ on the positive-radius domain. Two planar actions in the corresponding flat case yield an affine map.
+
+\lead{What the parameter argument presupposes.} One needs independent tangential columns and a genuine transverse coordinate. The formal comparison pulls the symmetries back to the same chart and uses the spectral orthogonality equations in both developments. A shear depending arbitrarily on radius would satisfy the volume calculation alone. It would generally violate the normal equations.
+\bridge{The integration is elementary once the actions have been identified. The orbit correspondence, including the transverse equations, carries the real geometric content.}
+\sources{SimpleNormalOrbitClassification:spectral_tangent_orbit_models SimpleNormalOrbitClassification:simple_normal_physical_orbit_models RegularSimpleNormalClassification:regular_variable_physical_return Statement:Family.current}
+
+\study{A09}{Two commuting fields or two primitives?}{B.7--B.10, pp. 71--73}{Equivalent construction}
+\comparison{Translation}{The paper follows two commuting flows. Lean integrates their dual forms and inverts the resulting coordinates.}{The same tangent columns and unit Jacobian follow. The leaf origins remain free.}
+Now the level normal lies in the repeated eigenspace of $B$ with value $u$. The simple unit director $m$, of value $u^{-2}$, is tangent. Set $w=\nabla u\times m$ and $G=|\nabla u|$. The balances give the solenoidal identities for $m,w$. Since $m\times w=\nabla u$, taking the curl proves $[m,w]=0$.
+
+The manuscript uses their joint flows. Here is the precise inverse operation. On a level take the two one-forms dual to $m,w$,
+\[
+        \alpha=m^\flat,\qquad \beta=G^{-2}w^\flat.
+\]
+Their leafwise exterior derivatives on $(m,w)$ vanish because the evaluation matrix is constant and the bracket vanishes. Integrate on a small slice, choosing the two constants with the transverse parameter. Then invert $(\xi,\eta,u)$, where the first two functions are the primitives. This is the construction in the physical director coordinates proof. The inverse $x$ obeys
+\[
+ x_\xi=m,\quad x_\eta=w,\quad
+ \det(x_\xi,x_\eta,x_u)=\nabla u\cdot x_u=1 .
+\]
+The primitives need only be correct on each slice. Requiring both ambient forms to be closed would inadvertently eliminate transverse shear.
+
+In current coordinates the leaf metric is $\dd\xi^2+G^2\dd\eta^2$. In the inverse development it is $u^2\dd\xi^2+u^{-1}G^2\dd\eta^2$. Holding $u$ fixed while differentiating on the leaf is essential. The factors reappear in the two second forms.
+\bridge{The local flows and the inverse of the primitives produce the same normalized tangent columns. Changing the origins on each leaf changes only the transverse description.}
+\sources{PhysicalDirectorCoordinates:physical_director_coordinates MeasuredVariableShapes:both_measured_shapes PhysicalSurfaceRows:physical_surface_forms}
+
+\study{A10}{Why a repeated normal cannot persist}{B.13--B.16, pp. 74--76}{Same obstruction}
+\comparison{Translation}{The paper compares radial powers. Lean reads those restrictions from the Gram matrix of the two orbit velocities.}{The formal contradiction excludes a regular repeated normal, without choosing a global cylinder parametrization.}
+Let $\alpha=m\cdot\operatorname{curl}m$. The paired Codazzi equations and $\alpha_\xi=0$ give
+\[
+ (G^2)_\xi=(uP/2)\alpha_\eta=L(\eta,u),\qquad G^2=L\xi+H .
+\]
+Here $P$ is the spectral coefficient of Appendix B. Affine dependence is a potentially serious freedom. If $L\ne0$, shrink to a patch with $\alpha\ne0$. Comparing the other Codazzi equation gives $L_\eta=0$ and fixes $H_\eta$. The mixed curvature reading then has the form $\tau_0+\tau_1/(L\xi+H)$. The remaining surface equations overdetermine these coefficients. The formal elimination returns $(G^2)_\xi=\alpha_\eta=0$ also at the exceptional readings. It does not assume a globally nonzero twist.
+
+The level shape becomes constant of rank one, and the levels have a common cylinder axis. There is a useful second comparison at this point. Take squared radius $R$ and the Gram entries $E,F,H_*$ of the transported pair of orbit generators in the inverse development, with the angular column second. Their determinant and trace obey
+\[
+ EH_*-F^2=Ru,\qquad E+H_*/R=u^{-1}+u^2 .
+\]
+Commuting Euclidean generators have Gram readings affine in squared distance to their axis with rank at most one in the slope matrix. Lean derives restrictions on these functions by integrating the measured slopes. In the paper's cylindrical normalization $u=C/R$ would place $R/C+C^2/R^2$ opposite a constant plus a multiple of $1/R$. No such identity holds on an interval.
+\bridge{The formal orbit-Gram argument returns local constancy of the putative regular invariant. In the paper the incompatible radial powers make the same loss of freedom visible.}
+\sources{PairedLeafElimination:paired_leaf_affine_obstruction PairedLeafRigidity:paired_leaf_shape PhysicalCylinderProfiles:physical_cylinder_director_profiles RepeatedNormalExclusion:physical_repeated_normal_exclusion}
+
+\study{A11}{Why one regular patch can be enough}{B.17--B.19, pp. 77--78}{Return to the mark}
+\comparison{Same argument}{Both continue one fixed formula and test its apparent singularities in Cartesian coordinates.}{The return holds on an analytic ball. It leaves open how analyticity was obtained.}
+Take an analytic inverse-function ball with unit Jacobian. Inside it a single appropriate regular patch suffices to start continuation. Propagate the equality of actual maps in fixed frames, using angular lifts on sectors. This requires an argument about the boundary of the regular parameter domain. Analyticity alone would say nothing about a competing expression that ceases to exist before reaching the mark.
+
+A good test is the cylinder-to-cylinder row of \hlink{A08}{A08}. A lone vanishing radius forces an unbounded derivative. If both radii vanish, $C=0$ and $r=\sqrt A R$. Continuity of the axial component excludes $a\Theta$. At fixed height the transverse Cartesian derivative must restrict on the unit circle to
+\[
+ L(\cos\Theta,\sin\Theta)=\sqrt A
+   (\cos(k\Theta+\phi),\sin(k\Theta+\phi)).
+\]
+Differentiate twice on any angular interval. The left side has second derivative minus itself, the right side minus $k^2$ times itself. Thus $k=\pm1$. A rotation through $\delta Z$ can still depend on height. Smooth extension here can give a genuine inhomogeneous twisted-axis deformation.
+
+The formal return starts from an open seed inside the ball and concludes at its original base, allowing critical levels and changes of multiplicity. The connected version separates analytic propagation from constitutive testing. The six pressure germs at the initial mark and the hypotheses supplying analyticity across the connected region play different roles.
+\bridge{Propagation concerns a given analytic map on its domain. No assertion follows about extending the body, continuing a pressure globally, or choosing a global angle.}
+\sources{ClassicalBallReturn:classical_ball_return ClassicalBallReturn:variable_subpatch_based_classification CriticalVariableAssembly:critical_variable_return VariableBranchClassification:six_tests_connected_variable_classification VariableBranchClassification:connected_variable_classification_of_interior}
+
+\study{A12}{A parallel line in the correct plane}{App. C, pp. 80--83}{Geometric reconstruction}
+\comparison{Translation}{A fixed direction in the repeated plane becomes a constant vector killed by the simple spectral projector.}{Lean supplies the required plane membership as well as parallelism on the germ.}
+For a fixed double spectrum write $B=mI+(s-m)n\otimes n$, $s\ne m$. A constant vector $v$ belongs to the repeated plane precisely when
+\[
+                  P v=0,\qquad P=(B-mI)/(s-m).
+\]
+The zero on the right is significant. Merely finding a constant eigenvector would allow the simple normal and would lose the stated conclusion.
+
+Closed projector work and the two flat metrics force the normal helicity to vanish. The two induced surface metrics agree after constant normalization. The normal scale changes, so comparing Gauss forces $\det S=0$. The formal construction supplies actual normal charts in the two spaces. In normal coordinates with lapse $L$ the spacing and shape equations include
+\[
+ \operatorname{Hess}_{\rm leaf} L=0,\qquad
+ \pa_u S=-L S^2 .
+\]
+In rank one the kernel direction lies in the tangent plane. Codazzi makes its integral curves straight. The affine law for $L$ along a ruling follows immediately from the first equation. Comparing this with the affine area factor along the same segment restricts how different rulings can fan out.
+
+The rival to parallelism is a radial field from one center. Restriction to spheres about that center gives two unit-curvature relations and a closed angular work form. Their incompatibility with nonzero rank-one curvature is the formal radial exclusion. On the planar branch one must still control the turning of the normals between leaves. A constant direction in one plane would be insufficient.
+\bridge{The source builds normal and ruled charts and returns a vector annihilated by the simple projector throughout a germ. This is exactly the datum the planar reduction can use.}
+\sources{PhysicalClockSpacing:physical_paired_double_spacing PairedPhysicalRuledCharts:physical_paired_ruled_charts RepeatedRulingObstruction:radial_rank_one_excluded PhysicalRankOneAxis:physical_paired_rank_one_axes DoubleStretchClassification:physical_double_axes}
+
+\study{A13}{Can the rank change here?}{Prop. C.5, pp. 83--84}{Alternative argument}
+\comparison{Different proof}{The paper continues a chosen axis analytically. A formal route proves that the apparent rank boundary cannot occur locally.}{The smooth fixed branch obtains its axis without assuming analyticity at that boundary.}
+The manuscript can transport the condition $P v=0$ for a fixed $v$ by analyticity once it holds on a regular patch. A second route in the source explains why the apparent boundary between planar and nonplanar leaves is so constrained.
+
+Let $k=\Div n$ and $a=D_n n$. The physical rank calculation uses $h=k^2$. On the surface the shape has rank at most one and is symmetric. Thus its trace vanishes exactly when the shape vanishes. Squaring removes the orientation of the normal. In the Cartesian convention of the formal proof the differential identity takes the homogeneous form
+\[
+             \dd h= h\, 2(a-k n)^\flat .
+\]
+No division by the trace occurs. Restrict to a straight segment in a sufficiently small ball and write $H$ for the restriction. If $\dot H=cH$ with $c$ continuous, multiplying by $\exp(-\int c)$ shows that a zero at one endpoint persists on the segment. A positive value stays positive nearby by continuity. The rank test is therefore locally constant.
+
+This closes a logical gap one could easily miss in reading a shorter argument. A proof on each of the two open strata would not by itself handle a point in their common boundary. The physical open-rank result rules out that boundary under its hypotheses. Applying the result in both developments and taking the material axis gives the listed alternatives. An analytic continuation route can coexist with this stronger local information.
+\bridge{Here a differential uniqueness argument replaces continuation of a chosen direction across a suspected rank change. The fixed smooth branch can avoid an analytic regularity input.}
+\sources{PhysicalDoubleRank:physical_double_open_rank DoubleStretchClassification:double_stretch_classification PhysicalDoubleRank:homogeneous_germ_zero DoubleStretchClassification:paired_double_open_rank RepeatedLocalClassification:physical_double_listed}
+
+\study{A14}{From projector work to two shears}{Sec. 12.2, D.1, pp. 42, 85--87}{Shared construction}
+\comparison{Same argument}{Both integrate the scaled coframe along one leaf and solve for two shears from the two mixed curvatures.}{Lean derives the paired equations on the physical chart, including both distinct shear readings.}
+In a constant simple spectrum write $P_i=e_i\otimes e_i$. The projector forces sum to zero and their two weighted combinations are closed. Multiplying column $i$ of the matrix with rows $1,d_i,d_i^{-1}$ by $d_i$ exhibits a permuted Vandermonde matrix. Each force form is therefore closed. Constant changes of the principal lengths cancel between the components of the force and the dual forms. This is the reason one set of potentials can describe two rulers.
+
+Multiplication of a principal one-form by the exponential of its potential cancels the derivative terms containing that same form. The remaining term measures complementary twist. When the third twist vanishes, integrate the corresponding form to $\dd t$ and take primitives of the other two along each leaf. The residual shifts give
+\[
+ \dd x+P\,\dd t,\quad\dd y+Q\,\dd t,\qquad
+ P_x=Q_y=0,\qquad NAB=1 .
+\]
+Here $A,B$ are tangent lengths and $N$ is the lapse. Put $U=A^2 P_y$, $V=B^2 Q_x$. The mixed entries of the two second forms are
+\[
+ -2N K_{xy}=U+V,\qquad
+ -2\sqrt{d_3}N\widehat K_{xy}=d_1U+d_2V .
+\]
+The difference between the readings determines each shear. Replacing one by a multiple of the other would throw away the invertible matrix with determinant $d_2-d_1$.
+
+Lean develops actual pairs of maps from the measured coframe and derives Gauss and Codazzi in their common labels. The developments may be read in reverse order, with reciprocal squared stretches. The distinction between the two mixed readings survives that reversal.
+\bridge{Vanishing twist licenses a surface coordinate. It gives no permission to discard the shifts transverse to the surface. These are the two unknowns tested in D and E.}
+\sources{DevelopedPairGaussCodazzi:developed_pair_gauss_codazzi PhysicalPairedLeafEquations:physical_paired_leaf_equations PhysicalTwoTwistExclusion:physical_product_zero_return}
+
+\study{A15}{An identity on an interval}{D.2, pp. 87--89}{Equivalent elimination}
+\comparison{Translation}{Growth at infinity and coefficient comparison after clearing denominators detect the same incompatible leading terms.}{Lean derives the profile alternatives on a genuine interval and excludes the two active twists.}
+Suppose both shears persist. Separation first has to produce a rectangle on which both profile parameters really vary. The formal proof rules out freezing of either physical conserved shear on a neighborhood. It extracts a smaller square at a fixed leaf label, with both required derivatives nonzero. The four affine readings are obtained on this square. One need not identify constants common to every leaf.
+
+For one side write $f^2=mz+nz^2$, $S=m+2nz$, in the notation of the profile reduction. With $R=T^2/f$ the paper reaches
+\[
+ R'+\frac{S}{2z(m+nz)}R=\frac{cS}{m+nz}.
+\]
+The expression for $R$ from the other equation is rational. To see how the comparison at infinity can disappear, write $R=A/B$ on a smaller interval. Vanishing of
+\[
+ 2z(m+nz)(A'B-AB')+SAB-2czSB^2
+\]
+there forces every coefficient to vanish. This is a polynomial assertion even at values where the original division was illegal. Only the assertion on the original interval is used to recover the profile.
+
+The source expands a residual and compares its coefficients. The alternatives are the same two shapes $f^2=mz$ with $T^2=2cfz/3$, or $f^2=nz^2$ with $T^2=cfz$. Mixed choices fail a coefficient comparison. Two first choices violate the sign constraints. Two second choices freeze the lapse on a leaf, contradicting the diagonal curvature comparison.
+\bridge{The leading coefficient after clearing denominators encodes the growth comparison. A polynomial identity on a real interval does not require an actual deformation at infinity.}
+\sources{PhysicalWeightNonfreezing:physical_shear_nonfreezing PhysicalShearAffines:physical_shear_affine_rectangle ProfileRationalEquation:profile_rational_identity ProfileCoefficientComparison:profile_residual_coefficients PhysicalProfileAlternatives:measured_quadratic_profiles PhysicalTwoTwistExclusion:physical_two_twist_exclusion}
+
+\study{A16}{Hessians without a global orbit space}{E.1, pp. 90--93}{Local quotient}
+\comparison{Translation}{Lean projects the section velocities orthogonally to the orbit. This computes the paper's quotient metric locally.}{The same Hessian sign contradiction follows without assuming a global quotient.}
+With one shear the comparison loses an independent reading. First eliminate transverse lapse variation using the $yy$ curvature equation. Its term involving $B^3 B_x E_x$, $E=N^2$, has coefficient proportional to $1-d_3/d_1$. The nonvanishing is independent of the ordering of the stretches. The shared cyclic direction then gives a Euclidean Killing field in each development.
+
+For a screw of angular speed $\omega$ and pitch velocity $b$, its length at radius $r$ is $J=(\omega^2r^2+b^2)^{1/2}$. For a section with coordinate velocities $v_i$ and orbit velocity $K$ the metric of the orbit labels is
+\[
+  g^{\rm hor}_{ij}=v_i\cdot v_j-
+           (v_i\cdot K)(v_j\cdot K)/|K|^2 .
+\]
+This is the quotient calculation in local coordinates. The source transports Hessian identities through the section and the measured metric. It needs no globally well-behaved space of orbits.
+
+In the log variables of Appendix E, nonzero twist makes the two products of first derivatives nonzero. The ratios $X,Y$ have signs of $k=(d_2-d_1)/(d_3-d_1)$ and $\ell=(d_2-d_3)/(d_3-d_1)$. Mixed differentiation gives
+\[
+ (X+Y-1)^2=-4X,\qquad (X+Y+1)^2=4Y .
+\]
+Thus $k<0<\ell$, although $k-\ell=1$. The formal zero-twist conclusion handles exceptional derivative points without positing the ratios there.
+\bridge{An open product-zero region must have at least two zeros everywhere by D and then three everywhere by E. This uses persistence of nonzero readings, with no fixed zero label chosen in advance.}
+\sources{DevelopedOrbitHessians:measured_screw_hessian PairedOrbitExclusion:paired_orbit_twist_zero PhysicalTwoTwistExclusion:physical_all_twists_zero TransverseLapseRigidity:spectral_lapse_independence LeafKillingDevelopment:paired_leaf_generators PhysicalOneTwistExclusion:physical_one_twist_exclusion}
+
+\study{A17}{A cone belonging to one real net}{F.2, pp. 96--99}{Finite projection}
+\comparison{Same argument}{Both isolate the zero fiber of the three defects and use grading to prove finiteness.}{The dimension bound applies to a nine-coordinate patch closure. The unrestricted cone still needs J.}
+On the triply orthogonal chart take the six bends $(p,r,q,u,s,v)$ of (F.1) and the three remaining derivative measurements $(a,b,c)$. For example $a=E_2v,\ b=E_3r,\ c=E_3u$. The frame equations prescribe the other first derivatives. Commuting them produces relations on these nine readings. Close the scaled image of this patch over $\C$, giving the six bends weight one and the other three entries weight two.
+
+The three umbilicity defects are
+\[
+                X=u+v,\quad Y=r+s,\quad Z=p+q .
+\]
+Their common zero is much stronger than it looks. On the zero slice the cubic gives $3qsv=0$. Since opposite members cancel, an entire pair vanishes. Cyclic relabeling, differentiated equations, and the last sparse-point test force even the derivative readings to vanish. In the formal argument these polynomial consequences are valid on the complex closure. Proving the same statement only on real points would be inadequate.
+
+\lead{Why this controls dimension.} In the graded coordinate ring the quotient by $(X,Y,Z)$ is supported at the vertex. It is finite dimensional. Lift a homogeneous basis and, degree by degree, express the remainder as $X a+Y b+Z c$ with coefficients of smaller degree. This generates the ring as a finite module over the algebra of the three defects. Its transcendence degree is at most three.
+\bridge{The result concerns $W_d^{\rm net}$ of an actual patch. Appendix J must control every component of a universal compatibility set, even a component that need never occur on a real deformation.}
+\sources{NetConeCubic:physical_net_cone NetDefectVertex:physical_net_defect_vertex NetDefectDimension:net_defect_dimension NetDefectDimension:physical_net_dimension}
+
+\study{A18}{How three dimensions force a motion}{F.2--3, pp. 99, 108--109}{Rank and geometry}
+\comparison{Different proof}{The rank-three lift agrees. At lower rank Lean can prescribe an affine field in net coordinates and propagate its errors.}{This realizes a kernel velocity locally, even when rank varies. It bypasses a separate transport construction.}
+Suppose all six bends are active on an open net. Let $S$ be the nine readings and $\mathcal E$ their weighted radial field. The scaled map $(x,c)\mapsto c\cdot S(x)$ cannot have rank four by \hlink{A17}{A17}. If $\dd S$ is injective then $\mathcal E S$ lies in its image. The unique preimage $Y$ varies smoothly near such a point by inverting a nonzero minor.
+
+Write the determined equations $e_i S=F_i(S)$. Differentiating $YS=\mathcal E S$ and using the weight-one increase gives
+\[
+ [Y,e_i]S=(\mathcal E F_i)(S)-e_i(\mathcal E S)=F_i(S).
+\]
+Thus $[Y,e_i]=e_i$ by injectivity. With the convention $[Y,e_i]=-\gamma e_i$ this is a homothety of rate $-1$. Reversing $Y$ gives rate one. If the local maximal rank is smaller, directions in the kernel of $\dd S$ instead permit a commuting motion. This step requires transport. Choosing an arbitrary nonzero section of the kernel is insufficient.
+
+Lean isolates an intermediate conclusion that the spatial derivative rank is at most two throughout a smaller fully coupled germ, after excluding the rank-three homothety. Lower-rank arguments can then restrict to regular subpatches. No constancy of rank at the original mark was needed to eliminate the high-rank possibility.
+
+\lead{A second way to obtain the lower-rank motion.} Adjoin the log lengths $h$ to form $T=(S,h)$. The equations have the form $\pa_i T=e^{h_i}B_i(S)$. At $p$ take $\dd S_p v=0$ and put $\ell=\dd h_p v$. Try $Y_i=v_i-\ell_i(x_i-p_i)$. For the error $Z=YT-(0,\ell)$ one obtains
+\[
+       \pa_i Z=e^{h_i}\big[ Z_{h_i} B_i(S)+\dd B_i(S) Z_S\big].
+\]
+It vanishes at $p$, hence nearby. The $-\ell_i$ in the derivative of $Y$ exactly cancels the change of length, so both diagonal metrics are preserved. This local proof permits variable rank.
+\bridge{The algebra supplies a dependence. The real argument must turn it into a motion and show that the motion is impossible while every bend remains active.}
+\sources{NetKernelPropagation:net_kernel_trial_propagates FullyCoupledStateRank:physical_rank_three_homothety FullyCoupledStateRank:physical_fully_coupled_state_rank_le_two NetDefectDimension:net_scaled_rank_obstruction NetScalingTangency:physical_net_euler_tangent SmoothNetKernelSections:physical_regular_kernel_section PhysicalNetParallelSection:physical_prescribed_net_parallel PhysicalNetParallelSection:physical_net_commuting_of_singular}
+
+\study{A19}{A third metric as a test of two flat ones}{F.3, pp. 99--108}{Geometry of the real exclusion}
+\comparison{Same argument}{Both use the inverse pencil to produce an affine lapse and then test a complete auxiliary development.}{Lean constructs the needed sections. The argument still needs a separate treatment of a null gradient.}
+Put $\lambda_i=d_i^{-1}$. In principal coordinates the inverse metric coefficients can be multiplied by $t_i=a+b\lambda_i$. The curvature relations split into equations unchanged by the constant rescalings and equations linear in the $t_i$. Flatness at the two original choices therefore gives flatness throughout the nonsingular pencil.
+
+Approach a pole by taking $t_i=\varepsilon$. The normal term is $L^2\dd t^2/\varepsilon$. The surviving leaf is flat and the normal curvature equation takes the form
+\[
+      \operatorname{Hess}^{\sharp}_{\gamma_\varepsilon} L
+              =-\varepsilon(\pa_t B+LB^2).
+\]
+Consequently the limiting lapse is affine on a developed leaf. At the middle pole the other two reciprocal gaps have opposite signs. A nonconstant affine function can have null differential there. This is the origin of \hlink{A20}{A20}.
+
+\lead{Why continuation is needed.} After excluding open tangency and open nullity, one can select a transverse nonnull patch. The normalized work equations continue in their flow parameters. A boundary ray at bounded work forces vanishing incoming works. In the uniformly positive alternative the section metric has two-sided Euclidean bounds on a whole parameter plane. The lower bound makes an escaping curve have infinite length and the two bounds control area growth. For a proper similarity one compares with the compact spherical quotient. For a genuine screw the normalized quotient has finite area. Those global constraints would say nothing on a short coordinate rectangle.
+
+The formal proof constructs developments and complete sections from the continued data. Completeness here belongs to the auxiliary parameter construction. No hypothesis of material completeness was introduced.
+\bridge{Transversality and a nonnull pole are conclusions on suitable smaller patches. Treating either as a generic assumption would omit precisely the difficult cases of the real argument.}
+\sources{FullyCoupledSimilarityExclusion:physical_signed_transverse_exclusion PhysicalTransversePole:physical_simultaneous_nonnull_transverse CompleteSectionMetric:complete_section_of_energy NetPoleCurvatureRows:net_pencil_section PhysicalTransversePole:physical_similarity_transverse_patch GlobalCoverSimilarities:physical_cover_generators}
+
+\study{A20}{The null lapse and a rank-one matrix}{F.S2 and (N6), pp. 104--106}{Alternative proof}
+\comparison{Different proof}{The paper distinguishes algebraic and transcendental profiles. Lean proves finiteness on a cone of rank-one matrices.}{Lean proves F.S2 and a stronger finiteness statement. The paper's continuation and valuation arguments are bypassed.}
+On the null leaf, curvature and transport lead to a family of functions of $z$ in a finite-dimensional space. In the affine-shift lemma these satisfy
+\[
+        q_x(z)^2\,[F(z)+A(x)+B(x)z]=1,\qquad F''\ne0 .
+\]
+The paper uses zeros on a compact curve for algebraic profiles and independent sign changes of square roots for transcendental ones. The Lean proof offers a different way of seeing why the shifts cannot vary.
+
+Products of a basis span all squares. Choose independent continuous functions $f_i$ spanning the squares, write $q_x^2=\sum c_i(x) f_i$, and form
+\[
+ M_x=c(x)(1,A(x),B(x)),\qquad
+ L_z(M)=\sum_{i,j} M_{ij} f_i(z)(F(z),1,z)_j .
+\]
+Then $L_z(M_x)=1$. Finitely many rows span all evaluations. On the rank-at-most-one cone their common zero is the origin. Indeed a nonzero outer product there would give a product of two functions identically zero. Its first factor is nonzero on some interval by continuity and independence. On that interval a nontrivial combination of $F,1,z$ cannot vanish, by taking two derivatives.
+
+The graded argument of \hlink{A17}{A17} now makes the measurement map finite. Evaluate the three columns at a point where the right side is nonzero. Dividing the last two values by the first recovers $A,B$. Their joint range is finite, hence constant by continuity on the connected parameter interval. Even a fixed right side nonzero at one point suffices.
+
+\lead{Why the extra freedom matters.} In (N6) the paper divides by $|F_{zz}|$ before invoking the lemma. Keep this factor instead. At fixed $t$, take $q_x=U/x$ and multiply the equation by $4|F_{zz}|/3$. It becomes
+\[
+ q_x^2\left[F(z)+\tfrac43 x^{5/2}G_{xx}+\tfrac{8d}{3\sqrt x}z\right]
+       =\tfrac43\nu F_{zz}(z).
+\]
+This is the form used in the formal application. Constancy of the coefficient of $z$ on a positive interval gives $d=0$. The constant shift then gives $G_{xx}=g_0(t)x^{-5/2}$.
+\bridge{The same isolated-fiber principle controls both the net cone and this functional lemma. Squaring removes the branch issue and introduces no converse obligation, since only rigidity of the shifts is sought.}
+\sources{AffineShiftRigidity:finite_dimensional_affine_shifts AffineShiftRigidity:finite_affine_shift_pairs RankOneReadings:finite_rank_one_readings AffineShiftRigidity:finite_square_basis RankOneReadings:finite_sample_rows SeparatedFunctionProducts:affine_columns_regular PhysicalNullLapseExclusion:physical_nonnull_lapse_subpatch AffineShiftRigidity:connected_affine_shifts NullLapseShiftReduction:null_shift_coefficients}
+
+\study{A21}{From four zero bends to a logarithm}{F.4--5, pp. 109--110}{Explicit change of coordinates}
+\comparison{Translation}{The paper compares two complex exponentials. Lean works with real principal parameters and the same linear change of angle.}{Lean recovers the affine and logarithmic rows, treating the zero-slope case separately.}
+A zero bend is only the beginning. On smaller patches where a bend is zero and its partner is active, the bracket applied to the difference $v-u$ gives, in the labels of F,
+\[
+                 0=-2p(u+v)^2 .
+\]
+This forces an umbilical relation when $p\ne0$. The other zero branches and continuation give a permutation with the four zeros needed for one parallel principal direction. The source returns that permutation on the physical germ. A rank estimate by itself would never single out an axis.
+
+After splitting off the fixed axis, use unit-area principal parameters in the transverse plane. The two flat metrics with unequal principal weights separate the equations $w_{xx}=0$ and $(1/w)_{yy}=0$. The reciprocal-affine argument yields $w=(ax+b)/(cy+d)$ locally with positive factors. Write $\dd U=\dd x/(ax+b)$ and $\dd V=\dd y/(cy+d)$. Put $P=a/2,Q=c/2$. For $(P,Q)\ne0$ both exponential developments have the same real exponent $h=PU+QV$. Their angles, up to constants, are
+\[
+ \theta=PV-QU,\quad
+ \widehat\theta=P\ell V-Q U/\ell,\qquad \ell=\sqrt{d_2/d_1}.
+\]
+Invert $(U,V)\mapsto(h,\theta)$. One obtains
+\[
+ \widehat\theta=\frac{P^2\ell+Q^2/\ell}{P^2+Q^2}\theta+
+             \frac{PQ(\ell-1/\ell)}{P^2+Q^2}h .
+\]
+Since $h$ is log radius up to an additive constant, the second coefficient is the logarithmic shear. At $P=Q=0$ the plane metrics are constant.
+\bridge{The real parameter calculation and the complex exponential describe the same map. The exceptional constant branch must be removed before dividing by the squared slope.}
+\sources{PhysicalNetFixedDirection:physical_net_four_zero_label PlaneReciprocal:reciprocal_flat_rectangle PlaneClassification:listed_of_principal_rectangle NetOneSidedUmbilicity:physical_net_one_sided_umbilical PrincipalParameters:coordinates_of_principal_angle_axis PlaneStretchCoordinates:integrate_separated_metric PhysicalZeroTwistReturn:physical_zero_twist_listed}
+
+\study{A22}{Why precisely seventeen readings?}{G.1, pp. 112--116}{Reconstruction}
+\comparison{Same argument}{Both solve the same three systems and retain the same six first and two second derivative readings.}{Lean proves the evolution equations for measured frames. Consistency of the remaining rows is essential.}
+Drop the orthogonal-net assumption. In an ordered frame put $[e_i,e_j]=b_{ij}{}^k e_k$. The nine coefficients $x=b$ determine both Levi-Civita connections by Koszul's formula because the two Gram matrices are constant. Let $Y$ collect the 27 derivatives of $x$. Curvature, work, and bracket identities constrain them linearly once $x$ is fixed.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lclY@{}}
+\toprule
+Unknown & Matrix & Rank & Information retained\\\midrule
+$Y$ & $21\times27$ & 21 & Six readings $q$ complete the first system.\\
+$E=(e_i q)$ & $27\times18$ & 16 & Two readings $\tau$ complete the consistent systems.\\
+$W=(e_i e_j q)$ & $99\times54$ & 54 & All entries follow upon consistency.\\\bottomrule
+\end{tabularx}
+\end{center}
+The formal coordinates of $q$ are entries $10,18,19,23,24,26$ of $Y$, and those of $\tau$ are entries $12,16$ of $E$, counting from zero in the source ordering. Differentiating the second system gives $3\cdot27$ equations. Commuting on six components adds $3\cdot6$ more. This accounts for the last row of the table.
+
+A left inverse determines a candidate for the unknowns. It does not show that the right side belongs to the image. The eleven surplus equations at the second step and forty-five at the third require compatibility. Further differentiation must respect the same requirements. The source proves the determined fields on all seventeen coordinates for an actual measured frame.
+\bridge{The weights $1,2,3$ count successive orders of differentiation of the moving frame. The numerical positions of the readings express a choice of coordinates.}
+\sources{FrameEvolution:state_follows FrameRecovery:first_recovery FrameClosure:debts_vanish FrameRows:qSlot FrameRows:tSlot FrameRecovery:second_recovery FrameRecovery:third_recovery}
+
+\study{A23}{Singular images and a fourth variation}{G.1--2, pp. 115--117}{Dimension interface}
+\comparison{Scope}{Lean uses the paper's four-parameter argument, valid even at singular points of the complex image.}{The proof needs actual germs to give compatible states. The reverse realization assertion is outside this implication.}
+Separate three sets. The measured states form a real image. Closing its dilates over $\C$ gives a cone associated to the patch. Both lie in the common zero set of the full compatibility ideal. The argument requires this inclusion, even if many compatible complex states never arise from a deformation. The zero-bracket result says the fiber over $x=0$ consists just of the vertex. It does not bound the dimension by three.
+
+Suppose the three determining columns and the Euler column were independent at an actual state. Compose the local state map with variation of position in the three frame directions and with real dilation near one. Four coordinate functions of this parameter map have invertible derivative. Their image contains a real open set in $\R^4$. A complex polynomial vanishing there is identically zero, by successive one-variable restrictions. Hence the four coordinate classes would be algebraically independent modulo the paper ideal. This contradicts the bound in Volume II.
+
+\lead{Why the argument is safe at a singular point.} We used an open image in four selected coordinates of the parameter map. We never identified the tangent dimension of the complex cone with its dimension at the point.
+
+Under a regular weight-preserving change $\Phi$ intertwining the determined fields, the variation matrix changes to $\dd\Phi\,\mathsf M$. Its kernel is unchanged when the inverse is regular on the relevant directions. For instance $\widetilde q=LP(x)+Uq$ is invertible in $q$ when $U$ is nonsingular. One must also transform $\tau$ and the compatibility equations. Arbitrary projections need not preserve this kernel.
+\bridge{The formal implication runs from measured germs to compatible scaled states. No realization theorem for every compatible abstract point is needed or inferred from that implication.}
+\sources{RealRank:dimension_of_injective_derivative FrameRank:kernel_at FrameScale:scaled_compatibility FrameClosure:complex_compatibility ZeroTwistFibre:compatible_zero_brackets FrameRank:DimensionBound PaperClassification:ordered_spectral_dimension}
+
+\study{A24}{Transporting a relation as an affine field}{Lemma G.1, p. 117}{Alternative construction}
+\comparison{Different proof}{The paper transports a kernel vector by flatness. Lean fixes the only possible affine field and propagates its errors.}{Lean realizes the same prescribed velocity and rate locally. It bypasses the abstract path-independence proof.}
+Take a prescribed kernel tuple $(u,\gamma)$. For $Y=u^a e_a$ the equation $[Y,e_i]=-\gamma e_i$ is exactly
+\[
+             e_i u^k=\gamma\delta_i^k+u^a b_{ai}{}^k .
+\]
+The paper transports the relation along the frame. For a reading $p$, set $M_p=u^j D_jp+\gamma\mathcal E p$. Differentiation gives $e_i M_p=M_{D_i p}$ on the actual germ, since the bracket defect vanishes. On the coordinates this is homogeneous linear transport. Reversing paths preserves the kernel dimension. The residual curvature on the kernel is measured by the bracket variations, which vanish. This explains local path independence after restriction.
+
+\lead{Choose the field before transporting it.} In the current Cartesian development prescribe $Y(z)=v$ and its linear part $A$ by
+\[
+                  A e_i(z)=D_v e_i(z)+\gamma e_i(z).
+\]
+The basis determines $A$. Differentiation of its constant Gram matrix gives $\operatorname{sym} A=\gamma I$. Try the single affine field $Y(y)=v+A(y-z)$. The formal proof tracks nine scalar errors in the three frame equations together with the seventeen components of the state variation. Directional identities and uniqueness propagate their zero initial values to a neighborhood. The inverse development then has the same metric rate.
+
+The two constructions give the same germ. Indeed the paper's similarity has constant rate, so differentiating the Euclidean similarity equation and taking cyclic differences gives $D^2Y=0$. Its value is prescribed, and the bracket equations fix its derivative on a basis by the displayed formula. Thus it is exactly the affine trial field. This uniqueness comparison uses the frame equations. Velocity and rate alone would leave a free rotation.
+
+A solution so obtained is already single valued. Away from the vertex a nonzero tuple cannot have zero velocity, since then $\gamma\mathcal E S=0$.
+\bridge{The common datum is the whole prescribed tuple. The formal construction realizes it directly in Euclidean space, bypassing a separate abstract bundle and holonomy construction.}
+\sources{AffineGerm:prescribed_affine_motion CommonSimilarity:realize_frame_kernel AffineTransport:discrepancy_direction FrameTransport:variation_transport KernelCurve:kernel_curve GermUniqueness:homogeneous_germ PairedGenerators:actual_paired_generators CommonSimilarity:actual_prescribed_similarity}
+
+\study{A25}{A motion has two Euclidean descriptions}{H.2--4, pp. 122--127}{Case partition}
+\comparison{Same argument}{Both retain the two pressure slopes and use a second commuting motion to exclude varying tilt.}{Lean proves that a matched translation pair loses twist. It does not assume that every common motion is a translation.}
+At zero rate write $Y=a+\omega\times X$ in either ruler. If $\omega\ne0$, a change of origin absorbs $a_\perp$, leaving axial translation speed $p$. The squared speed is $p^2+|\omega|^2r^2$. Thus pure rotation has a zero, a genuine screw has a positive minimum, and translation has constant speed. The equality transported by the placement is $Df\,Y_g=Y_c\circ f$. It compares speeds through the stretch bounds. It does not equate the two pitches.
+
+For paired translations align the axes. With $X$ planar, the map reads $(u(X),\sqrt{k}(z+\psi(X)))$. The second metric is
+\[
+ h+k(\dd z+\dd\psi)^2,\qquad h=u^*g_{\rm plane},\qquad\det h=1/k.
+\]
+The longitudinal pressures give two scalar equations for $\psi$ with constant right sides. Keeping those constants is vital. The pressure itself need not be invariant when its gradient is. A regular varying tilt allows the planar metric readings to be written using the measured tilt and an adapted frame. The remaining differential restrictions produce a second commuting Killing field. Commuting-pair rigidity then contradicts the variation. The source even separates a leading coefficient independent of the pressure constants.
+
+For nonprincipal translation the resulting rigidity gives local affinity. A translation principal throughout a patch is already an axis. Either alternative loses twist. This distinction will be decisive when a sequence has a nonaffine limit.
+\bridge{A commuting pair is an intermediate result in the varying-tilt proof. It is unnecessary to assume two generators at the beginning or zero longitudinal slopes.}
+\sources{PairedTranslationTwist:paired_translations_zero_twist NonprincipalTranslation:nonprincipal_translation_affine CommutingPairRigidity:commuting_pair_rigidity PhysicalTiltKilling:leading_independent_of_pressures PhysicalTiltKilling:AdaptedTranslation.common_killing VaryingTiltExclusion:measured_varying_tilt_exclusion}
+
+\study{A26}{Blowing up a large bracket}{H.2.2 and H.5, pp. 123, 127--128}{Topology of the limit}
+\comparison{Same argument}{Both rescale a large bracket, obtain nonzero translations, and use nonaffinity to force a principal direction.}{Lean obtains a realized local tangent with analytic extensions. Convergence of jets alone would be insufficient.}
+Fix the positive simple spectrum. By the isolated zero-bracket fiber, on compatible states
+\[
+       \|q\|^{1/2}+\|\tau\|^{1/3}\le C_d\|b\|.
+\]
+Otherwise normalize the largest weighted size to one. Compactness would produce a nonvertex with $b=0$. For $\|b_n\|\to\infty$ zoom by $\delta_n=1/\|b_n\|$. The normalized brackets now have norm one. Add the orthogonal frame and take a subsequence of the bounded initial data.
+
+For fixed matched Killing fields assume both speeds at the moving centers lie in $[\varepsilon,B]$ with $\varepsilon>0$. Their values have nonzero limits $u,v$. Their changes on a fixed zoom box are $O(\delta_n)$, since their derivatives are fixed skew maps. The limiting inverse placement $G$ obeys
+\[
+                              DG\,v=u .
+\]
+The formal extraction gives convergence of every fixed Cartesian derivative word at the center and uniform radial endpoint convergence on a common closed ball. The uniform word convergence on the box uses actual analytic ruler extensions. The later physical construction is essential here. A list of limiting jets alone would not give a deformation.
+
+An affine inverse germ would freeze the simple frame and kill its brackets. Nonaffinity together with \hlink{A25}{A25} therefore makes the limiting translation principal. Fixed-axis integration gives a real logarithmic cylinder locally. This conclusion requires neither the whole body to survive scaling nor convergence on all of space.
+\bridge{This cylinder has actual Euclidean developments and pressure data. The complex cylinder of Volume II is a point of an algebraic set and has no such automatic realization.}
+\sources{HighBracketTangent:high_bracket_translation_tangent TangentLogCylinder:high_bracket_log_cylinder PhysicalInverseGerms:uniform_analytic_inverse_ball TranslationBlowup:translation_blowup NonaffineTangent:nonaffine_ruler_limit}
+
+\study{A27}{Why the continuation uses circles}{H.1 and H.5, pp. 119, 127--129}{A uniform estimate}
+\comparison{Same argument}{Both transfer the sign at a stationary point to a uniform bound on moving circles and then extend over collars.}{Lean supplies the local estimates and coherent continuation with the band and motion data fixed.}
+A scalar amplitude can be invisible in an unnormalized cylindrical limit. In a log-polar quotient box write $m$ for the phase size at the base and $\delta$ for the zoom scale. Under the regular cylinder and chart-limit hypotheses Lean obtains
+\[
+ m^2/\delta\longrightarrow\infty,\qquad
+ b_{\rm normalized}\longrightarrow e,\qquad
+ |e|=1,\quad Q(e)=0 .
+\]
+The covector convergence is along a subsequence in $C^2$ on a smaller patch. The quadratic form is the inverse pencil in the transverse plane. Its nonzero null vector places the axial eigenvalue strictly between the other two. Compactness here controls two derivatives of a rescaled field, a different statement from convergence of the underlying frames.
+
+Fix a circle radius and a compact positive band of orbit radii, with spectrum, speeds of rotation, pitches, and pressure data fixed. At large bracket size a stationary point of reciprocal amplitude must have positive second derivative. In a limiting cylinder this is the familiar identity
+\[
+    \frac{\dd^2}{\dd t^2}|q+tv|\big|_{t=0}
+          =|v|^2/|q|\qquad(q\cdot v=0).
+\]
+The reciprocal maximum on a closed circle contradicts that sign if the high readings are unbounded. The bound precedes the choice of circle data.
+
+Bounded centers give one analytic radius. Uniqueness on overlaps joins the continued germs to the old inverse on a collar. Moving the collar along a prescribed finite off-axis path allows a pure rotation to approach a speed too small to match a genuine screw.
+\bridge{Uniformity on a band makes continuation possible. A radius chosen separately for each moving center could collapse before the comparison of speeds became contradictory.}
+\sources{CylindricalPhase:cylindrical_phase ClosedCircleBound:closed_circle_bracket_bound TranslatedCircleCollars:uniform_translated_circle_collar PhaseCompact:compact_C2 MovingCircleTest:moving_circle_test CenteredBallGluing:glue_centered_balls EuclideanKillingExclusion:fully_twisting_requires_two_pitches}
+
+\study{A28}{Why a five-dimensional equation appears}{H.6, pp. 130--133}{Measure and uniqueness}
+\comparison{Translation}{The five-dimensional lift incorporates precisely the radial weight of the paper's phase equation.}{Lean derives equality of phase differentials for the same mobility and source. Phases may differ by a constant.}
+For two rotations on the continued half-plane $(r,z)$, $r>0$, the difference of the orbit connections is closed, hence $\dd\psi$. The longitudinal currents have the form $D\dd\psi$ and $E\dd\psi$ with opposite pressure conventions. Their weighted divergences are constants. The phase gradient is bounded by $C/r$ and the mobilities are comparable to $r^2 I$.
+
+Subtract phases having the same source and the same normalized mobility $A$. With $u$ their difference the homogeneous equation is
+\[
+             \pa_r(r^3(A\nabla u)_r)+\pa_z(r^3(A\nabla u)_z)=0.
+\]
+One power of $r$ comes from cylindrical volume, two from the mobility. The radial volume factor in four dimensions is $r^3$. Lift to $\R^4\times\R$, keeping the matrix on the radial and axial plane and using a positive scalar on the angular complement. This explains the otherwise unexpected ambient dimension.
+
+The estimate $\int_0^\epsilon r^3 r^{-2}\dd r<\infty$ controls local energy near the omitted axis. Cutoffs justify the weak equation across it. The formal level estimates yield almost-everywhere constancy of the lift under the energy hypotheses. Continuity away from the axis gives pointwise equality of differentials there.
+
+If one slope is zero, compare with a constant phase. With both nonzero the combination $E-\lambda D$, $\lambda=-k_-/k_+$, is coercive up to sign outside the closed spectral interval. Inside it the same ellipticity inference is unavailable. A logarithmic radial phase remains possible.
+\bridge{Uniqueness fixes the differential for given mobility and source. It neither identifies phases belonging to different meridian maps nor sets every longitudinal pressure slope equal to zero.}
+\sources{GlobalPhaseUniqueness:global_phase_unique_at_common_source GlobalRangeLiouville:global_lift_ae_constant_of_energy_family WeightedRadialLift:flux_divergence GlobalSlopeBounds:nonconstant_phase_slope_interval MeridionalLogPhase:dependent_speed_log_profile}
+
+\study{A29}{Finding a cylinder and returning from it}{H.7--8, pp. 133--142}{Two implications}
+\comparison{Scope}{Both seek a cylinder in the closure and then return to the mark. Lean tests perturbations in the tangent space of the equations.}{Lean separates realization from the local return, which uses the spectral dimension bound.}
+For two pure rotations divide the velocity readings by $r$ and multiply each state coordinate by $r^{w_j}$, where $w_j$ is its weight. This keeps the rotation speeds at unit radius visible. For the complete meridian the normalized position has two natural derivatives
+\[
+       \mathcal R=r\pa_r,\qquad \mathcal Z=r\pa_z,\qquad
+                     [\mathcal R,\mathcal Z]=\mathcal Z .
+\]
+They act on a compact closure of measured data with fixed rates and pressure slopes. The source constructs the pushforwards of actual local germs and the flow properties of that closure. The paper uses minimal invariant sets for this affine action. The dimension restriction on the normalized data is part of this argument. Compactness alone would permit recurrent orbits with no cylindrical point.
+
+There are two logically separate conclusions. The compact meridian result gives a realized cylinder with the prescribed motion data. The local rotation theorem identifies the marked chart. The latter requires rigidity near the former. A nonconstant trajectory can have a stationary accumulation point. For example $\dot x=-x$ does so. A limit-point argument by itself cannot erase the decaying mode.
+
+The paper analyzes approach on radial rays, including the pressure constraint toward the axis. In the formal classification, the calibrated perturbations are tested on the tangent space defined by the equations. This avoids assuming the locus is a smooth manifold at the cylinder. The trapped trajectories still have to be controlled by nonlinear estimates. The next study shows explicitly what a spectral calculation contributes to that control.
+\bridge{There are two distinct marks, one on a limiting cylinder and one in the original deformation. Only the local return theorem identifies the latter.}
+\sources{CompactMeridianCylinder:cylinder_from_compact_meridian_family PhysicalRotationQuotient:local_bounded_pure_rotation_cylinder PhysicalRotationQuotient:bounded_rotation_all_twists_vanish CompactSpinMeridian:prescribed_spin_compact CompactMeridianFlow:compact_meridian_ambient_flow}
+
+\study{A30}{Why both pitches must survive the limit}{H.9, pp. 142--147}{Nonlinear return}
+\comparison{Translation}{A factored cubic for the radial operator encodes the same three linear rates. Both proofs still need nonlinear control.}{Lean obtains exact height independence from a uniform band limit under the tangent hypotheses.}
+At radius $s$ divide all lengths by $s$. A screw keeps its angular rate but its axial velocity becomes $p/s$. Subsequential limits can therefore have two pure rotations. The based readings must retain both pitch coordinates along the way. Each obeys $r\pa_r(p/r)=-p/r$, so order $1/r$ already carries genuine geometric information.
+
+The formal radial operator $A$ on the ideal tangent has a useful equivalent test
+\[
+ A^3+2A^2-A-2I=(A+2I)(A+I)(A-I)=0.
+\]
+The factors are distinct. For instance $(A^2-I)/3$ projects onto weight $-2$. Under the clock $\log r$ the three linear rates are $r^{-2},r^{-1},r$. This explains both the decay that must be allowed and the instability that must be excluded. The cubic annihilator alone gives no nonlinear uniqueness.
+
+\lead{The strong quantifier.} For the coherent band $Z(j,r)$ the hypothesis is convergence to one realized state $o$ uniformly for all real co-moving heights $j$. Thus for all sufficiently large radii the entire band lies in a single small neighborhood. A trapped analytic chart and the two field equations then give
+\[
+              \exists R\ \forall r>R\ \forall j,\quad Z(j,r)=Z(0,r).
+\]
+This is exact independence of height. A limit taken on each bounded height interval would not justify it. Reference jets and consistent signs are needed to express convergence in the same based coordinates. The exterior result and local return finally identify the original cylinder.
+\bridge{The far-field limit forgets pitch. The tangent calculation retains the two variations, and the band theorem supplies the nonlinear statement that moves the conclusion back to finite radius.}
+\sources{ScrewRadialCubic:radial_split_iff_cubic ConvergentScrewBandRigidity:convergent_screw_band_stationary_tail MarkedKillingClassification:marked_euclidean_killing_exclusion PitchedPhysicalStableChart:analytic_split_trapped_chart ScrewReferenceTransfer:source_band_converges_to_realized_core ConvergentScrewBandRigidity:cylinder_of_convergent_based_band MarkedKillingClassification:calibrated_cylinder_channels}
+
+\study{A31}{What survives after dividing by dilation?}{I.1--2, pp. 149--156}{Common similarity}
+\comparison{Same argument}{Both normalize the rate and keep the rotation in the sphere coordinate. A second independent generator supplies a Killing field.}{The formal pure-dilation exclusion includes critical marks. The author's proposed reorganization is unnecessary.}
+Normalize a nonzero dilation rate to one. Since $v\cdot(I+\Omega)v=|v|^2$ for a skew matrix $\Omega$, there is a unique center. The flow about it is $X(t)=e^t e^{t\Omega}X(0)$. Each orbit off the center crosses the unit sphere once. Its quotient coordinate is
+\[
+             \sigma(X)=e^{-\Omega\log|X|}\frac X{|X|}.
+\]
+Taking the unit direction alone would leave a moving coordinate for a rotating dilation. This formula makes the angular correction explicit.
+
+A second independent common similarity is decisive. The dilation-rate functional is linear, so its restriction to a two-dimensional span has nontrivial kernel. With two proper fields one may take $Y_1/\gamma_1-Y_2/\gamma_2$. This is precisely the observation in the author's remark. One must ensure the resulting Killing germ is nontrivial, and if necessary pass to a nearby mark of nonzero velocity. The paper retains the split by the generator initially supplied.
+
+For pure dilations on both sides, homogeneity becomes $f(rn)=r f(n)$ in centered coordinates wherever defined. At a regular center differentiability makes this linear. Away from it the paper separates the rank-two and lower-rank cases of its angular readings. The source eliminates transverse rank under a surviving twist and constructs a common rotation in the remaining branch, with critical marks treated in the assembled implication.
+\bridge{Rate normalization is harmless. Suppressing the rotation in the quotient without undoing its dependence on log radius would change the equations.}
+\sources{PureDilationRotationExclusion:matched_pure_dilation_exclusion IndependentScrewExclusion:proper_and_killing_lose_twist RankOneTargetRotation:twisting_dilations_common_rotation PureDilationRadialTwist:pure_dilation_affine_at_center PureDilationRankExclusion:twisting_dilations_transverse_zero}
+
+\study{A32}{The radius equation and its domain}{I.2--5, pp. 155--167}{Scalar reduction}
+\comparison{Scope}{The scalar Poisson calculation agrees. Its latitude reduction and the extension of a physical map require separate hypotheses.}{Lean proves the local Laplacian identity before constancy of the contraction. A scalar extension alone gives no regular cap.}
+Use the rotating ruler as domain for the development $G$ into a pure dilation. The matched equation is $DG\,Y=G$ with $Y=(I+\Omega)X$. Set $B=DG^tDG$ in this paragraph. Then
+\[
+       BY=\tfrac12\nabla |G|^2,\qquad
+       \tfrac12\Delta |G|^2=(\Div B)\cdot Y+\tr B .
+\]
+Indeed $B:\Omega=0$. The two terms on the right are a pressure reading along the orbit and the fixed trace. The formal Laplacian identity is stronger at this stage. It retains the contraction as a function before any proof that it is constant.
+
+\lead{A separate scalar comparison.} In spherical variables the radial degree two contributes six to the ordinary three-dimensional spherical operator on an axisymmetric profile. On a latitude coordinate $t=\cos\theta$ the corresponding equation has the form
+\[
+              ((1-t^2)Q')'+6Q=\text{constant}.
+\]
+The homogeneous regular mode is $3t^2-1$. The weighted Wronskian of two homogeneous solutions is constant and vanishes at a regular pole. This explains the even quadratic in the source.
+
+This is a comparison of scalar operators. The formal meridian theorem starts from a realized meridian mark, and the regular-pole lemma from a scalar $C^2$ solution. Neither theorem asserts that an arbitrary rotating solution has a latitude profile. The continuation of a norm profile across an angular interval is likewise weaker than extension of the deformation through a cap. The source separates the scalar continuation, the construction of reciprocal readings, and the obstruction on an actual regular sphere. A failed cap is then a geometric alternative worth investigating.
+\bridge{Analytic extension of a function of latitude does not imply regularity of a three-dimensional placement. In particular a scalar endpoint calculation cannot dispose of all polar ends.}
+\sources{MixedRadiusCurrent:mixed_radius_laplacian PhysicalLegendreExtension:physical_norm_analytic_extension PairedPoleRegularity:regular_pole_quadratic PhysicalPoleAlternative:rank_one_physical_pole_alternative PairedNormClassification:analytic_reciprocal_reading RegularSpherePhysicalTrace:fully_twisting_excludes_sphere_trace}
+
+\study{A33}{A pole viewed at its own distance}{I.4--6, pp. 162--171}{A second blow-up}
+\comparison{Same argument}{Both use nonremovability to keep the rescaled brackets away from zero, then pass to a real spiral tangent.}{Lean obtains convergence on compact sets. Uniform control in longitude requires separate moving-center estimates.}
+At a nonremovable end of a developed section let $s$ denote distance to the axis on the unit section and $B$ the bracket norm. The compact frame construction gives an analytic ball of radius at least $c/(1+B)$. If that ball reached well beyond the distance to the pole, it would furnish a cap by agreement with the continued meridian. Failure of extension forces $sB$ away from zero for small $s$. The upper bound is a separate estimate.
+
+With the resulting two-sided bounds the scale $s$ produces a nonaffine tangent. On the lifted domain one can pass along a single subsequence with uniform convergence of each fixed tensor derivative on each compact subset of the lifted labels. Exhaust by compact boxes and diagonalize over boxes and the countably many derivative words. This conclusion alone gives no uniform convergence over an unbounded longitude axis. Uniform estimates there come from control of arbitrary moving centers.
+
+The distinction matters in the polar phase argument. If an amplitude envelope $M(s)$ were too large relative to $s$, dyadic records could be chosen with
+\[
+        M(s_j)/s_j\to\infty,\qquad M(2s_j)\le2M(s_j).
+\]
+This inequality supplies local bounds after division by the observed amplitude. Closedness and both co-closure laws survive in the limiting horizontal metrics. Their incompatibility with a unit normalized reading excludes this failure of the linear estimate. The same physical pole, reciprocal label, and pressure data must be kept throughout.
+
+\lead{Where the second pressure helps.} Put $P(t)=\prod_i(t-d_i)$ and interpolate $T_i=(P'(d_i)h_i)^2$ by a quadratic $at^2+bt+c$. The two Laplacians give $a=-2\Delta_g p_-$ and $b+a\sum_i d_i=-2\Delta_h p_+$. Subtracting values gives
+\[
+ T_i-T_j=2(d_i-d_j)(d_k\Delta_g p_--\Delta_h p_+).
+\]
+The unmeasured constant cancels. This is why the pressure calculation can compare twists without first determining each one.
+\bridge{Unlike the compact complex family in Volume II, this limiting spiral comes from rescaled real charts. Nonremovability supplies the lower bound that keeps the tangent from becoming affine.}
+\sources{PoleDistanceSpiralTangent:pole_distance_spiral_tangent PoleCompactDiagonal:pole_smooth_subsequence PolarPressureInterpolation:physical_pressure_pairwise_interpolation PhysicalPairedPoleAlternative:physical_paired_pole_alternative PoleDistanceBracketFloor:pole_distance_bracket_floor PolarDyadicRecords:pole_dyadic_record_scales PolarFrozenPhase:physical_pole_phase_exclusion MarkedPairedPolePressure:marked_paired_pole_pressure}
+
+\study{A34}{The last twist along a principal line}{I.7, pp. 171--174}{Quantitative rigidity}
+\comparison{Translation}{The paper integrates a logarithmic derivative. Lean can estimate radius squared times twist directly through zeros.}{The same vanishing follows on complete inward curves and returns to the original mark.}
+Near the developed ray write $l=\log u$ for transverse distance $u$, and lift the angle $\phi$. In a rotating cylindrical basis an invariant component satisfies
+\[
+                  z\pa_z a=-(\pa_l+\omega\pa_\phi)a .
+\]
+The doubled angle $U=e^{2\ii\theta}$ forgets the sign of the director. In the quadratic estimate the normalized variation $(\overline{U_0}U-1)/(\ii A)$ has real limit $w$ as the amplitude $A$ tends to zero, by the unit modulus identity. The limiting log equation gives $w_{l\phi}+w_\phi=0$ and $w_{ll}-w_{\phi\phi}+2w_l=0$. Bounded derivatives on a left half-plane first kill the $e^{-l}$ mode of $w_\phi$, then the $e^{-2l}$ mode of $w_l$. This contradicts a unit based gradient.
+
+The angle estimates have to hold along a moving principal line. Pointwise information on a single meridian is inadequate. One transverse label has a limiting radial component of magnitude at least $1/\sqrt2$. Choose a sign and a smaller tube on which $e_u\ge c>0$.
+
+The formal argument separates decay of angle derivatives on signed slabs, selection of the radial label, and existence of complete inward curves. The last condition allows every positive radius below the starting one. Write $h$ for twist along such a curve. Own-line transport $eh=-2h\Div e$ and the controlled divergence $\Div e=e_u/u+O(1)$ give
+\[
+ \left|\frac{\dd h}{\dd u}+\frac2u h\right|\le C|h|.
+\]
+Thus $H=u^2h$ has $|H'|\le C|H|$. Integrating between $u$ and $U$ yields
+\[
+       U^2 |h(U)|\le e^{C(U-u)}u^2|h(u)|.
+\]
+Bounded twist lets $u\downarrow0$, forcing $h(U)=0$. This version never divides by a potentially vanishing twist.
+
+The vanishing holds on an open tube of a reciprocal development. Changing frames, passing through inversion, and returning through analytic agreement are necessary before it contradicts the original fully twisting mark.
+\bridge{The singular divergence is the obstruction. The comparison inequality is a version of the manuscript's logarithmic derivative argument valid also at zeros.}
+\sources{PolarPrincipalLineGrowth:pole_bounded_line_twist_zero MarkedOpenTubeVanishing:marked_open_tube_vanishing PolarMarkedTwistReturn:normalized_rotating_mark_exclusion PolarLogRealRigidity:pole_real_log_limit_rigidity PolarPhysicalAngleRate:pole_physical_quantitative_angles MarkedQuantitativeRadialLine:marked_quantitative_radial_line MarkedPolarAngleGradient:marked_polar_angle_gradient PolarCompletePrincipalLine:pole_physical_complete_lines}
+
+\study{A35}{Putting pressure back into the theorem}{Secs. 10, 19, pp. 34, 59--61}{Converse}
+\comparison{Scope}{Both recover local pressure from each listed row. Boundary loading is an interpretation of the resulting stress.}{The formal converse needs no interior theorem or dimension bound. It asserts no prescribed global traction.}
+Take a listed chart. On its regular parameter image the two developments determine the gradient by
+\[
+        Df(gX)=Dh\, Dy\,(Dg\, DX)^{-1},
+\]
+where $Dg,Dh$ denote the orthogonal linear parts of the two rigid motions. This explains why rigid motions can be kept fixed while differentiating. The row restrictions and orientation give unit Jacobian. For a given energy one can compute closedness of its elastic force there.
+
+Take the logarithmic cylinder with unit radial, angular, and axial multipliers and shear $K$. Its plane strain matrix in the current polar basis has entries $1,K,1+K^2$. The invariants are constant. Differentiating the rotating basis gives
+\[
+       \Div B=-K^2 e_r/r+2K e_\theta/r=-\Div B^{-1}.
+\]
+Consequently a choice of pressure on a sector is
+\[
+        p=2(W_s+W_t)\bigl[-K^2\log(r/r_0)+2K\theta\bigr].
+\]
+A turn through $2\pi$ changes the candidate by $8\pi K(W_s+W_t)$. The example displays why a global single-valued pressure would impose extra conditions.
+
+At a regular Cartesian extension use density to propagate the determinant and curl identities, then integrate locally. This does not require the displayed sector primitive itself to cross the axis. With the pressure chosen, total traction on a local cut is $(T_W-pI)n$. Changing pressure by a constant changes that traction. The formal classification predicate asserts pressure balance, with no prescribed boundary load.
+\bridge{The sufficiency direction uses the listed formulas and the given chart. It needs neither the dimension theorem nor the analytic interior principle.}
+\sources{FiniteListedSufficiency:finite_universal_of_listed_germ TwistEquilibrium:incompressible_of_listed_F5 Sufficiency:sufficiency_proved ParametricEquilibrium:gradient_of_developments ParametricEquilibrium:incompressible_of_listed_regular SphereEquilibrium:incompressible_of_listed_F4}
+
+\study{A36}{What the combined proof establishes}{App. K, pp. 203--205}{Synthesis}
+\comparison{Scope}{The main project takes a dimension bound as input. The joint project supplies it from Appendix J.}{Only the general finite-regularity necessity route here retains the external analytic principle. The converse is independent.}
+Read the final implication backwards. On a smooth fixed germ with simple spectrum, the twists cannot all persist by G, H, and I once the dimension bound is known. The product-zero argument of D and E then leaves the net of F. The repeated branch has the local rank argument of C. Analyticity on a varying branch permits the return in B. Which of these inputs must a caller actually provide?
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{.35\linewidth}Y@{}}
+\toprule
+Starting point & Additional input after integration\\\midrule
+Smooth fixed chart & Local constancy of the invariant pair selects this branch. No analytic interior assumption.\\
+Analytic placement germ & Analyticity is given. The formal construction supplies the smooth chart used in the geometric argument.\\
+General marked $C^3$ placement & The analytic constraint interior principle of \hlink{A06}{A06}. The same parameter occurs in the assembled six- and nine-law classifications.\\
+Listed germ to pressures & Neither regularity upgrade nor dimension input.\\\bottomrule
+\end{tabularx}
+\end{center}
+
+The main project exposes an ordered spectral bound as an input. The combined project proves that input using the second Lean directory. Its fixed-spectrum statement concerns positive distinct ordered squared stretches of product one. The proof does not require an assumption about the dimension of a repeated-spectrum cone.
+
+Three comparisons are particularly revealing. At a double root one may differentiate the determinant itself. At a null lapse the variation of an entire family reduces to a finite fiber of a rank-one cone. In kernel transport the ambient Euclidean affine field can be chosen at the outset. Each recovers the needed conclusion while changing what has to be constructed on the way.
+\bridge{The recorded declaration audits are evidence about the stated implications. Identifying their hypotheses with the intended mechanical problem is a separate mathematical reading, and the analytic interior principle remains explicit.}
+\sources{PaperClassification:finite_classification PaperClassification:ordered_spectral_dimension PaperClassification:classification_on_branches IncompressibleClassificationAssembly:listed_of_marked_branch_inputs FiniteClassificationAssembly:finite_incompressible_classification PaperClassification:analytic_germ_classification PaperClassification:nine_classification}
+\end{document}

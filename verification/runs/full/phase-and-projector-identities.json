@@ -1,0 +1,30 @@
+{
+  "id": "phase-and-projector-identities",
+  "tier": "smoke",
+  "stages": [
+    {
+      "arguments": [
+        "check_phase.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.591,
+      "stdout_sha256": "74932a9f33a63c0df47dd36971e51733fce54dc256c800d204fc3f79cade0f06",
+      "log": "phase-and-projector-identities.1.txt"
+    }
+  ],
+  "status": "passed",
+  "input_group_sha256": "ac4f6b46a09b6997ff9b0e42af2a8db308a5701ea5e1277bb1291706ceada629",
+  "target": "\u00a76 and Appendix H, phase symbol and projector-work decomposition",
+  "seconds": 0.605,
+  "environment": {
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "python-flint": "0.9.0",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "threadpoolctl": "3.6.0",
+    "python": "3.12.16",
+    "FLINT": "3.6.0"
+  },
+  "exit_code": 0
+}

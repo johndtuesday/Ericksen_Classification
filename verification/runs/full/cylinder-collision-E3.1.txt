@@ -1,0 +1,42 @@
+Spectral parametrizations, common root, pivot identities and inverse map verified.
+The E4 discriminant identity also passed.
+seed length 52
+Taylor rows built 50
+Normal graph through cubic order
+surviving intersections 0
+All four quartic readings cover the ordinary chart.
+d=(15,1,46) a=22 mod 101; 214 ambient equations; 8 linear pivots; local Hilbert counts [1, 7, 10, 4, 0]
+d=(15,1,46) a=79 mod 101; 214 ambient equations; 8 linear pivots; local Hilbert counts [1, 7, 10, 4, 0]
+PASS h**2 - 20*h - 37 101 16 15 46 [22, 79] [[1, 7, 10, 4, 0], [1, 7, 10, 4, 0]]
+d=(60,1,50) a=12 mod 107; 214 ambient equations; 8 linear pivots; local Hilbert counts [1, 7, 10, 4, 0]
+d=(60,1,50) a=95 mod 107; 214 ambient equations; 8 linear pivots; local Hilbert counts [1, 7, 10, 4, 0]
+PASS h**2 - 26*h - 59 107 24 60 50 [12, 95] [[1, 7, 10, 4, 0], [1, 7, 10, 4, 0]]
+d=(10,1,41) a=30 mod 127; 214 ambient equations; 8 linear pivots; local Hilbert counts [1, 7, 10, 4, 0]
+d=(10,1,41) a=97 mod 127; 214 ambient equations; 8 linear pivots; local Hilbert counts [1, 7, 10, 4, 0]
+PASS 7*h**2 - 44*h + 93 127 123 10 41 [30, 97] [[1, 7, 10, 4, 0], [1, 7, 10, 4, 0]]
+d=(81,1,102) a=7 mod 113; 214 ambient equations; 8 linear pivots; local Hilbert counts [1, 7, 10, 4, 0]
+d=(81,1,102) a=106 mod 113; 214 ambient equations; 8 linear pivots; local Hilbert counts [1, 7, 10, 4, 0]
+PASS h**2 - 46*h + 17 113 111 81 102 [7, 106] [[1, 7, 10, 4, 0], [1, 7, 10, 4, 0]]
+d=(89,1,57) a=39 mod 103; 214 ambient equations; 8 linear pivots; local Hilbert counts [1, 7, 10, 4, 0]
+d=(89,1,57) a=64 mod 103; 214 ambient equations; 8 linear pivots; local Hilbert counts [1, 7, 10, 4, 0]
+PASS h**2 - 6*h - 23 103 57 89 57 [39, 64] [[1, 7, 10, 4, 0], [1, 7, 10, 4, 0]]
+d=(65,1,78) a=8 mod 101; 214 ambient equations; 8 linear pivots; local Hilbert counts [1, 7, 10, 4, 0]
+d=(65,1,78) a=93 mod 101; 214 ambient equations; 8 linear pivots; local Hilbert counts [1, 7, 10, 4, 0]
+PASS 123*h**4 - 2100*h**3 - 3262*h**2 - 109300*h - 177893 101 35 65 78 [8, 93] [[1, 7, 10, 4, 0], [1, 7, 10, 4, 0]]
+Crossed-pivot curve complete.
+seed length 52
+seed length 52
+graph [3, 10, 12, 5, 14, 8, 16]
+d=(63,1,75) a=68 mod 103; 700 ambient equations; 8 linear pivots; local Hilbert counts [1, 7, 10, 9, 1]
+Independent full degree-five Macaulay check: 1463 462 0
+higher-degree bounds from these initial forms: [0]
+PASS 84*a**4 - 1325*a**2 + 84 p,a,s,u 103 68 63 75 counts [1, 7, 10, 9, 1, 0]
+d=(97,1,60) a=91 mod 113; 700 ambient equations; 8 linear pivots; local Hilbert counts [1, 7, 10, 9, 0]
+PASS 9*a**4 + 26*a**2 + 9 p,a,s,u 113 91 97 60 counts [1, 7, 10, 9, 0]
+d=(76,1,73) a=64 mod 103; 700 ambient equations; 8 linear pivots; local Hilbert counts [1, 7, 10, 9, 0]
+PASS a**2 + 2*a - 1 p,a,s,u 103 64 76 73 counts [1, 7, 10, 9, 0]
+d=(61,1,24) a=66 mod 103; 700 ambient equations; 8 linear pivots; local Hilbert counts [1, 7, 10, 9, 0]
+PASS a**2 - 2*a - 1 p,a,s,u 103 66 61 24 counts [1, 7, 10, 9, 0]
+d=(83,1,14) a=102 mod 113; 700 ambient equations; 8 linear pivots; local Hilbert counts [1, 7, 10, 9, 0]
+PASS a**4 + 6*a**2 + 1 p,a,s,u 113 102 83 14 counts [1, 7, 10, 9, 0]
+Geometric-progression collision complete. All E3 strata passed.

@@ -1,0 +1,4 @@
+PASS F0 exact original force plus first material jets; inherited genuine affine control
+PASS F5 signed local reciprocal-bend invariant force and first jets; source-gauge test, inherited actual nonaffine cylinder
+PASS original 62.1 physical rank-three force-zero ghost has first material jet -12/25
+NOTE original 47.2 rank-three first-jet ghosts and 62.3 rank-two ghost are inherited, NOT independently replayed here

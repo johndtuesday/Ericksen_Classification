@@ -1,0 +1,30 @@
+{
+  "id": "family-jacobians",
+  "tier": "smoke",
+  "stages": [
+    {
+      "arguments": [
+        "check_family_jacobians.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.43,
+      "stdout_sha256": "4fee64fa78cf0ad53e3ecbea5fbd9bcb3b2617795c55496d81c23e07a722fe50",
+      "log": "family-jacobians.1.txt"
+    }
+  ],
+  "status": "passed",
+  "input_group_sha256": "df91a4fac7d91e4bd86feec8c9d1be9bb11c2240cad6b4daa52526249bab32de",
+  "target": "Table 11, local family atlas",
+  "seconds": 0.434,
+  "environment": {
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "python-flint": "0.9.0",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "threadpoolctl": "3.6.0",
+    "python": "3.12.16",
+    "FLINT": "3.6.0"
+  },
+  "exit_code": 0
+}

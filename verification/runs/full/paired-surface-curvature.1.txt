@@ -1,0 +1,5 @@
+PASS: all six Euclidean normal-projection coefficients
+PASS: both paired Codazzi differences
+PASS: paired Gauss determinant difference
+PASS: inverse-square coefficient in affine-gradient contradiction
+WARNING: these checks establish formula identities only, not the full proof.

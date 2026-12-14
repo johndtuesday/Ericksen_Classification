@@ -1,0 +1,126 @@
+Appendix J stage 20 verification record
+
+Lean 4.19.0 (commit 6caaee842e94)
+mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b
+
+The standalone Appendix J project was restored from the Stage 19
+source package. Two checks of the final Stage 20 sources passed.
+Each rebuilt all 25 new mathematics modules. The logs match.
+Lake used local copies of the pinned dependencies. The transcript
+below omits the local package paths.
+
+Scope
+The umbrella imports all 297 standalone mathematics modules.
+The ledger audit checks 1,654 distinct declarations, including
+1,226 theorems, and traverses the union of their transitive dependencies.
+The only axioms found are propext, Classical.choice, and Quot.sound.
+Five examples in tests/Family.lean check quadratic and linear growth
+and orbit readings of weights one, two, and three. Ten additional
+axiom reports cover the central new results. The 74 generated
+examples check the layout of the external witnesses.
+
+The 149 integration theorems, 8,193 main theorems, and their sources
+are unchanged. No main or integration rebuild was run at this stage.
+See checks-stage-16.txt for the preceding integration check and
+checks-stage-19.txt for the preceding standalone check. The external
+certificate inputs and replay receipts are unchanged.
+
+Mathematical scope
+SliceFrames.moving_curve proves the dimension-one conclusion of J.2.6
+by counting weighted sections under the stated slice and rank data.
+The degree-two Whitney calculation and intersection signs in the
+paper are bypassed. GradedCone.family_geometry constructs the needed
+geometric data on a selected prime family. Under the component
+derivation, family, ruler, and coframe hypotheses the alternatives
+are Heisenberg states or cylinders. Minimality gives a single ray.
+PolynomialFamily.cylinder_incidence assumes the center pivots and an
+oversized scale-stable prime component. The dimension theorem still
+needs local bounds in the cylinder charts. The original-ring adapter
+keeps its previous signature.
+
+Second standalone check, bash -x check.sh
++ set -euo pipefail
+++ dirname check.sh
++ cd .
++ lake build AppendixJ AuditTools
+✔ [3339/3365] Built AppendixJ.GridMinimum
+✔ [3340/3365] Built AppendixJ.GridBarrier
+✔ [3341/3365] Built AppendixJ.GridGrowth
+✔ [3342/3365] Built AppendixJ.TwistLift
+✔ [3343/3365] Built AppendixJ.TwistDenominator
+✔ [3344/3365] Built AppendixJ.SectionSquare
+✔ [3345/3365] Built AppendixJ.ThreeQuotients
+✔ [3346/3365] Built AppendixJ.TwistCutoff
+✔ [3347/3365] Built AppendixJ.TwistGrowth
+✔ [3348/3365] Built AppendixJ.FlagSystems
+✔ [3349/3365] Built AppendixJ.MotionCofactor
+✔ [3350/3365] Built AppendixJ.FlagGrid
+✔ [3351/3365] Built AppendixJ.TwistAtFrame
+✔ [3352/3365] Built AppendixJ.FlagCurve
+✔ [3353/3365] Built AppendixJ.CurveChartBound
+✔ [3354/3365] Built AppendixJ.SliceLaws
+✔ [3355/3365] Built AppendixJ.GradedTransport
+✔ [3356/3365] Built AppendixJ.ConeLaws
+✔ [3357/3365] Built AppendixJ.PolynomialFamily
+✔ [3358/3365] Built AppendixJ.StateAlternative
+✔ [3359/3365] Built AppendixJ.OrbitPolynomial
+✔ [3360/3365] Built AppendixJ.OrbitAction
+✔ [3361/3365] Built AppendixJ.MinimalRay
+✔ [3362/3365] Built AppendixJ.FamilyIncidence
+✔ [3363/3365] Built AppendixJ.RayRing
+✔ [3364/3365] Built AppendixJ
+Build completed successfully.
++ lake env lean tests/Audit.lean
+Audited 1654 distinct declarations, including 1226 theorems. Transitive axiom union: [propext,
+ Quot.sound,
+ Classical.choice].
++ lake env lean tests/FreeMixing.lean
++ lake env lean tests/ConstantStates.lean
++ lake env lean tests/StationaryRays.lean
++ lake env lean tests/MovingCurve.lean
++ lake env lean tests/ScaleGeometry.lean
++ lake env lean tests/Coframe.lean
++ lake env lean tests/Slices.lean
++ lake env lean tests/Projective.lean
++ lake env lean tests/Residues.lean
++ lake env lean tests/Projection.lean
+'Ericksen.AppendixJ.SliceFrames.bracket_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.SliceFrames.higher_invariants' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lake env lean tests/ProjectionMap.lean
+'Ericksen.AppendixJ.finite_bracket_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.FiniteBracketMap.scalar_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.SliceFrames.overlap_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.PolePlan.iff_duality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.SliceFrames.trace_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.TraceReduction.invariants' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lake env lean tests/Ramification.lean
+'Ericksen.AppendixJ.branch_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.wedge_regularity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.wedgeCoefficient_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.TraceReduction.all_pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.SliceFrames.scale_trace_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.SliceFrames.state_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.SliceFrames.cylinder_from_intersection' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lake env lean tests/Family.lean
+'Ericksen.AppendixJ.GridBound.no_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.flag_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.SliceFrames.moving_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.SliceFrames.higher_laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.GradedCone.family_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.PolynomialFamily.alternatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.PolynomialFamily.unique_projective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.PolynomialFamily.minimal_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.PolynomialFamily.cylinder_incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.PolynomialFamily.dimension_from_charts' depends on axioms: [propext, Classical.choice, Quot.sound]
++ [[ -d ../verification/checks/cylinder-endpoints-E4 ]]
++ python3 tests/section_layouts.py
++ lake env lean --stdin
++ python3 size.py
+core_theorems	1226
+integration_theorems	149
+core_declarations	1654
+integration_declarations	192
+core_lines	22156
+integration_lines	2460
+support_lines	583
+total_lines	25199

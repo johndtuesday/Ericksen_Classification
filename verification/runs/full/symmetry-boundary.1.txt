@@ -1,0 +1,11 @@
+q (0, 1, 2) 2*a**2*b**2*c**2*h
+q (1, 2) 2*b**3*c**3*h
+q (0, 2) -2*a**3*c**3*h*(h - 1)
+q (0, 1) -2*a**3*b**3*h**2
+q (0,) a**5*h**2
+q (1,) -b**5*h**2/(h - 1)
+q (2,) -c**5*(h - 1)
+t rank two on every nonzero complex generator.
+coefficient of q_5 squared in B_44 = 8
+coefficient of q_3 squared in B_37 = 8
+coefficient of q_0 squared in B_33 = 8

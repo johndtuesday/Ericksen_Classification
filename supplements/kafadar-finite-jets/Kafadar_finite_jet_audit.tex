@@ -1,0 +1,368 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.85in,headheight=15pt,footskip=25pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,mathtools,booktabs,array,tabularx}
+\usepackage{xcolor,fancyhdr,enumitem,hyperref}
+\definecolor{ink}{HTML}{183B52}
+\definecolor{teal}{HTML}{146C70}
+\definecolor{muted}{HTML}{5B6770}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={Finite-jet counterexamples to the algebraic inferences in Kafadar's proof outlines}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{muted}ERICKSEN'S PROBLEM / TECHNICAL NOTE}\fancyhead[R]{\small\color{muted}KAFADAR, 1972}\fancyfoot[L]{\small\color{muted}Exact finite-jet audit \quad\textbullet\quad 11 December 2026}\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\newcommand{\D}{\partial}
+\newcommand{\G}{\Gamma}
+\newcommand{\E}{\mathcal E}
+\newcommand{\J}{\mathcal J}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\sym}{\operatorname{SO}(3)}
+\newcommand{\hi}[1]{\textcolor{ink}{\textbf{#1}}}
+\newcommand{\smallheading}[1]{\par\smallskip\textcolor{teal}{\textbf{#1}}\par\nobreak}
+\newcommand{\mat}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\begin{document}
+{\color{teal}\small\textbf{RESEARCH WORKING NOTE \quad | \quad EXACT ARITHMETIC}}\par\vspace{.35em}
+{\color{ink}\LARGE\bfseries Finite-jet counterexamples to the algebraic inferences in Kafadar's proof outlines\par}
+\vspace{.35em}{\large Lemmas 2--4 of \emph{On Ericksen's Problem} (1972)}\par
+{\small Prepared for John A. Evans \quad\textbullet\quad 11 December 2026}\par
+\vspace{.7em}\hrule\vspace{.5em}
+\textbf{Abstract.} Kafadar's proof of Theorem 3 contains three abbreviated local differential arguments. We exhibit exact finite jets refuting the pointwise algebraic inferences explicitly asserted at the end of Lemmas 2 and 4, at \emph{every} positive simple spectrum. For Lemma 2 the witness satisfies the full first prolongation of the printed Section 2 equations and the anholonomic commutators, as well as (4.3), (4.4) and all three derivatives of (4.4). For Lemma 4 it satisfies the original equations, the vanishing twist and its first derivatives, and all four extra equations on p.~25. We also give finite-jet witnesses for both branches displayed in Lemma 3, again at every positive simple spectrum. Further compatibility identities explicitly obstruct the extension of the witnesses at the indicated orders. At the rational spectrum $(1/2,1,2)$ all four jets are reconstructed as jets of genuine analytic Euclidean orthonormal frames. The accompanying verifier checks the printed equations and, independently, the curvature and pressure-closure equations over exact rational functions. These are counterexamples to specified finite algebraic deductions, not to the geometric conclusions of the lemmas.
+
+\smallheading{Findings at a glance}
+\small
+\begin{tabularx}{\linewidth}{@{}p{.17\linewidth}X p{.28\linewidth}@{}}
+\toprule
+\textbf{Inference} & \textbf{Witness and tested level} & \textbf{Obstruction to extension}\\
+\midrule
+Lemma 2 & $\G_{12}=\G_{21}=1$, other entries zero. Two derivative orders of $\G$; all listed conditions and first prolongations. & One more differentiation yields $2AB\ne0$ at all simple spectra.\\[.35em]
+Lemma 4 & $\G=\operatorname{diag}(1,-1,0)$. First jet; all original and four additional conditions. & At $(1/2,1,2)$ the next commutator gives residual $15/8$.\\[.35em]
+Lemma 3 & Both $\G_{12}=0$ and $\G_{12}\ne0$ branches. First jets satisfying the displayed alternatives. & Differentiation of a necessary quadratic relation fails at the benchmark.\\
+\bottomrule
+\end{tabularx}
+\normalsize
+
+\smallheading{Reading guide}
+Section~\ref{sec:notation} fixes the exact notation and tested systems. Sections~\ref{sec:l2} and \ref{sec:l4} give the main witnesses and short non-extension arguments. Section~\ref{sec:l3} treats Lemma~3 separately. Section~\ref{sec:replay} describes the independent geometric and Cartesian checks. The final section gives proposed manuscript language and the replay contract.
+\newpage
+\section{What is being tested}\label{sec:notation}
+The source is C.~B. Kafadar, \emph{On Ericksen's Problem}, Arch. Rational Mech. Anal.\ \textbf{47} (1972), 15--27, \href{https://doi.org/10.1007/BF00252185}{doi:10.1007/BF00252185}. All page numbers below refer to the original printed pagination. The statements tested are the author's explicit finite reductions in \S4, not the full differential problem on a neighborhood.
+
+Let $c_1,c_2,c_3$ be distinct positive eigenvalues of Kafadar's Cauchy deformation tensor, with $c_1c_2c_3=1$. The frame is his oriented orthonormal principal triad; $\D_i$ denotes directional differentiation, not differentiation in a commuting coordinate system. Write the matrix as $G=(\G_{ab})$, with the indices in precisely the order of (2.29). For cyclic $(a,b,c)$, (2.24) gives
+\begin{equation}\label{eq:comm}
+ [\D_a,\D_b]=\G_{ca}\D_a+\G_{cb}\D_b-(\G_{aa}+\G_{bb})\D_c .
+\end{equation}
+A first jet records $G$ and $U_i=\D_iG$ at one marked point. A second jet additionally records $V_{ij}=\D_i\D_jG$, with the outer derivative first. These arrays must satisfy the commutator identities at the appropriate orders. We distinguish \emph{vanishing at the point} from \emph{vanishing identically} throughout a patch. A hypothesis that a component vanishes on a patch is imposed through all jet orders included in the relevant test.
+
+\smallheading{The original system}
+For the simple spectrum Kafadar lists 21 equations on p.~19: the cyclic versions of (2.13), (2.14), (2.17), (2.19), (2.20), (2.22), (2.23). We check those and also the unreduced rows (2.12), (2.15), (2.16), (2.18), and (2.28). Let $\E_{m,a}$ denote the left side of equation $(2.m)$ for the cyclic triple beginning with $a$. The machine verifier transcribes all 36 residual rows, including redundant ones. It independently evaluates the curvatures of both flat metrics and both force closures. This extra test guards against errors in transcribing the printed component equations.
+
+\smallheading{What a failed finite inference means}
+The diagonal sums $\G_{aa}+\G_{bb}$, up to the choice of sign, are the twists of the remaining principal director. The hypotheses of Lemmas 2, 3 and 4 are the zero-, one- and two-nonzero-twist patterns, respectively (in the latter two cases we select the contradictory subbranch). An eigenvector that is constant throughout a neighborhood requires $G$ to have the single-row form (2.29), up to relabeling. For Lemma 2, a matrix of rank two cannot have that form.
+
+The distinction is logical: if a finite collection of necessary polynomial equations admits a jet that violates the proposed algebraic consequence, that consequence cannot follow by algebraic elimination of those equations alone. It may nevertheless follow from further differentiation, commutation, or a geometric argument on an open set. We show such additional restrictions explicitly below. In particular, the witnesses do \emph{not} contradict universal-deformation classification results. The equations checked at the marked point are not asserted to hold on an entire open patch.
+
+All symbolic formulae are invariant under uniform scaling of the $c_i$. Thus the all-spectrum tests can be performed before the determinant normalization. Every denominator in the displayed witness families is nonzero at a positive simple spectrum. The benchmark spectrum used for rational numerical tables is
+\begin{equation}\label{eq:benchmark}
+ (c_1,c_2,c_3)=\left(\tfrac12,1,2\right).
+\end{equation}
+\newpage
+\section{Lemma 2: two nonzero rows survive the stated test}\label{sec:l2}
+Lemma 2 (p.~24) claims a constant eigenvector under $\G_{11}=\G_{22}=\G_{33}=0$. Its outline reduces the equations to (4.3), derives (4.4), and states that the three further directional derivatives of (4.4), coupled with (4.3) and (4.4), demand the form (2.29). The following witness disproves that finite algebraic assertion.
+
+\subsection*{2.1\quad An all-spectrum second jet}
+Put
+\[
+ A=\frac{c_1(c_2-c_3)}{c_3(c_1-c_2)},\qquad
+ B=\frac{c_2(c_1-c_3)}{c_3(c_1-c_2)}=A+1,
+ \qquad G=\mat{0&1&0\\1&0&0\\0&0&0}.
+\]
+Both $A$ and $B$ are nonzero. The first jet is given by the following four slots; all unlisted entries are zero:
+\[
+ \D_1\G_{32}=A,\qquad \D_2\G_{31}=B,\qquad
+ \D_3\G_{12}=-1,\qquad \D_3\G_{21}=1.
+\]
+The second jet has only the following nonzero slots:
+\begin{center}
+\begin{tabular}{@{}lll@{}}\toprule
+\textbf{Ordered differentiation} & \textbf{Entry or entries} & \textbf{Value}\\\midrule
+$\D_1\D_1$ & $\G_{12},\G_{21}$ & $2A$\\
+$\D_2\D_2$ & $\G_{12},\G_{21}$ & $-2B$\\
+$\D_3\D_3$ & $\G_{12},\G_{21}$ & $2$\\
+$\D_1\D_3$ & $\G_{32}$ & $-A$\\
+$\D_2\D_3$ & $\G_{31}$ & $B$\\\bottomrule
+\end{tabular}
+\end{center}
+In particular $\D_3\D_1\G_{32}=\D_3\D_2\G_{31}=0$: the order of differentiation matters. The nonzero brackets at this point are $[\D_2,\D_3]=\D_2$ and $[\D_3,\D_1]=\D_1$; $[\D_1,\D_2]=0$. Hence these asymmetric slots satisfy (\ref{eq:comm}). All diagonal entries and their first and second derivatives are zero.
+
+At the benchmark $A=1/2$, $B=3/2$. The first derivatives are $\D_1\G_{32}=1/2$, $\D_2\G_{31}=3/2$, $\D_3\G_{12}=-1$, $\D_3\G_{21}=1$, and the second-derivative values in table order are $1,-3,2,-1/2,3/2$. Thus the witness is particularly small and rational.
+
+\subsection*{2.2\quad Exact residual checks}
+Direct substitution verifies all 15 cyclic rows of (4.3), all three cyclic versions of (4.4), and their 54 first derivative rows. Substitution also verifies all 36 Section 2 residual rows and their 108 first derivatives, and all 27 scalar commutator residuals of (2.24) on the nine entries of $G$. The separate geometric verifier checks 60 raw curvature/closure entries and their 180 first derivatives. These counts are raw entries, not claims of linear independence. All identities are checked with the $c_i$ left symbolic. The witness therefore survives substantially more than the particular differentiation asserted in the outline.
+
+Yet $\operatorname{rank}G=2$. Form (2.29) has rank at most one for every permutation of indices. This concludes the finite algebraic counterexample, uniformly for the simple positive spectrum.
+\newpage
+\subsection*{2.3\quad Where the next compatibility condition fails}
+This witness cannot be extended even one more order in the zero-diagonal branch. There is a short way to see it without doing any large elimination.
+
+Use (4.3)$_3$ with $(a,b,c)=(1,2,3)$, written as the residual
+\[
+ E=\D_1\G_{32}-\G_{32}^2-A\G_{12}\G_{21}.
+\]
+Let $H$ be the left side of (4.4) for the same cyclic triple:
+\begin{align*}
+ H={}&(\G_{12}+\G_{21})\D_2\G_{32}
+      +(\G_{23}+\G_{32})\D_3\G_{13}\\
+     &+(\G_{31}+\G_{13})\D_1\G_{21}
+      -3\G_{21}\G_{32}\G_{13}.
+\end{align*}
+Let $C$ be the commutator residual on $\G_{32}$:
+\[
+ C=\D_1\D_2\G_{32}-\D_2\D_1\G_{32}
+    -\G_{31}\D_1\G_{32}-\G_{32}\D_2\G_{32},
+\]
+where we used the identically zero diagonal hypothesis. Denote unknown third derivative slots by $T_{ijk}=\D_i\D_j\D_k\G_{32}$. On the prescribed second jet the product rule gives
+\begin{align*}
+ \D_2\D_2 E &= T_{221}+4AB,\\
+ \D_2\D_1 H &= 2T_{212}+2AB,\\
+ \D_2 C &= T_{212}-T_{221}-AB.
+\end{align*}
+The unknown third derivatives cancel from the following combination:
+\begin{equation}\label{eq:l2ob}
+ \boxed{\D_2\D_2 E-\tfrac12\D_2\D_1 H+\D_2 C=2AB\ne0.}
+\end{equation}
+If the jet came from a solution of (4.3), (4.4), (2.24) on an open patch with the zero-diagonal hypothesis, each term on the left would vanish. At the benchmark the right side is $3/2$. The non-extension calculation works at every simple positive spectrum.
+
+\smallheading{Interpretation}
+The counterexample establishes the failure of the specified finite elimination, not the falsity of the constant-eigenvector result. In fact (\ref{eq:l2ob}) demonstrates the opposite of a neighborhood counterexample: an additional differential compatibility condition removes this witness. A valid proof needs further information; the argument in Evans's Appendix F takes a different route through the algebraic dimension of the orthogonal-net states and Euclidean rigidity.
+
+\smallheading{What to retain in a published account}
+The two-derivative data are especially useful because they avoid the objection that (4.4) itself was obtained by commuting derivatives of (4.3), or that the latter equations should also be differentiated once. Both requirements have been checked. The counterexample still makes no statement about arbitrary further prolongations; the next-order failure is explicit.
+\newpage
+\section{Lemma 4: a diagonal witness at every spectrum}\label{sec:l4}
+Lemma 4 assumes $\G_{11}+\G_{22}=0$. On its contradictory branch both $\G_{22}+\G_{33}$ and $\G_{33}+\G_{11}$ are nonzero. On p.~25 the author adds four equations, namely
+\begin{align*}
+ \D_1\G_{31}&=\G_{32}\G_{31},&\D_2\G_{32}&=-\G_{31}\G_{32},\\
+ \D_1\G_{13}&=\G_{32}\G_{13},&\D_2\G_{23}&=-\G_{31}\G_{23}.
+\end{align*}
+The outline states that these equations, augmented with the original equations, lead to $\G_{11}=\G_{22}=\G_{33}=0$.
+
+\subsection*{3.1\quad The all-spectrum first jet}
+Use $G=\operatorname{diag}(1,-1,0)$. The two sums on the contradictory branch are $-1$ and $1$. To display the derivative slots compactly put $(a,b,h)=(c_1,c_2,c_3)$. Only the following six slots may be nonzero; every other first derivative is zero.
+\begin{center}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{@{}lcl@{}}\toprule
+\textbf{Slot} & \textbf{Value} & \textbf{At benchmark}\\\midrule
+$\D_1\G_{23}$ & $-\dfrac{(a-b)(a+3b)}{4b(a-h)}$ & $-7/24$\\
+$\D_1\G_{32}$ & $\dfrac{(a+b)^2-4ah}{4h(a-b)}$ & $7/16$\\
+$\D_2\G_{13}$ & $-\dfrac{(a-b)(3a+b)}{4a(b-h)}$ & $-5/8$\\
+$\D_2\G_{31}$ & $\dfrac{(a+b)^2-4bh}{4h(a-b)}$ & $23/16$\\
+$\D_3\G_{12}$ & $-\dfrac{3a^2+2ab-4ah-b^2}{4a(b-h)}$ & $-13/8$\\
+$\D_3\G_{21}$ & $-\dfrac{a^2-2ab-3b^2+4bh}{4b(a-h)}$ & $17/24$\\\bottomrule
+\end{tabular}
+\end{center}
+These values follow by solving (2.22) and (2.23) at the diagonal matrix. The four displayed additional equations hold because each side vanishes. The first derivatives of $\G_{11}+\G_{22}$ vanish as well. Direct symbolic substitution gives zero for all 36 Section 2 residual rows; the independently constructed 60 curvature/closure entries are zero too. This checks the finite assertion exactly without needing to infer the equations from a numerical fit.
+
+In particular at $(1/2,1,2)$ the three derivative matrices are
+\[
+ U_1=\mat{0&0&0\\0&0&-7/24\\0&7/16&0},\quad
+ U_2=\mat{0&0&-5/8\\0&0&0\\23/16&0&0},\quad
+ U_3=\mat{0&-13/8&0\\17/24&0&0\\0&0&0}.
+\]
+This proves that the four additional first-order equations and the original first-order equations do not imply the asserted diagonal vanishing. At this order there is no second-derivative commutation to impose on $G$; the Euclidean flatness equations have already been imposed on the first jet.
+\newpage
+\subsection*{3.2\quad An explicit missing compatibility equation}
+The witness is not a solution on an open patch. The following calculation identifies a missing first prolongation of the equations.
+
+In the hypothesis $\G_{11}+\G_{22}=0$ the original equations imply $R=0$, where
+\begin{equation}\label{eq:l4R}
+ R=\D_3\G_{32}+\G_{31}(\G_{11}+\G_{33})
+       +\G_{12}(\G_{23}+\G_{32}).
+\end{equation}
+For a direct check, use the notation $\E_{m,a}$ from Section~\ref{sec:notation}. The linear combination
+\[
+ \frac{\E_{13,3}+\E_{14,3}-\E_{19,3}+\E_{20,3}}{2}
+ -\frac{\E_{17,2}}{2(c_2-c_1)}
+\]
+is exactly $-R$ after substituting $\G_{22}=-\G_{11}$ and $\D_2\G_{22}=-\D_2\G_{11}$. Thus (\ref{eq:l4R}) requires no extra assumption on the spectrum.
+
+Now differentiate $R=0$ in direction 2 and the additional equation $\D_2\G_{32}=-\G_{31}\G_{32}$ in direction 3. On the prescribed jet they give
+\[
+ \D_2\D_3\G_{32}=-\D_2\G_{31},\qquad
+ \D_3\D_2\G_{32}=0.
+\]
+But at $G=\operatorname{diag}(1,-1,0)$, (\ref{eq:comm}) gives
+\[
+ [\D_2,\D_3]\G_{32}=\D_1\G_{32}.
+\]
+Consequently a second jet extending the first would require
+\begin{equation}\label{eq:l4ob}
+ \boxed{\D_2\G_{31}+\D_1\G_{32}
+  =\frac{(c_1+c_2)(c_1+c_2-2c_3)}{2c_3(c_1-c_2)}=0.}
+\end{equation}
+At the benchmark this left side is $23/16+7/16=15/8\ne0$. For any ordered $0<c_1<c_2<c_3$ it is also nonzero. At the arithmetic-mean spectrum $c_1+c_2=2c_3$ this particular obstruction vanishes; the first-jet witness still refutes the finite implication there, and no extension claim is made in that labeling. One may order the eigenvalues to avoid this resonance if one wants the explicit obstruction at any given unordered positive simple spectrum.
+
+\smallheading{Interpretation}
+This is a counterexample to the stated first-order algebraic reduction. Equation (\ref{eq:l4ob}) makes the need for further differential compatibility very concrete. The pair of first-order equations used in its derivation can both be satisfied at a point while their differentiated versions conflict with anholonomic commutation. The alternative paired-surface argument in Evans's Appendix D addresses the actual two-twist geometry, with Appendix E addressing the one-twist alternative. Neither requires the insufficient finite implication.
+\newpage
+\section{Lemma 3: both displayed alternatives at finite order}\label{sec:l3}
+The preceding two sections refute specific asserted algebraic deductions. Lemma 3 is worded differently: after deriving (4.5) and two equations for $\G_{12}$, Kafadar presents the alternatives $\G_{12}=0$ or a logarithmic derivative relation, then says either reduces the problem to $\G_{33}=0$. The intermediate work is not printed. Here we demonstrate that even the displayed alternatives, with the first derivatives of the equality hypotheses imposed, do not give the conclusion at the stated finite level. We do not assert that further omitted differential arguments could not prove the lemma.
+
+In the contradictory branch of Lemma 3 take $\G_{11}=\G_{22}=1$, $\G_{33}=-1$. We impose both original sums zero and their first derivatives, the equality $\G_{12}=\G_{21}$ and its first derivatives, and all displayed equations on p.~24:
+\[
+ \D_3\G_{33}=0,\qquad \D_1\G_{12}=2\G_{32}\G_{12},\qquad
+ \D_2\G_{12}=-2\G_{31}\G_{12}.
+\]
+In the zero branch we impose $\G_{12}=0$ and $\D_i\G_{12}=0$ for each $i$. In the nonzero branch we impose the logarithmic relation in polynomial form
+\[
+ \G_{12}(\D_1\G_{31}+\D_2\G_{32})+\G_{33}\D_3\G_{12}=0.
+\]
+
+\subsection*{4.1\quad The zero branch: all spectra}
+Put $a=c_1$, $b=c_2$, $h=c_3$, $t=(b-h)/(a-b)$ and $u=(h-a)/(a-b)$, so $t+u=-1$. Take
+\[
+ G=\mat{1&0&1\\0&1&1\\t&u&-1},\quad
+ U_1=\mat{-2&0&u\\0&-2&t\\2ut&-u(4+t)&2},\quad
+ U_2=\mat{2&0&-u\\0&2&-t\\t(3-t)&0&-2},\quad U_3=0.
+\]
+Every displayed equation and all 36 Section 2 rows hold as rational-function identities. At the benchmark $t=2$, $u=-3$; this gives $\G_{12}=\G_{21}=0$ to first order, yet $\G_{33}=-1$.
+
+\subsection*{4.2\quad The nonzero branch: explicit rational data}
+At the same benchmark, take
+\[
+ G=\mat{1&1&1\\1&1&1\\2&-4&-1},\quad
+ U_1=\mat{-2&-8&-5\\-8&-2&2\\-7&51/2&2},\quad
+ U_2=\mat{2&-4&6\\-4&2&-1\\7/2&8&-2},\quad
+ U_3=\mat{0&1&-1\\1&0&1\\3&3&0}.
+\]
+The log relation reads $-7+8=1=\D_3\G_{12}$, and the two other derivative equations read $-8=2(-4)$ and $-4=-2(2)$. The complete original system also vanishes. In particular $\G_{33}=-1$ survives both displayed alternatives.
+\newpage
+\subsection*{4.3\quad The nonzero branch also exists at every spectrum}
+For completeness, the preceding nonzero-branch example is a specialization of a rational-function family. Use $t,u$ as before and $A=at/h$ (the $A$ of Section~\ref{sec:l2}). Put
+\[
+ v=u-2A,\qquad \Delta=2A+2tv,
+\]
+\begin{align*}
+ p_1&=v^2+\frac{ab+2ah-3h^2}{h(a-b)},\\
+ p_2&=t^2+\frac{a^2b-ab^2+2abh-3ah^2-4b^2h+7bh^2-2h^3}{h(a-b)^2}.
+\end{align*}
+Then take
+\[
+ G=\mat{1&1&1\\1&1&1\\t&v&-1},\qquad
+ U_1=\mat{-2&2v&u-2\\2v&-2&t\\(1+\Delta)/2&p_1&2},
+\]
+\[
+ U_2=\mat{2&-2t&-u(1+2b/h)\\-2t&2&v+3\\p_2&(1-\Delta)/2&-2},\qquad
+ U_3=\mat{0&1&-1\\1&0&1\\-u&(1+2a/h)t&0}.
+\]
+The verifier checks the full printed system and independent geometric residuals as exact rational-function identities on this family. The log relation follows immediately from the first-column, third-row entry of $U_1$ and the second-column, third-row entry of $U_2$ summing to 1. The remaining conditions are the original equations and those listed above, all tested at first-jet order.
+
+\subsection*{4.4\quad A further necessary identity at the benchmark}
+Both first-jet witnesses fail further differential compatibility. At $(1/2,1,2)$, combine the two curvature rows (2.22), (2.23) with $a=3$ and the derivative of $\G_{12}=\G_{21}$. Under the Lemma 3 hypotheses, the residual combination
+\[
+ \D_3(\G_{12}-\G_{21})-\tfrac23\E_{22,3}-\E_{23,3}
+\]
+reduces exactly to $-2H_3/3$, where
+\[
+ H_3=11\G_{11}^2+3\G_{12}^2-\G_{13}\G_{31}+3\G_{23}\G_{32}.
+\]
+Hence $H_3=0$ on any genuine patch satisfying those assumptions, so $\D_1 H_3=0$ must also hold there. Our two first jets give
+\[
+ \begin{array}{c|rr}
+ &H_3&\D_1H_3\\\hline
+ \text{zero branch}&0&10\\
+ \text{nonzero branch}&0&-45/2
+ \end{array}
+\]
+Neither can extend to a solution on an open patch. This example of missing compatibility is particularly economical: the failure is already visible by differentiating a necessary algebraic relation, and no unknown second derivative appears. Appendix E in the Evans manuscript gives a complete geometric route to the one-twist exclusion, which can be presented as supplying the missing argument for Lemma 3 rather than changing its conclusion.
+\newpage
+\section{Independent checks and frame realization}\label{sec:replay}
+\subsection*{5.1\quad Two independent residual constructions}
+The supporting code does not merely solve a subset of the printed equations. It performs two different checks of each witness:
+
+\textbf{Printed system.} The equations in \texttt{equations.py} are transcribed from pp.~17--20, with the three cyclic versions of (2.12)--(2.20), (2.22), (2.23), (2.28). The separate routine in \texttt{verify.py} implements (4.3), (4.4) exactly as written. Derivatives are ordered; no commuting-coordinate convention is used. Rational-function numerators are reduced identically, so a successful generic check is not a sample of material parameters.
+
+\textbf{Geometric system.} Derive $b_{ij}^{k}$ from (\ref{eq:comm}). For either weight vector $w=(1,1,1)$ or $w=(c_1,c_2,c_3)$, define connection matrices $L_i(w)$ by Koszul's formula,
+\[
+ (L_i(w))^k{}_j=\frac{w_k b_{ij}^k-w_i b_{jk}^i+w_j b_{ki}^j}{2w_k}.
+\]
+Their curvature matrices are
+\[
+ \D_i L_j-\D_j L_i+L_iL_j-L_jL_i-\sum_k b_{ij}^k L_k.
+\]
+For either eigenvalue vector $m=(c_1,c_2,c_3)$ or $m=(1/c_1,1/c_2,1/c_3)$, the force covector in the Euclidean frame has components
+\[
+ f_k=\sum_i(m_i-m_k)(L_i(1,1,1))^k{}_i.
+\]
+We check its exterior derivative, $\D_i f_j-\D_j f_i-\sum_k b_{ij}^k f_k$. These are the coordinate-free compatibility and universal-pressure conditions specialized to the same finite data. For Lemma 2 their first derivatives are checked too. The sign of the force is immaterial to closure; the sign convention for the brackets is fixed by Kafadar's (2.24).
+
+\subsection*{5.2\quad Cartesian jets of actual orthonormal frames}
+One might object that arbitrary ordered derivative arrays need not come from even a Euclidean frame. The extra reconstruction dispels this concern at the benchmark. It constructs an analytic orthonormal frame with the specified finite data. Write $F(X)$ for the Cartesian matrix whose columns are the principal directors, $F(0)=I$. If $\gamma_i$ is column $i$ of $G$, the Euclidean frame connection in Kafadar's convention is $Q_i=-[\gamma_i]_\times$. Thus
+\[
+ \D_i F=FQ_i,\qquad \frac{\partial F}{\partial X_a}=\sum_i F_{ai}FQ_i.
+\]
+Successively differentiating this relation gives candidate Cartesian derivatives of $F$. For the Lemma 2 witness we compute through degree three; for the other three through degree two. The script checks their permutation symmetries, orthogonality to the required order and agreement after the inverse Cayley construction. It then independently extracts $G$, $\D_iG$, and where supplied $\D_i\D_jG$, from the reconstructed frame.
+\newpage
+In detail let $P(X)$ denote the Taylor polynomial of the frame just constructed. Compute the skew polynomial $K$ from the truncated inverse Cayley transform
+\[
+ K=2(P-I)(P+I)^{-1}\quad\text{to the required degree}.
+\]
+The script checks $K+K^\mathsf{T}=0$ as an exact polynomial identity. The rational analytic frame
+\begin{equation}\label{eq:cayley}
+ \widetilde F(X)=(I+K(X)/2)(I-K(X)/2)^{-1}
+\end{equation}
+is in $\sym$ near 0 and agrees with $P$ to that degree. The extraction check uses its Taylor expansion, not a numerical difference approximation.
+
+For illustration, the explicit upper-triangular entries of $K$ at the benchmark for Lemma 2 are
+\begin{align*}
+ K_{12}&=X_1X_2,\\
+ K_{13}&=-X_1-X_1X_3+X_1^3/12+X_1X_2^2/4-X_1X_3^2,\\
+ K_{23}&=X_2-X_2X_3+3X_1^2X_2/4-3X_2^3/4+X_2X_3^2.
+\end{align*}
+For Lemma 4 they are even simpler:
+\[
+ K_{12}=15X_1X_2/16,\quad K_{13}=X_2-17X_1X_3/24,\quad K_{23}=X_1-13X_2X_3/8.
+\]
+The other entries follow by skew symmetry. The explicit skew polynomials for both Lemma 3 examples are in \texttt{witnesses.json}, along with all benchmark derivative matrices. The rational frames (\ref{eq:cayley}) realize the stated \emph{jets}, not the entire set of field equations on a neighborhood. In particular the second metric need not be flat away from the marked point; no local deformation realizing it throughout a patch is being claimed. The higher-order residuals above show why such a claim would fail.
+
+\smallheading{Exact replay summary}
+\small
+\begin{tabularx}{\linewidth}{@{}lXXX@{}}\toprule
+\textbf{Test} & \textbf{L2} & \textbf{L4} & \textbf{L3 (each branch)}\\\midrule
+Printed Section 2 & 36 & 36 & 36\\
+Independent geometry & 60 & 60 & 60\\
+First prolongation of Section 2 & 108 & -- & --\\
+First prolongation of geometry & 180 & -- & --\\
+(4.3), (4.4), their derivatives & 18+54 & -- & --\\
+Scalar commutators for second jet & 27 & -- & --\\
+Hypotheses / extra conditions & 39 & 8 & 19 / 16\\
+All-spectrum rational identities & yes & yes & yes\\
+Analytic frame realization, benchmark & degree 3 & degree 2 & degree 2\\\bottomrule
+\end{tabularx}
+\normalsize
+The complete output is recorded in \texttt{replay.txt}. Redundant equations are intentionally retained; the table counts residual checks, not independent constraints. The non-extension identities are additional checks. No computer-assisted search, numerical tolerance or large elimination is needed to reproduce these results from the explicit witnesses.
+\newpage
+\section{Publication and reproducibility notes}
+\subsection*{6.1\quad Suggested language for the revised literature review}
+The following wording makes the finite-level nature of the findings precise while acknowledging Kafadar's geometric conclusions:
+
+\begin{quote}\small
+Kafadar's \S4 outlines the arguments propagating principal-surface integrability and reducing the triply orthogonal case to a fixed principal direction. The pointwise algebraic inferences stated in the proofs of Lemmas 2 and 4 do not follow from the displayed finite differential equations. In the first case, there are finite jets, satisfying (4.3), (4.4), the three derivatives of (4.4) and the full first prolongation of the original equations, for which the connection matrix has two nonzero rows. In the second, a diagonal connection matrix $\operatorname{diag}(1,-1,0)$ admits first derivatives satisfying the original equations and all four additional conditions on p.~25. Both constructions work at every positive simple spectrum. The final step in Lemma 3 is also left unexplained; the displayed alternatives admit first jets with nonzero $\Gamma_{33}$. Further differential compatibility is needed: the accompanying note gives exact witnesses and explicit obstructions to their extension. These are not counterexamples to the geometric conclusions on a neighborhood. Appendices D--F establish the corresponding conclusions by complete alternative arguments, with Appendix E supplying the one-twist exclusion in place of the last step of Lemma 3.
+\end{quote}
+
+If the note is incorporated as an appendix or supplement, cite its theorem/section and the exact replay location, rather than relying on an unsupported general statement that a classical proof is incomplete. In Bai's local classification the use of Kafadar is a reason to value independent proofs of these classical conclusions; the finite-jet findings by themselves do not refute Bai's theorem or establish an error in Bai's own new arguments.
+
+\subsection*{6.2\quad Replay contract}
+\begin{tabularx}{\linewidth}{@{}p{.37\linewidth}X@{}}\toprule
+\textbf{File} & \textbf{Purpose}\\\midrule
+\texttt{verify.py} & Explicit witness families, ordered jet residuals, exact verification and short non-extension identities.\\
+\texttt{equations.py} & Direct transcription and independent Koszul/force construction.\\
+\texttt{frame\_realization.py} & Reconstruct, check and re-extract Cartesian frame jets via Cayley.\\
+\texttt{witnesses.json} & All four explicit rational benchmark jets and skew polynomial frames.\\
+\texttt{replay.txt} & Recorded output of the exact verifier.\\
+\texttt{requirements.txt} & SymPy version used in the replay.\\
+\texttt{Kafadar\_finite\_jet\_audit.tex} & Editable source of this note.\\\bottomrule
+\end{tabularx}
+
+Run \texttt{python verify.py} from the unpacked folder, with SymPy installed. Assertions are exact; the script writes the benchmark JSON and prints a success line only after all checks pass. The original source PDF is not redistributed in this package: the page and equation references above identify the source, and the displayed equations and code suffice for the replay. A new execution may overwrite \texttt{witnesses.json}; its contents are deterministic. A formal Lean verification has not been undertaken here.
+\end{document}

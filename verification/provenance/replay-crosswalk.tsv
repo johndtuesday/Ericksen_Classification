@@ -1,0 +1,32 @@
+legacy_key	registered_public_jobs	origin
+L	cylinder-normal-sections	first 26 replay groups
+A	cylinder-angle-relative	first 26 replay groups
+E3	cylinder-collision-E3	first 26 replay groups
+E4	cylinder-endpoints-E4	first 26 replay groups
+BQA	paired-leaf-curvature, screw-quotient-hessian, orthogonal-net-defects	first 26 replay groups
+JET	energy-jet-coefficients	first 26 replay groups
+VAR	paired-surface-curvature	first 26 replay groups
+STATE	frame-reconstruction, zero-bracket-fibre	first 26 replay groups
+BOUND	symmetry-boundary	first 26 replay groups
+RAY	stationary-cylinder-ray	first 26 replay groups
+CENTER	moving-curve-center	first 26 replay groups
+MOTION	kernel-transport	first 26 replay groups
+BOUNDARY	orbit-boundary	first 26 replay groups
+CIRCLE	circle-continuation	first 26 replay groups
+STREAM	principal-stream-area	first 26 replay groups
+TWIST	twist-transport	first 26 replay groups
+CYL	cylinder-rigidity	first 26 replay groups
+SCREWS	two-screws-at-infinity	first 26 replay groups
+MIXED	mixed-homothety	first 26 replay groups
+POLES	paired-pole-angle	first 26 replay groups
+DOUBLE	repeated-stretch-curvature	additional identity in the Stage 20 verification appendix
+NORMS	paired-squared-norms	additional identity in the Stage 20 verification appendix
+PHASE	phase-and-projector-identities	additional identity in the Stage 20 verification appendix
+BEND	bending-pressure	additional source or audit alias
+FIGURES	marked-curve-and-coordinate-models	additional source or audit alias
+FRO	straight-director-twist	additional source or audit alias
+HESS	screw-quotient-hessian	additional source or audit alias
+JAC	family-jacobians	additional source or audit alias
+KINEMATICS	six-constitutive-laws	additional source or audit alias
+NET	orthogonal-net-defects	additional source or audit alias
+RECONSTRUCTION	mixed-hessian-and-shear	additional source or audit alias

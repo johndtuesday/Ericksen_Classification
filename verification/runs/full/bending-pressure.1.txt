@@ -1,0 +1,3 @@
+Unit Jacobian; I1 = I2 = 1 + r^2 + r^(-2); critical layer at r = 1.
+Compressible W = I1/2: hydrostatic mean is prescribed; radial residual = -r^(-3) - r.
+Incompressible W = I1/2: pi = (r^(-2) - r^2)/2 equilibrates the same placement.

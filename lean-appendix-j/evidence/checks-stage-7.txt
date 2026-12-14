@@ -1,0 +1,52 @@
+Appendix J stage 7 verification record
+
+Lean 4.19.0 (commit 6caaee842e94)
+mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b
+
+Independent Appendix J package
+  bash check.sh builds 42 mathematical modules and checks the free-mixing
+  regression. The kernel audit found 172 mapped declarations, including
+  132 theorems. The line-count check agreed with evidence/growth.tsv.
+
+Integration with the original classification
+  bash integration/check.sh checks 12 integration modules against the pinned
+  main project. The kernel audit found 89 declarations, including 66 theorems.
+  The main ledger audit found 9,430 declarations, including 8,193 theorems.
+  Across all three audits the transitive axioms were propext, Quot.sound,
+  and Classical.choice. The negative controls rejected an unapproved axiom
+  and an absent declaration. Both fourteen-row and fourteen-column minor
+  selections matched the registered tangent calculation.
+
+Mathematical scope
+  On every positive-dimensional prime component of the paper cone at a
+  simple spectrum, Lean supplies a nonvertex point and selects a smallest
+  irreducible invariant weighted cone meeting the bracket charts. The
+  defining ideal is stable under all three spatial fields and the Euler
+  derivation. Its closed points are preserved by every nonzero complex scale.
+  The 17-by-3 spatial matrix and the 17-by-4 spatial and Euler matrix each
+  have constant numerical rank on the nonvertex complex points of this family.
+  The proof handles rank drops by transporting every minor ideal.
+  The projective smoothness and positivity arguments, cylinder incidence,
+  and the remaining local upper bounds are open. See STAGE.md for details.
+
+Manuscript and maps
+  make check verified 215 PDF pages, 15 guides, 376 labeled destinations,
+  723 internal links, and all 55 theorem-like statement openings. All 9,430
+  main declarations and all 261 Appendix J declarations resolve in the maps.
+  Figure 32 is at the foot of printed page 58. Figure 35 is at the foot of
+  printed page 197 with its example. The captions, figure lettering, roadmap
+  prose, and manuscript prose were reviewed for serial commas. The TikZ
+  illustrations were rebuilt. All 913 retired module paths are absent.
+
+Computational replay
+  All 34 registered contracts passed all 50 stages. Fresh receipts passed
+  the release checker, including 32 input groups and 2,572 Lean source
+  hashes. 2,836 original Lean and verification files match stage 6 byte for
+  byte outside the manuscript-build log. No new certificate was required.
+
+Size
+  Standalone mathematical sources contain 2,882 physical Lean lines.
+  Integration sources contain 1,305, and the umbrella, audits, and tests
+  contain 80. The companion totals 198 mapped theorems and 4,267 lines.
+  Stage 7 adds 24 theorems and 606 lines. Across the two projects the totals
+  are 8,391 mapped theorems, 9,691 mapped declarations, and 210,587 lines.

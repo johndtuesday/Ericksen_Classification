@@ -1,0 +1,3 @@
+Schur complement of h - d g: cleared polynomial identity verified with symbolic coefficients.
+Two divergence symbols and one curl: the prolongation determinant equals det(H); whitened trace-free kernel has det(H)=-(a^2+b^2).
+Three-force Vandermonde and six-energy complex cubic: all factors agree in characteristic zero.

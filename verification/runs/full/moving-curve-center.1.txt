@@ -1,0 +1,5 @@
+27 symbolic spatial kernel-curvature components equal Jacobi minus the kernel derivative.
+All 9 translational and 27 angular transport components agree with torsion and curvature.
+Two-chart degree-sign control gives lambda = -a/e for K=O(-a), L=O(e).
+Arbitrary diagonal-ruler angular identity, both determinant factors, center inverse and lift independence verified.
+At the excluded resonance lambda=1/2 an explicit affine pair passes the commutator and has no common center.

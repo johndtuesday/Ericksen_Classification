@@ -1,0 +1,5 @@
+PASS full Cartesian divergence and axial curl, including trace and mixed terms
+PASS polar conjugation for an arbitrary transverse angle
+PASS two real kernel equations
+PASS cylinder control and inverse-square own-line amplification
+PASS slow angular drift residual

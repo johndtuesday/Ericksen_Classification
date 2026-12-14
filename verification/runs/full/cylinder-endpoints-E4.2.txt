@@ -1,0 +1,5 @@
+Rational E4 chart, ruler reversal, and four real b-roots on the positive chambers verified.
+seed length 52
+Taylor rows built 22
+Normal graph through cubic order
+Generic E4 chart: fourth-order witness equals one on the candidate ray.

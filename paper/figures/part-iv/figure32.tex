@@ -1,0 +1,68 @@
+\documentclass[border=3pt]{standalone}
+\input{common.tex}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\path[use as bounding box] (0,0) rectangle(15.6,6.18);
+\panel{.04}{5.96}{(a) Cut with mixing free}
+\panel{5.43}{5.96}{(b) Exclude normal departure}
+\panel{10.68}{5.96}{(c) Use the complete line}
+% A: use 2 perpendicular normal cut planes containing alpha direction, projected; translucent candidate schematic with contact
+\begin{scope}[shift={(2.62,2.91)}]
+\path[fill=rust!9,draw=rust!65,line width=.7pt] (0,0) .. controls (-1.25,.37) and (-2.08,.88) .. (-1.76,1.63) .. controls (-1.29,2.13) and (.61,1.88) .. (1.58,1.48) .. controls (2.27,1.14) and (1.48,.37) .. (0,0);
+\path[fill=blue!13,fill opacity=.75,draw=blue!65,line width=.65pt] (-2.19,-.40)--(1.98,-.40)--(2.49,.40)--(-1.68,.40)--cycle;
+\path[fill=teal!11,fill opacity=.73,draw=teal!70,line width=.65pt] (-2.00,-.91)--(2.03,-.91)--(2.03,.92)--(-2.00,.92)--cycle;
+\draw[cyl,line width=1.5pt] (-2.43,0)--(2.28,0);
+\draw[arr,gold] (1.79,0)--(2.31,0) node[right,lbl] {$\alpha$};
+\fill[gold] (0,0) circle(2.7pt);
+\node[lbl,anchor=north,text=gold,fill=white] at (0,-.10) {$a$};
+\node[lbl,text=rust,anchor=west] at (-2.02,2.23) {$\mathbb P X$ near $a$};\draw[rust,line width=.55pt] (-1.24,2.04)--(-1.24,1.83);
+\node[lbl,text=teal,anchor=west] (Hone) at (-1.96,-1.12) {$H_1=0$};
+\draw[teal,line width=.55pt] (Hone.north)--(-1.43,-.76);
+\node[lbl,text=blue,anchor=west,fill=white] (Htwo) at (1.07,.63) {$H_2=0$};
+\draw[blue,line width=.55pt] (Htwo.south east)--(2.21,.25);
+\node[lbl,text=gold,anchor=west] at (1.25,-.28) {$\mathcal C_m$};
+\end{scope}
+\node[eq] at (2.65,1.23) {$\dim_a Z\geq (n-1)-2\geq1$};
+\node[sub] at (2.65,.69) {Cuts vanish on the cylinder line.\\Mixing stays free in this chart.};
+\draw[softarr] (5.13,3.12)--(5.52,3.12);
+% B zoom normal plot
+\begin{scope}[shift={(5.80,2.43)}]
+\draw[arr,muted] (.15,0)--(4.31,0) node[right,lbl] {$\alpha$};
+\draw[arr,muted] (1.03,-.18)--(1.03,2.58) node[above,lbl] {normal size $\|y\|$};
+\draw[cyl,line width=1.55pt] (.19,0)--(4.09,0);
+\fill[gold] (1.03,0) circle(2.65pt) node[below left,lbl,fill=white] {$a$};
+\draw[candidate,dashed,line width=1.4pt] (1.03,0) .. controls (1.45,.06) and (2.10,.36) .. (3.35,1.83);
+\node[lbl,text=rust,anchor=west,align=left] at (2.22,2.21) {possible off-line\\arc in $Z$};
+\coordinate (Y) at (2.18,.59);
+\draw[muted,densely dotted] (Y)--(2.18,0);
+\draw[arr,rust,line width=1.05pt] (2.18,0)--(Y) node[right,lbl] {$\|y\|$};
+% sign x above off-line curve
+\draw[rust,line width=1.45pt] (3.13,1.43)--(3.43,1.73) (3.13,1.73)--(3.43,1.43);
+\draw[teal,line width=2.7pt] (.76,0)--(1.53,0);
+\node[lbl,text=teal,anchor=north,align=center] at (2.55,-.27) {$Z\subset\mathcal C_m$ locally};
+\end{scope}
+\node[eq] at (8.04,1.23) {$R_i(\alpha,y)=Q_i(\alpha,y)+O(\|y\|^3)$};
+\node[eq] at (8.04,.77) {$Q_i(a,y)=0\;\forall i\quad\Longrightarrow\quad y=0$};
+\draw[softarr] (10.35,3.12)--(10.68,3.12);
+% C: complex projective line as a Riemann sphere; closure of a local patch is all of it
+\begin{scope}[shift={(13.08,3.40)}]
+\shade[inner color=white,outer color=teal!16] (0,0) circle(1.38);
+\draw[gold!85,line width=1.1pt] (0,0) circle(1.38);
+\draw[gold!45,dashed,line width=.65pt] (-1.38,0) arc[start angle=180,end angle=0,x radius=1.38,y radius=.42];
+\draw[gold!45,line width=.65pt] (-1.38,0) arc[start angle=180,end angle=360,x radius=1.38,y radius=.42];
+\draw[gold!45,line width=.65pt] (0,0) ellipse(.56 and 1.38);
+\path[fill=teal!55,draw=teal,line width=.8pt] (-.97,.45) .. controls (-.80,.70) and (-.42,.62) .. (-.36,.35) .. controls (-.29,.07) and (-.47,-.11) .. (-.70,-.04) .. controls (-.93,.02) and (-1.08,.22) .. (-.97,.45) -- cycle;
+\fill[teal] (-.67,.28) circle(2.6pt);
+\node[lbl,text=teal,anchor=east] at (-1.48,.83) {$a$};
+\draw[teal,line width=.7pt] (-1.47,.73)--(-.75,.37);
+\fill[white] (.86,-.38) circle(3pt);\draw[gold,line width=1.35pt] (.86,-.38) circle(3pt);
+\draw[rust,line width=1.35pt] (.72,-.52)--(1.0,-.24) (.72,-.24)--(1.0,-.52);
+\node[lbl,text=rust,anchor=west] at (1.45,-.43) {$p_*$};
+\draw[rust,line width=.65pt] (1.45,-.37)--(1.02,-.38);
+\node[eq,text=gold] at (0,1.67) {$\mathcal C_m\simeq\mathbb P^1(\mathbb C)$};
+\node[lbl,text=teal] at (0,-1.58) {Zariski closure: $\mathcal C_m\subset\mathbb P X$};
+\end{scope}
+\node[eq] at (13.10,1.23) {$\dim_{p_*}\mathbb P V_d\leq2$};
+\node[sub] at (13.10,.69) {An oversized component cannot\\contain this point. Contradiction.};
+\end{tikzpicture}
+\end{document}

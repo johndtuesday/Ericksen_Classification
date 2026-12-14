@@ -1,0 +1,9 @@
+PASS fixed-level inverse-place metric in primed coordinates
+PASS paired Codazzi integrates in xi
+PASS first Codazzi after L_eta=0
+PASS Gaussian curvature in xi
+PASS inverse-square coefficient of the second Gauss equation
+PASS Figure 3 positive oriented volume (unit Jacobian)
+PASS Figure 3 marked upper face and cofactor
+PASS Figure 15 F3 axial line, angular and axial tangents
+PASS Figure 15 F5 radial ray, planar logarithmic spiral

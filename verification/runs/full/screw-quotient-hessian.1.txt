@@ -1,0 +1,1 @@
+Appendix E.1.2: Hess quotient = C_Y^2*g/(4|Y|^3), PASS

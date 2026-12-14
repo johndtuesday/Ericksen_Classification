@@ -1,0 +1,30 @@
+{
+  "id": "moving-curve-center",
+  "tier": "certificate",
+  "stages": [
+    {
+      "arguments": [
+        "verify.py"
+      ],
+      "returncode": 0,
+      "seconds": 1.271,
+      "stdout_sha256": "d3f351ea4af0c2ccde9801ba645cb61348facb44164679c385e2cee2b1f7bd64",
+      "log": "moving-curve-center.1.txt"
+    }
+  ],
+  "status": "passed",
+  "input_group_sha256": "d3f46bf4930de74188df5cd6aefa7a6ff335e3fe8e3e3a691350ac58e19f2d3d",
+  "target": "J.S2, moving projective curve",
+  "seconds": 1.273,
+  "environment": {
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "python-flint": "0.9.0",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "threadpoolctl": "3.6.0",
+    "python": "3.12.16",
+    "FLINT": "3.6.0"
+  },
+  "exit_code": 0
+}

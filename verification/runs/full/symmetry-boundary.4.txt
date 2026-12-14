@@ -1,0 +1,3 @@
+ordinary residual bidegree (12, 10) chamber numerator 132 coefficients; abs min/max 56 741791327
+progression residual degree 14 coefficients at u=1+y: [7774704, 54422928, 185016960, 402603696, 621317880, 713135304, 622364082, 415719816, 211434350, 80554926, 22332041, 4298604, 532338, 37081, 1078]
+At every ordered positive simple spectrum, a 14-row Jacobian minor is nonzero.

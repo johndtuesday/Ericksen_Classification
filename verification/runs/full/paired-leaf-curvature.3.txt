@@ -1,0 +1,4 @@
+PASS: one-variable curvature, transport, rational identity and pole locations
+PASS: screw Hessians under both rulers and mixed derivative compatibility
+PASS: Lorentzian Hessian material variation and homothety Gauss variation
+PASS: signed simple-spectrum F5 examples and the paired-Gauss nonflat control

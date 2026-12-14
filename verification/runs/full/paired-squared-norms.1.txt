@@ -1,0 +1,19 @@
+second-degree polynomial mode PASS
+logarithmic mode PASS
+Wronskian PASS
+diagonal recurrence at -1 PASS
+off-diagonal recurrence at -1 PASS
+expanded recurrence at -1 PASS
+diagonal recurrence at 1 PASS
+off-diagonal recurrence at 1 PASS
+expanded recurrence at 1 PASS
+integrated volume primitive PASS
+inverse quadratic with shift PASS
+shift obstruction PASS
+paired spherical volumes with drift PASS
+constant-norm trace and reciprocal trace with drift PASS
+forward trace in cylindrical frames PASS
+angular work contraction PASS
+integrated angular work PASS
+quartic coefficient on end -1 PASS
+quartic coefficient on end 1 PASS

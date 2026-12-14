@@ -1,0 +1,20 @@
+name: Manuscript and certificates
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: make manifest
+      - run: |
+          python -m pip install --only-binary=:all: -r requirements.txt PyMuPDF==1.26.6
+      - run: make check
+      - run: make verify-full
+      - run: sudo apt-get update && sudo apt-get install -y texlive-latex-extra texlive-science texlive-fonts-recommended lmodern
+      - run: make paper
+      - run: python paper/check.py

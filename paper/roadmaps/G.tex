@@ -1,0 +1,36 @@
+\begin{tikzpicture}[x=1cm,y=1cm]
+\coordinate (r0c0x) at (0,0);
+\node[road box,anchor=north,text width=14.9cm] (r0c0) at (0,0) {{\bfseries A hypothetical fully twisting patch}\\[-.6pt]$h_1h_2h_3\ne0$ on an actual real neighborhood.};
+\node[fit=(r0c0),inner sep=0pt] (floor0) {};
+\coordinate (r1c0x) at (0,0);
+\node[road box,anchor=north,text width=14.9cm] (r1c0) at ([yshift=-12pt]floor0.south -| r1c0x) {{\bfseries Measure the principal frame}\\[-.6pt]The three brackets measure the failure of principal displacements to commute.};
+\node[fit=(r1c0),inner sep=0pt] (floor1) {};
+\draw[road arrow] (r0c0.south) -- (r1c0.north);
+\coordinate (r2c0x) at (0,0);
+\node[road box,anchor=north,text width=14.9cm] (r2c0) at ([yshift=-12pt]floor1.south -| r2c0x) {{\bfseries Polynomial reconstruction}\\[-.6pt]Which derivatives do flatness, Jacobi, and the two force closures determine?};
+\node[fit=(r2c0),inner sep=0pt] (floor2) {};
+\draw[road arrow] (r1c0.south) -- (r2c0.north);
+\coordinate (r3c0x) at (0,0);
+\node[road box,anchor=north,text width=14.9cm] (r3c0) at ([yshift=-12pt]floor2.south -| r3c0x) {{\bfseries Weighted differentiation fields}\\[-.6pt]Compare three changes of $S=(b,q,\tau)$ along the directors with a change of scale.};
+\node[fit=(r3c0),inner sep=0pt] (floor3) {};
+\draw[road arrow] (r2c0.south) -- (r3c0.north);
+\coordinate (r4c0x) at (0,0);
+\node[road box,anchor=north,text width=14.9cm] (r4c0) at ([yshift=-12pt]floor3.south -| r4c0x) {{\bfseries Algebraic input from Appendix J}\\[-.6pt]At fixed positive simple spectrum, $\dim_{\mathbb C}V_d\le3$.};
+\node[fit=(r4c0),inner sep=0pt] (floor4) {};
+\draw[road arrow] (r3c0.south) -- (r4c0.north);
+\coordinate (r5c0x) at (0,0);
+\node[road box,anchor=north,text width=14.9cm] (r5c0) at ([yshift=-12pt]floor4.south -| r5c0x) {{\bfseries Transport on the actual patch}\\[-.6pt]Flat transport extends the dependence to a field on the real neighborhood.};
+\node[fit=(r5c0),inner sep=0pt] (floor5) {};
+\draw[road arrow] (r4c0.south) -- (r5c0.north);
+\coordinate (r6c0x) at (0,0);
+\node[road box,anchor=north,text width=14.9cm] (r6c0) at ([yshift=-12pt]floor5.south -| r6c0x) {{\bfseries A common similarity}\\[-.6pt]$\mathcal L_Y\G=2\gamma\G$ and $\mathcal L_Y\HH=2\gamma\HH$.};
+\node[fit=(r6c0),inner sep=0pt] (floor6) {};
+\draw[road arrow] (r5c0.south) -- (r6c0.north);
+\coordinate (r7c0x) at (-3.91,0);
+\node[road return,anchor=north,text width=7.05cm] (r7c0) at ([yshift=-12pt]floor6.south -| r7c0x) {{\bfseries Appendix H}\\[-.6pt]$\gamma=0$: common Killing field.};
+\coordinate (r7c1x) at (3.91,0);
+\node[road return,anchor=north,text width=7.05cm] (r7c1) at ([yshift=-12pt]floor6.south -| r7c1x) {{\bfseries Appendix I}\\[-.6pt]$\gamma\ne0$: common proper homothety.};
+\node[fit=(r7c0)(r7c1),inner sep=0pt] (floor7) {};
+\draw[road arrow] (r7c0.north |- r6c0.south) -- (r7c0.north);
+\draw[road arrow] (r7c1.north |- r6c0.south) -- (r7c1.north);
+\end{tikzpicture}

@@ -1,0 +1,190 @@
+Appendix J stage 41 verification record
+
+Lean 4.19.0 (commit 6caaee842e94)
+mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b
+Stage 40 base archive, SHA-256
+5c8467c22585482984d7551d50c721b978bcbc60a0c48aefed85cc6f922b6a32
+
+Scope
+J.6.5, p. 199, the positive collision and the exceptional values of Table 26.
+Verified the cached source and object hashes for 857 pairs.
+Compiled 87 new standalone modules individually with Lean in dependency order.
+Checked tests/Flash.lean and applied AuditTools to the entire new ledger.
+All large arithmetic comparisons used decide +kernel. For the extra replay,
+imported the FlashBase and FlashTest modules with their dependencies, then
+reconstructed all new modules outside that environment. The optional full
+tests/ReplayFlash.lean replay and the combined project builds were not run.
+See checks-stage-40.txt and earlier records for prior evidence.
+
+Counts
+New standalone declarations 1324, including 304 theorems
+New Lean lines 5321 (5191 mathematics and 130 support)
+Standalone 8653 mapped declarations, including 4950 theorems
+Integration 297 mapped declarations, including 246 theorems
+Appendix J total 8950 mapped declarations, 5196 theorems, 111675 Lean lines
+Both projects 18380 mapped declarations, 13389 theorems, 317995 Lean lines
+
+Scope of the result
+The first combination is realized on the ambient reduction at every
+positive simple collision and both roots. It forces x*t = 0. All five
+multiplied rows are complete. Direct rows 3 and 156 still need the full
+cubic and the fourth-order readings on the two axes. Fourteen further
+direct comparisons remain. The axis combination, conditional local bound,
+final assembly, and independent regularity input are distinguished in
+STAGE.md and the progress guide.
+
+Lean examples and axiom reports
+'Ericksen.AppendixJ.Collision.equation_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Collision.ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Collision.shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Collision.quadratic298' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Collision.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Collision.mixed_ambient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Collision.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Collision.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Collision.all_multiplied' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Collision.remaining_indices' depends on axioms: [propext]
+'Ericksen.AppendixJ.Collision.collision_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Targeted ledger, filtered by the prefix Ericksen.AppendixJ.Collision.
+Audited 1324 distinct declarations, including 304 theorems. Transitive axiom union: [propext,
+ Quot.sound,
+ Classical.choice].
+
+lean -s 131072 --run tests/ReplayFlash.lean -- --after-arithmetic
+Kernel replay passed for 242 mapped declarations in 37 modules.
+
+Python comparison against the complete checkout
+python3 tests/check_axial.py
+seed length 52
+seed length 52
+Seven independent pivots, eight corrections, and thirteen zero first variations checked.
+seed length 52
+seed length 52
+graph [3, 10, 12, 5, 14, 8, 16]
+Checked 21 coframe rows, 151 quadratic and 482 cubic coefficients.
+Checked all 21 plane restrictions and 32 fourth-order axis readings.
+Mixed combination verified with 6 multipliers.
+Axes combination verified with 43 multipliers.
+Both combinations agree with the E3 coframe data in characteristic zero.
+
+Registered external replay
+python3 verification/run.py --only cylinder-collision-E3
+cylinder-collision-E3: passed (73.936 s)
+cylinder-collision-E3 output identical to Stage 40
+
+Publication checks
+python3 verification/render_tables.py --check
+python3 paper/check.py
+Italic statement openings verified at 55 distinct theorem, lemma, proposition and corollary destinations.
+221 pages, 15 guides, 397 labels, 928 internal links, 9430 main declarations, 8653 Appendix J declarations and 297 integration declarations verified.
+python3 verification/check_release.py
+Verified 34 contracts, 32 input groups, all stage logs and 2572 Lean source hashes.
+python3 lean/scripts/check_sources.py
+2571 production modules plus the umbrella; 913 removed module paths absent; 9430 unique mapped declarations; graph closed and acyclic.
+Progress guide 136 pages 136 bookmarks 643 internal links
+Changed pages within margins.
+Unresolved document paths: [] 0
+87 new math modules. Forbidden declarations: []
+8950 distinct declarations in the two maps.
+Ericksen_Alternate/paper/Universal_Deformations.pdf 221 133 976 928 ['204'] ['204'] 1
+Ericksen_Alternate/Appendix_J.pdf 28 8 61 33 [] [] 0
+
+New Lean mathematics sources, successful exits and SHA-256
+FlashAccurate  exit 0  bc8f455ec59c90e76909a70bfcc802292fbf0efaba9aca2505db40067b9e49ba
+FlashArithmetic  exit 0  ea39ccb27aaa38de0e719f22bc49b81437740fdbf3ce4949467ce583cf7a7561
+FlashAxes  exit 0  1fe7593f46042d311505bd8258f5034761c9b3ee92136e7a231111d701e693c9
+FlashBase0  exit 0  2d44be1b61bf5d36d73488cb9dbe69b80cb842941df146b4bd9f91378c666e6b
+FlashBase1  exit 0  c8dd9a37597dcab480d21c5341a4022a00d7873e60bb6369941356113691245e
+FlashBase2  exit 0  424430f7f432e8077c5f481369fbb4880e8d4e9ceb7bbe18226a08dcab8cda42
+FlashBase3  exit 0  28dc6528ef10f3fa5f8e2867b32efa1a8d67ccdb72a1b4f104fc0fcc1a4bb81b
+FlashBase4  exit 0  213b4b624e8fb219acf45b06175c7e713511be1693e81b94f3e72d6cc0bc28d6
+FlashBase5  exit 0  a04135b2f55d63db84acac30d3ad5ba953f2246161a0ddb2cf3680e6183ce0a5
+FlashBase6  exit 0  c849a372766199d16436475d15b775c194f07fdbf43525ab50cc331a3c5aa459
+FlashChecks  exit 0  12d6f1f94b9b70ba686dd48dd0553caa18d975352040d05554b557a11d65db96
+FlashCircuit  exit 0  e694c8f6d0f1d8c438dfbe28d85d9fab68bfe1238651cb3117f8ecb714130a71
+FlashCoefficients0  exit 0  ecb21628a219d7eb3dd3452959f70da8f0d54eb5deba5fbe827a3b5ac542c9c8
+FlashCoefficients1  exit 0  2fde09b8b60fd263d48e910324635de7092418ac4d36f888747ec00a6736f951
+FlashCoefficients2  exit 0  09ed96454630680a4eb319af49356835f8e5cc29046dd6036d67ba58aa3d4abb
+FlashCoefficients3  exit 0  08f65c0babeb7c2a7b594a8d0754e02936139934ac5f6f0f8bd6b850cf1f3ca7
+FlashCoefficients4  exit 0  b94071cd55169d3d63d88b7d32f523b7bb80ce3adb84e84c87aeb93bada081c5
+FlashCoefficients5  exit 0  7c91ae55a68a829a67247eb1b058cccd23d37bb2eaabba9df51d3f65e5513a30
+FlashCoefficients6  exit 0  ffc4e081b5660eb7654b5a761fa518076d4a466349bd27e7808ef0c3ff12bd3e
+FlashCoefficients7  exit 0  bbbd9fa9b482b28f30f02ada374aa41a0ba0e71207a3321f0e5a27277d83ccc0
+FlashCoefficients8  exit 0  a4cf0aa5d1488b9f93fe3e9a3d2de71e634abe67e9758ff6afe92289a382e01c
+FlashComplete  exit 0  de4b05fb289df796da933f977529e686e20986f729903805abb493f0c13db874
+FlashCoordinates  exit 0  95b9d5991e8426687e84396438ab69cc2dc272be502e3e8f59138d262c5f9902
+FlashCorrections  exit 0  2f4a60797014b0e357e89399b00996d20f9fd345d42ff7f8d8b5854d860a23ba
+FlashCuts  exit 0  df7eb6c1aa320c42e934bd317aa4f0fbe14844bcf9dbfc91ec1167df59a1cef7
+FlashEquations  exit 0  5099ba527bdd54916e3e5f018375899a6d8faf808f09f06a00463a1cc77edd65
+FlashFast  exit 0  2488ee7caa09023b1edc87395394a1d4fef01e7dbb6c6fda3d707fb7a3e1d4c3
+FlashFinish  exit 0  197ed0161343fdeb26f71d36f581b13c3a64b85bac0de0636b4f854cbe19e2bb
+FlashFlow  exit 0  5c3ad0618acda572f389ce93b8bfde0eab3ce088643cfca96fd633f57e2e47da
+FlashForms113  exit 0  54836104a75ea39de337e2fc9198f6a7be7a4c09486523093e9626575e9edda8
+FlashFrame  exit 0  3c3935d73f7c38794f50b8058cc33b18913b47d012255ad49bf2b5089c83136c
+FlashGather  exit 0  42dd6fc0246232169b183a2a761300191217b32a1eddebb258f4ec552328fde7
+FlashIdentity  exit 0  18d756fb3d488311b363eb7dbcb35175658f5e5e98f73760982f2648caf973ac
+FlashInputs  exit 0  b9a66d671d8e2ac506ece5ad451ad85bddd33ca8bf6b51d500056f528e02126f
+FlashJoin113  exit 0  8257669012204047d62cb74042182ed5e2dfabd6faf797e9043fb88165acdb49
+FlashLaunch  exit 0  a84f4aae9d59692e31ca5c46d901c21a08d7ff8bbbdef2aa585b5d385165c655
+FlashMixed  exit 0  e1c93f0ebc4352fe4b7130eef3169b18fae0a10fa4f1bd291b579ffa779e561d
+FlashPairs0  exit 0  b9a8b909644388cd2f8f25b268d49b2d02962c8dc0b8eaf70a362f2b1e4886d8
+FlashPairs1  exit 0  e203e0d7bf0815f67fdbea7e022384e0731ca2feb988c611c94fc2048f8bcde6
+FlashPairs2  exit 0  f1306584eb58b4833e6e048448464da3027c08469f2054b3859f278c403e386c
+FlashPaths  exit 0  73120740aac166e433c517289b011c1fa8ab66ee85b12a15aea6a028bd41a68c
+FlashProbe113  exit 0  845513accb6c004a363d3981b119ae792d01cd9472acb2ba40cfa2bb597302e9
+FlashRead01  exit 0  9aaba86ff9657bc2d808e5f55bc10b001df711481e85a0368d5efd3e96b3775a
+FlashRead02  exit 0  5c50728699a3549ea486e5fb4f962ad1f222d751850ca13f3b3a170e4a63c9ca
+FlashRead12  exit 0  241a1f4db09f0b5656e39eea128aeb3d09baa3150aabd79b112fc50f9b6233c1
+FlashReconstruct  exit 0  205d6ab99c71d59927643eaa8a5106ebb3ceae45b70ac49bfb1e2a7d63c3fb45
+FlashResidual  exit 0  9e7af5ea19bdcbb75d3e7cd842e4343eb916b4573924e93e88c3787ea77ae8e2
+FlashResiduals  exit 0  4a754faaec0cd54b7427b288f3fdbded07f7ab0846112a8bf768399edf974b7e
+FlashRestore  exit 0  fea1c9038f08d37a1e7f93361716c2a579483a005b3023882f9c4b77541badfa
+FlashRestricted  exit 0  9bf628e227bef848ecb3cf659bb10eec137b642337fea8dfd8d216eca1b0c558
+FlashSampling  exit 0  00cd9a189d56205ed159a24594a5932934ad4412db2e561185d377963381118b
+FlashScalars  exit 0  968418ea86307b36bc9ddeeb9c272f8b964469024380626cda13ef1cb0aeafbb
+FlashSetup  exit 0  74dc5ef9ef6fd8a1a219c8f96ca37fcc9ea55668eab844ec0bbce7e5b3fdad4b
+FlashSymbol  exit 0  eccca679e648e0f159fc482fad1b1edbdb9f2ff6fc07ef3124f182dafe898ba6
+FlashSyntax  exit 0  f9695599980ad2664c607c4648e9e486092a076826825981a1be03c3614547ff
+FlashSystem  exit 0  a03ddd45a144a0e013f7bae2e179559d2c7601d9314be44c0749680cbb0e1d9c
+FlashTables  exit 0  fa936b5fd15b4df62f9a4588b892ce1614da724a159aa4f907df486d278590cc
+FlashTerminal  exit 0  30a8c8c6ec78a3854cec0cae4204bdb71a87cfe55c71bee10feec0570dd37af7
+FlashTest113Band01  exit 0  ec679a72db0ab16271b62e33024bb397e4b4c14a3a9c25442ef19d56bc9322d0
+FlashTest113Band02  exit 0  26ca061db89f092dd5d79699cca91e7bf7ab4ca89364edf59a3d91ac5016000b
+FlashTest113Band12  exit 0  b9899e1ba9d429647de871447c97995962a6415a09032259ad05cb95eb0b8567
+FlashTest113_0  exit 0  3b4eb01a9d29bd092921ec30a54adbe1a238b4726a5a250c6c26bcd1c4fcd3e6
+FlashTest113_2  exit 0  9a6fba701da88313b14461eb25aa7d6c1ada4a4d9904edb5dfe899a58a4de5aa
+FlashTest156_0  exit 0  59f311564659a8e53e77d9f1e86f16b10c930c1165ea7caff91f4dde2d166d96
+FlashTest156_1  exit 0  8c27782103fa970b64a40f77f178c4e00a0780b8880b65389a045073e4ef6a96
+FlashTest156_2  exit 0  2b157d6a2ff8d02b3af96f69371e87f6d0bc565983365fe8414b339c73800d87
+FlashTest298_0  exit 0  2c3f110ea4c79a23b83d1e0ca5f32beff807b1e586fb1e5c53947923a642fbed
+FlashTest298_2  exit 0  fd8cee268a57b0931b7acdc7ba6b3c1f7e2901b51f383b4694c003f0134293d1
+FlashTest32_0  exit 0  07b7971abb1728b804be201c1ebc3db5f2d11abf9a659124b533bd8435f11cdc
+FlashTest32_1  exit 0  331873cd4fa0314ed223ccaed4e29630a2806cbae71ee5a5e4159d5b1d5c3056
+FlashTest32_2  exit 0  783276aba9f6893740498517dfbe914e9c3350292bc2debcc085a018455bf2ec
+FlashTest3_0  exit 0  cfbb107af80dc7b9edd886169abc46a4d705e7f7abd26c602ab2268f4d9d0e3c
+FlashTest3_1  exit 0  87c02fe18661b84c931a204fd8869bedd4e0f9ba8d247b6fc2c6b1d8d9fff8c7
+FlashTest3_2  exit 0  037961d789a8490002fff77b936a7158aa72a6f9326a1a621baef3ec89064cc4
+FlashTest53_0  exit 0  25cb39e66a5b25ee177cb9576bbb6db2b62d603bb6c2f81a15ddcb5897ac329a
+FlashTest53_1  exit 0  7abd6a47c74a827ffec83608a1bff7471fec7ea3c319f9b71d27d9792e3a5afc
+FlashTest53_2  exit 0  0d4674a73bc167b0cea92af6bf989e3a8ec8b4a53406daf16faf7dad73d7096f
+FlashTest80_0  exit 0  f1fafc9274651c13def7c81dd9f4905dd2894a721caafd477f427a7c79963269
+FlashTest80_1  exit 0  fdce18efc32adae7f7f2777a1b31e620061381e8e416bcfc07d9b25b653614b7
+FlashTest80_2  exit 0  3088dd0ee42258205b07ca138544dd9286ec0cde4a6ed724a4e02ce5c94275d4
+FlashTestPart01  exit 0  f2d7a1c120ab10317fc584af5dc9e164a1a264727f0fa23f94368aeacb13a6fb
+FlashTestPart02  exit 0  6f75784d0f2fe8cacc19019106386e6dca46dbe4bc27faa7d50a6037be573e4e
+FlashTestPart12  exit 0  40e78dbb772cad31db3fc7b4a49b4c536a3fb5e3e35a05d93cccd16b8b1b7dd1
+FlashTree113  exit 0  57406ac4045b33a37b0cca891b7e463795c0c0bab874ce47b86adc11d462d06b
+FlashTree53  exit 0  5954bf75fcb40586214659576af287fe132987582943199b001cc3cabb224eee
+FlashVelocity  exit 0  96c4f21f9a037c5f82c1a2b29e2ad721e807d3ba1fe6592d34126653ae2f878f
+FlashWeight  exit 0  d268d3a5d2f2d3a098198df942e6e4b7323b5ec5cf104190ae2c38294ba3f6dc
+
+Supporting files, SHA-256
+05a0dc9f920f45f8789069208a4b4827f5dc3fc30f45ab568f074b34a2c97222  AppendixJ.lean
+eed2df2e7a59e28c2547a2cdc7c6fddfa7b94f0cac0a760c9fd8b64a8005e9df  check.sh
+8226d2644caedc950c10e2838cf6347f809f0e19f80b8dc7a8c21920deb3543f  tests/Flash.lean
+472cf1cb651157342ecd9c16c6b673d5093bd35364eb07b026f7b092e6584c4a  tests/ReplayFlash.lean
+1962023c9b36869e9237243bc18d1f8f8610bf0107263f95cbd5fa4b6ffbae28  tests/check_axial.py
+ec35f6a5c8fab350e67415e70fddef828116808fdc18aa8ba5d9f92d82b4fed7  paper-map.tsv
+46e8a09f1fa4c70f0fdda30d642052a683ea49a11a9ff776facba8a9d4962e66  integration/paper-map.tsv
+d727572fae6670de58bf666c819af39acab3653831253894a1c2d9d366645586  evidence/growth.tsv

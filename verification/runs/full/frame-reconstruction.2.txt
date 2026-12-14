@@ -1,0 +1,2 @@
+All three harmonic sectional identities. Twist-square coefficient determinant 16
+Cylinder is an invariant line over C, with all three sectional defects zero.

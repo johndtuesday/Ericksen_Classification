@@ -1,0 +1,7 @@
+verified exact_conic.log
+verified rulergcd.log
+verified seven.log
+verified line_101_4_7.log
+verified line_101_7_4.log
+verified line_101_15_29.log
+All characteristic-zero and complete projective-line certificates passed.

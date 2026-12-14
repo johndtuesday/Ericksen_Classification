@@ -1,0 +1,3 @@
+PASS general paired Codazzi => d_x(B² V)=0 and d_y(A² U)=0
+PASS general paired mixed normal evolution => two shear transport equations
+PASS spectral elliptic forcing signs

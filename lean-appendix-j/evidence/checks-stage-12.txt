@@ -1,0 +1,207 @@
+Appendix J stage 12 verification record
+
+Lean 4.19.0 (commit 6caaee842e94)
+mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b
+
+A fresh checkout of the standalone sources was built with bash check.sh.
+Lake's --packages option pointed at local copies of the manifest revisions.
+Dependency build products were cached. All 134 mathematical modules, the
+umbrella, and the audit tool were built. No project source was patched.
+The audit starts from all 720 standalone roots in paper-map.tsv.
+The free-mixing regression, four constant-state and generator examples,
+three stationary regressions, three moving-curve examples, six scale and flag
+examples, and 74 generated layout examples passed.
+The examples check indices, signs, and powers. The polynomial identities
+and the pairwise elimination result remain explicit hypotheses.
+
+The 115 new theorems include component_meets_cylinder, a conditional
+incidence theorem for a prime component of transcendence degree greater
+than three. A single closed-point coframe supplies the moving equations.
+Lean obtains the scale lift, local frames, curve degrees, and horizontal
+residue rules. The chart construction, actual coframe and minor tests,
+top trace, intersection inputs, and scalar curve laws must still be
+supplied for the paper ideal. The dimension bound J.S1 remains open.
+
+Separate negative controls in a temporary test directory
+Bad.lean:4:0: error: Unapproved axiom rogue
+Bad.lean:4:0: error: Missing declaration absent
+WrongSign.lean:71:52: error: tactic 'decide' proved that the proposition
+  endpointGap.slots.first.sign = -1
+is false
+
+The integration and original classification sources were unchanged and
+were not rebuilt. Their last checks are recorded in checks-stage-7.txt.
+There are 66 integration and 8,193 main theorems. Stage 12 adds 1,952
+physical Lean lines. The Appendix J package totals 578 mapped theorems
+and 11,425 lines. Combined totals are 8,771 theorems and 217,745 lines.
+
+The release checker compared 34 stored contracts, 32 input groups, the
+stage logs, and 2,572 main Lean source hashes. The registered computations
+were not rerun. No new external certificate was introduced.
+
+Manuscript checks
+Italic statement openings verified at 55 distinct theorem, lemma, proposition and corollary destinations.
+221 pages, 15 guides, 397 labels, 905 internal links, 9430 main declarations, 720 Appendix J declarations and 89 integration declarations verified.
+
+Standalone build transcript (local dependency paths omitted)
++ set -euo pipefail
+++ dirname check.sh
++ cd .
++ lake build AppendixJ AuditTools
+✔ [2794/2805] Built AppendixJ.CylinderLine
+✔ [2795/2805] Built AppendixJ.ScaleChart
+✔ [2796/2808] Built AppendixJ.OrdinaryAngle
+✔ [2798/2811] Built AppendixJ.MovingCenter
+✔ [2802/2811] Built AppendixJ.RelativeSection
+✔ [2804/2811] Built AppendixJ.MinimalFamily
+✔ [2805/2873] Built AppendixJ.ExceptionalCharts
+✔ [2854/2881] Built AppendixJ.FixedSpectrum
+✔ [2855/2881] Built AppendixJ.HeisenbergTangent
+✔ [3052/3091] Built AppendixJ.HeisenbergCenters
+✔ [3055/3091] Built AppendixJ.CertifiedNormals
+✔ [3056/3091] Built AppendixJ.ImplicitGraph
+✔ [3057/3095] Built AppendixJ.CoordinateFlag
+✔ [3058/3097] Built AppendixJ.LocalHeight
+✔ [3061/3097] Built AppendixJ.JacobianDimension
+✔ [3062/3097] Built AppendixJ.HeisenbergFlat
+✔ [3063/3097] Built AppendixJ.OrdinaryCovers
+✔ [3065/3097] Built AppendixJ.RelativeContact
+✔ [3067/3098] Built AppendixJ.MinorTransport
+✔ [3069/3099] Built AppendixJ.NormalFiltration
+✔ [3071/3104] Built AppendixJ.NormalGoingDown
+✔ [3072/3200] Built AppendixJ.TwoCutDimension
+✔ [3075/3200] Built AppendixJ.AmbientContact
+✔ [3077/3202] Built AppendixJ.HomogeneousRows
+✔ [3078/3202] Built AppendixJ.DeterminantalIdeal
+✔ [3079/3202] Built AppendixJ.ClosedPointDimension
+✔ [3083/3202] Built AppendixJ.JacobianAtPoint
+✔ [3084/3202] Built AppendixJ.AlgebraicContact
+✔ [3085/3202] Built AppendixJ.ZeroLayer
+✔ [3086/3202] Built AppendixJ.RankLossDomains
+✔ [3088/3202] Built AppendixJ.CylinderParameters
+✔ [3090/3202] Built AuditTools
+✔ [3092/3202] Built AppendixJ.ConstantBracket
+✔ [3093/3202] Built AppendixJ.WeightSeparation
+✔ [3094/3202] Built AppendixJ.MinorRank
+✔ [3095/3202] Built AppendixJ.HeisenbergMinors
+✔ [3096/3202] Built AppendixJ.PointCoordinates
+✔ [3097/3202] Built AppendixJ.GoodReduction
+✔ [3101/3202] Built AppendixJ.GeneratorRows
+✔ [3102/3202] Built AppendixJ.CylinderRestriction
+✔ [3103/3202] Built AppendixJ.CylinderDensity
+✔ [3106/3202] Built AppendixJ.ConstantTraces
+✔ [3107/3202] Built AppendixJ.HeisenbergSigns
+✔ [3108/3202] Built AppendixJ.OrdinaryLocalRing
+✔ [3110/3202] Built AppendixJ.ConstantMinors
+✔ [3111/3202] Built AppendixJ.FrameMinorIdeal
+✔ [3112/3202] Built AppendixJ.SectionLayouts
+✔ [3113/3202] Built AppendixJ.AxisLifts
+✔ [3114/3202] Built AppendixJ.JetRemainder
+✔ [3115/3202] Built AppendixJ.PointRestriction
+✔ [3116/3202] Built AppendixJ.ConstantNormalization
+✔ [3117/3202] Built AppendixJ.MovingSkew
+✔ [3118/3202] Built AppendixJ.GeneratorLifts
+✔ [3119/3202] Built AppendixJ.SectionRows
+✔ [3120/3202] Built AppendixJ.MovingSpectrum
+✔ [3121/3202] Built AppendixJ.SectionDimension
+✔ [3122/3202] Built AppendixJ.CollisionQuartics
+✔ [3123/3202] Built AppendixJ.MovingInverse
+✔ [3124/3202] Built AppendixJ.CurveOrders
+✔ [3125/3202] Built AppendixJ.CurveDegree
+✔ [3126/3202] Built AppendixJ.SectionComponent
+✔ [3127/3202] Built AppendixJ.CurveRegular
+✔ [3128/3202] Built AppendixJ.EndpointCover
+✔ [3129/3202] Built AppendixJ.CurveCenter
+✔ [3130/3202] Built AppendixJ.CurveFrame
+✔ [3131/3202] Built AppendixJ.CurveTranslation
+✔ [3132/3202] Built AppendixJ.CollisionDimension
+✔ [3133/3202] Built AppendixJ.CurvePivot
+✔ [3134/3202] Built AppendixJ.CurveObstruction
+✔ [3135/3202] Built AppendixJ.CurveCurvature
+✔ [3136/3202] Built AppendixJ.ConstantCoframe
+✔ [3137/3202] Built AppendixJ.CurveCharts
+✔ [3138/3202] Built AppendixJ.CollisionPoles
+✔ [3139/3202] Built AppendixJ.CurveJacobi
+✔ [3140/3202] Built AppendixJ.CurveForms
+✔ [3141/3202] Built AppendixJ.ConstantClassification
+✔ [3142/3202] Built AppendixJ.CurveLocal
+✔ [3143/3202] Built AppendixJ.ConstantPressure
+✔ [3144/3202] Built AppendixJ.SpatialZero
+✔ [3145/3202] Built AppendixJ.CurveConnection
+✔ [3146/3202] Built AppendixJ.FiniteMixing
+✔ [3147/3202] Built AppendixJ.CurveResidues
+✔ [3148/3202] Built AppendixJ.CurveKoszul
+✔ [3149/3202] Built AppendixJ.SpatialGenerators
+✔ [3150/3202] Built AppendixJ.CurveRate
+✔ [3151/3202] Built AppendixJ.CurveTensor
+✔ [3152/3202] Built AppendixJ.StationaryDerivations
+✔ [3153/3202] Built AppendixJ.MovingFibers
+✔ [3154/3202] Built AppendixJ.CurveFlat
+✔ [3155/3202] Built AppendixJ.CurvePressure
+✔ [3156/3202] Built AppendixJ.CurveExclusion
+✔ [3157/3202] Built AppendixJ.StationaryFrame
+✔ [3158/3202] Built AppendixJ.StationaryCurvature
+✔ [3159/3202] Built AppendixJ.RayEquations
+✔ [3160/3202] Built AppendixJ.RayLines
+✔ [3161/3202] Built AppendixJ.RayPlane
+✔ [3162/3202] Built AppendixJ.RayCoordinate
+✔ [3163/3202] Built AppendixJ.RayHalfTrace
+✔ [3164/3202] Built AppendixJ.RayLineShape
+✔ [3165/3202] Built AppendixJ.RayReduction
+✔ [3166/3202] Built AppendixJ.RayCharacters
+✔ [3167/3202] Built AppendixJ.RayPair
+✔ [3168/3202] Built AppendixJ.RayClassification
+✔ [3169/3202] Built AppendixJ.RayReadings
+✔ [3170/3202] Built AppendixJ.RayCylinder
+✔ [3171/3202] Built AppendixJ.MovingDimension
+✔ [3172/3202] Built AppendixJ.ScalePivot
+✔ [3173/3202] Built AppendixJ.ScaleConnection
+✔ [3174/3202] Built AppendixJ.ScaleChern
+✔ [3175/3202] Built AppendixJ.FlagCoordinates
+✔ [3176/3202] Built AppendixJ.ScaleProjection
+✔ [3177/3202] Built AppendixJ.FlagExact
+✔ [3178/3202] Built AppendixJ.ScaleRank
+✔ [3179/3202] Built AppendixJ.ScaleTrace
+✔ [3180/3202] Built AppendixJ.ScaleTransfer
+✔ [3181/3202] Built AppendixJ.FlagPivot
+✔ [3182/3202] Built AppendixJ.FlagDescent
+✔ [3183/3202] Built AppendixJ.FlagDeterminant
+✔ [3184/3202] Built AppendixJ.FlagDivisor
+✔ [3185/3202] Built AppendixJ.FlagChern
+✔ [3186/3202] Built AppendixJ.FlagDegree
+✔ [3187/3202] Built AppendixJ.FlagDimension
+✔ [3188/3202] Built AppendixJ.FlagDifferential
+✔ [3189/3202] Built AppendixJ.FlagResidue
+✔ [3190/3202] Built AppendixJ.FlagConstants
+✔ [3191/3202] Built AppendixJ.FlagObstruction
+✔ [3192/3202] Built AppendixJ.ScaleIncidence
+✔ [3193/3202] Built AppendixJ.ScaleSpecialization
+✔ [3194/3202] Built AppendixJ.ScaleImmersion
+✔ [3195/3202] Built AppendixJ.ScalePolynomial
+✔ [3196/3202] Built AppendixJ.ScaleBracket
+✔ [3197/3202] Built AppendixJ.ScaleCoframe
+✔ [3198/3202] Built AppendixJ.ScaleComponent
+✔ [3199/3202] Built AppendixJ.RaySubstitution
+✔ [3200/3202] Built AppendixJ.RayConverse
+✔ [3201/3202] Built AppendixJ
+Build completed successfully.
++ lake env lean tests/Audit.lean
+Audited 720 distinct declarations, including 512 theorems. Transitive axiom union: [propext,
+ Quot.sound,
+ Classical.choice].
++ lake env lean tests/FreeMixing.lean
++ lake env lean tests/ConstantStates.lean
++ lake env lean tests/StationaryRays.lean
++ lake env lean tests/MovingCurve.lean
++ lake env lean tests/ScaleGeometry.lean
++ python3 tests/section_layouts.py
++ lake env lean --stdin
++ python3 size.py
+core_theorems	512
+integration_theorems	66
+core_declarations	720
+integration_declarations	89
+core_lines	9874
+integration_lines	1305
+support_lines	246
+total_lines	11425

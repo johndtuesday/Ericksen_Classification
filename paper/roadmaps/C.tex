@@ -1,0 +1,35 @@
+\begin{tikzpicture}[x=1cm,y=1cm]
+\coordinate (r0c0x) at (0,0);
+\node[road box,anchor=north,text width=14.9cm] (r0c0) at (0,0) {{\bfseries Constant invariants with a repeated stretch}\\[-.6pt]Multiplicity is settled before choosing individual principal directions.};
+\node[fit=(r0c0),inner sep=0pt] (floor0) {};
+\coordinate (r1c0x) at (-3.91,0);
+\node[road branch,anchor=north,text width=7.05cm] (r1c0) at ([yshift=-12pt]floor0.south -| r1c0x) {{\bfseries Triple root}\\[-.6pt]Incompressibility gives $\mathbf C=\mathbf I$.};
+\coordinate (r1c1x) at (3.91,0);
+\node[road branch,anchor=north,text width=7.05cm] (r1c1) at ([yshift=-12pt]floor0.south -| r1c1x) {{\bfseries Double root}\\[-.6pt]A simple director $\mathbf n$ leaves a distinguished repeated plane $\mathbf n^\perp$.};
+\node[fit=(r1c0)(r1c1),inner sep=0pt] (floor1) {};
+\draw[road arrow] (r1c0.north |- r0c0.south) -- (r1c0.north);
+\draw[road arrow] (r1c1.north |- r0c0.south) -- (r1c1.north);
+\coordinate (r2c0x) at (-3.91,0);
+\node[road branch,anchor=north,text width=7.05cm] (r2c0) at ([yshift=-12pt]floor1.south -| r2c0x) {{\bfseries Local isometry}\\[-.6pt]Every material line retains its length.};
+\coordinate (r2c1x) at (3.91,0);
+\node[road branch,anchor=north,text width=7.05cm] (r2c1) at ([yshift=-12pt]floor1.south -| r2c1x) {{\bfseries Surface normal to the simple director}\\[-.6pt]The plane $\mathbf n^\perp$ integrates, with $\operatorname{rank} S\le1$.};
+\node[fit=(r2c0)(r2c1),inner sep=0pt] (floor2) {};
+\draw[road arrow] (r1c0.south) -- (r2c0.north);
+\draw[road arrow] (r1c1.south) -- (r2c1.north);
+\coordinate (r3c0x) at (0,0);
+\node[road box,anchor=north,text width=14.9cm] (r3c0) at ([yshift=-12pt]floor2.south -| r3c0x) {{\bfseries Spacing and rulings on the double-root branch}\\[-.6pt]For leaf metric $g_u$, lapse $L$, and shape operator $S$: $\operatorname{Hess}_{g_u}L=0$, $\partial_u S=-LS^2$.};
+\node[fit=(r3c0),inner sep=0pt] (floor3) {};
+\draw[road arrow] (r2c1.south) -- (r2c1.south |- r3c0.north);
+\coordinate (r4c0x) at (-3.91,0);
+\node[road branch,anchor=north,text width=7.05cm] (r4c0) at ([yshift=-12pt]floor3.south -| r4c0x) {{\bfseries Planar leaves}\\[-.6pt]The spacing equations admit a parallel direction.};
+\coordinate (r4c1x) at (3.91,0);
+\node[road branch,anchor=north,text width=7.05cm] (r4c1) at ([yshift=-12pt]floor3.south -| r4c1x) {{\bfseries Rank-one leaves}\\[-.6pt]Straight rulings are parallel or radial; the spherical test excludes radial rulings.};
+\node[fit=(r4c0)(r4c1),inner sep=0pt] (floor4) {};
+\draw[road arrow] (r4c0.north |- r3c0.south) -- (r4c0.north);
+\draw[road arrow] (r4c1.north |- r3c0.south) -- (r4c1.north);
+\coordinate (r5c0x) at (0,0);
+\node[road return,anchor=north,text width=14.9cm] (r5c0) at ([yshift=-12pt]floor4.south -| r5c0x) {{\bfseries Fixed-axis reduction}\\[-.6pt]At a double root the parallel principal direction lies in the repeated plane.};
+\node[fit=(r5c0),inner sep=0pt] (floor5) {};
+\draw[road arrow] (r4c0.south) -- (r4c0.south |- r5c0.north);
+\draw[road arrow] (r4c1.south) -- (r4c1.south |- r5c0.north);
+\end{tikzpicture}

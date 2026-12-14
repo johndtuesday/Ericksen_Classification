@@ -1,0 +1,64 @@
+\documentclass[border=3pt]{standalone}
+\input{common.tex}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\path[use as bounding box] (0,0) rectangle(15.6,6.53);
+\panel{.04}{6.29}{(a) The compatibility cone and relative readings}
+% cone coordinate aperture center (4.8,4.42); apex (4.8,.65)
+\coordinate (O) at (4.70,.55);
+\path[fill=slate!11] (O)--(1.02,4.77) arc[start angle=180,end angle=360,x radius=3.68,y radius=.83]--cycle;
+\path[fill=slate!7] (O)--(1.02,4.77) arc[start angle=180,end angle=0,x radius=3.68,y radius=.83]--cycle;
+\draw[slate,line width=.8pt] (O)--(1.02,4.77) (O)--(8.38,4.77);
+\draw[slate,line width=.65pt,dashed] (1.02,4.77) arc[start angle=180,end angle=0,x radius=3.68,y radius=.83];
+\draw[slate,line width=.8pt] (1.02,4.77) arc[start angle=180,end angle=360,x radius=3.68,y radius=.83];
+% section, slightly flattened; centers y=3.22. factor .633
+\fill[teal!8,fill opacity=.82] (4.70,3.22) ellipse(2.33 and .525);
+\draw[teal!66,line width=.8pt] (4.70,3.22) ellipse(2.33 and .525);
+\node[lbl,anchor=west,text=teal,align=left] at (.08,3.57) {Quotient\\by scale};
+\draw[teal!70,line width=.55pt] (1.55,3.48)--(2.54,3.43);
+% Heisenberg points, projective states inside section; no evolution arrow
+\foreach \x/\y in {3.02/3.20,3.48/3.44,3.68/3.02,4.13/3.31}{
+ \draw[purple!65,densely dashed,line width=.6pt] (O)--({4.70+1.54*(\x-4.70)},{.55+1.54*(\y-.55)});
+ \fill[white] (\x,\y) circle(2.9pt);\draw[purple,line width=1.25pt] (\x,\y) circle(2.9pt);
+}
+% hypothetical closed projected curve; lift one representative ray as faint dashed indication
+\draw[moving,dashed] (5.24,3.11) .. controls (5.50,3.30) and (6.13,3.35) .. (6.59,3.25) .. controls (6.98,3.11) and (6.49,2.91) .. (5.90,2.90) .. controls (5.39,2.91) and (5.06,2.98) .. (5.24,3.11);
+\draw[arr,blue,line width=1.2pt] (5.82,2.902) .. controls (6.15,2.89) and (6.54,2.97) .. (6.70,3.08);
+% stationary ray through interior of section
+\coordinate (C) at (4.86,3.57);
+\draw[cyl,line width=1.6pt] (O)--({4.70+1.58*(4.86-4.70)},{.55+1.58*(3.57-.55)});
+\draw[arr,gold,line width=1.5pt] (4.75,1.43)--(4.80,2.31);
+\draw[arr,gold,line width=1.5pt] (4.91,4.46)--(4.94,4.93);
+\fill[gold] (C) circle(3.3pt);
+\fill[ink] (O) circle(1.5pt) node[below,lbl] {$0$};
+% labels with leader lines
+\node[lbl,text=gold,anchor=west,align=left,fill=white] (sr) at (5.40,5.63) {Stationary ray\\Only scale changes};
+\draw[gold,line width=.7pt] (sr.west)--(4.96,5.21);
+\node[lbl,text=blue,align=left,anchor=west] (mc) at (6.31,2.02) {Hypothetical\\complete curve\\Center obstruction};
+\draw[blue,line width=.7pt] (mc.north west)--(6.69,3.07);
+\node[lbl,text=purple,align=left,anchor=west] (hp) at (.04,1.46) {Four Heisenberg points\\No spatial evolution};
+\draw[purple,line width=.65pt] (hp.north east)--(3.02,3.10);
+\node[lbl,anchor=west,text=muted] at (5.42,.78) {$V_d$ (schematic)};
+% split line
+\draw[slate!55,line width=.55pt] (9.32,.55)--(9.32,5.66);
+\panel{9.65}{6.29}{Why four Heisenberg states?}
+% Actual real slice of complex projective direction chart b=(iu,1,iv).
+\node[eq] at (12.48,5.71) {$b=(iu,1,iv),\qquad d=(\tfrac12,1,2)$};
+\begin{scope}[shift={(12.48,3.28)},x=1.46cm,y=1.46cm]
+\draw[muted,line width=.55pt,arr] (-1.62,0)--(1.77,0) node[right,lbl] {$u$};
+\draw[muted,line width=.55pt,arr] (0,-1.17)--(0,1.19) node[above,lbl] {$v$};
+\draw[teal,line width=1.2pt,fill=teal!6,fill opacity=.5] (0,0) circle(1);
+\draw[blue,line width=1.2pt,fill=blue!6,fill opacity=.45] (0,0) ellipse ({sqrt(2)} and {1/sqrt(2)});
+\pgfmathsetmacro{\ix}{sqrt(2/3)}\pgfmathsetmacro{\iy}{sqrt(1/3)}
+\foreach \sx in {-1,1}{\foreach \sy in {-1,1}{\fill[white] (\sx*\ix,\sy*\iy) circle(3pt); \draw[purple,line width=1.2pt] (\sx*\ix,\sy*\iy) circle(3pt);}}
+\node[lbl,text=teal,anchor=west] at (-1.88,1.12) {$g(b,b)=0$};
+\draw[teal,line width=.65pt] (-1.21,1.04)--(-.56,.82);
+\node[lbl,text=blue,anchor=west] at (.82,1.12) {$c(b,b)=0$};
+\draw[blue,line width=.65pt] (1.23,1.01)--(1.16,.41);
+\end{scope}
+\node[lbl,text=purple] at (12.48,1.30) {Four common null directions in $\mathbb P^2(\mathbb C)$};
+\node[eq] at (12.48,.82) {$u^2+v^2=1,\qquad \tfrac12u^2+2v^2=1$};
+\node[lbl,align=center] at (12.48,.40) {Heisenberg states: $\dim T_SV_d\leq3$};
+\node[sub,align=center] at (12.48,.06) {Tangent bound excludes them from $X$.};
+\end{tikzpicture}
+\end{document}

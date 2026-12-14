@@ -1,0 +1,2 @@
+Four adapted flatness formulas and the mixed-null determinant verified.
+All 171 raw Jacobi, curvature and pressure components vanish on each of the three cylinder families at symbolic stretches.

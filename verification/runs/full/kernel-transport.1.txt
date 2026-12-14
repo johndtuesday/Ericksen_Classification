@@ -1,0 +1,3 @@
+Exact incidence transport checked in all 51 channels.
+Affine origin augmented rank 0 kernel dimension 4
+Cylindrical control augmented rank 1 kernel dimension 3

@@ -1,0 +1,188 @@
+Appendix J stage 38 verification record
+
+Lean 4.19.0 (commit 6caaee842e94)
+mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b
+Stage 37 base archive, SHA-256
+42df51c301abd554058c3e30fecf42c829c32a7d5f1321969fcb04137e29c36e
+
+Scope
+J.7.4, p. 202, Table 27, and the additional h = 2 section.
+J.S5, p. 200, relative order on the moving graph.
+Standalone delta only. Built dependencies from the pinned sources and cache.
+Compiled 100 new modules individually with Lean in dependency order.
+Checked the 74 generated layout examples using SectionLayouts and
+CollisionQuartics as imports. Checked tests/Ends.lean, ran AuditTools on every new ledger entry, and
+replayed their proof terms against the earlier imports. The full standalone
+umbrella, integration, and main projects were not rebuilt in this pass.
+See checks-stage-37.txt and earlier records for their existing evidence.
+
+Counts
+New standalone declarations 439, including 253 theorems
+New Lean lines 5209 (5085 mathematics and 124 support)
+Standalone 6756 mapped declarations, including 4344 theorems
+Integration 297 mapped declarations, including 246 theorems
+Appendix J total 7053 mapped declarations, 4590 theorems, 94684 Lean lines
+Both projects 16483 mapped declarations, 12783 theorems, 301004 Lean lines
+
+Scope of the result
+All 32 powers hold for the tabulated quadratics with the stated gates.
+The constant and linear cancellations are proved for all 40 selected rows.
+The formal coframe comparison covers 25 rows. The 15 remaining identities
+are hypotheses in Ends.Remaining. The positive collision tests and the
+separate analytic regularity input are unchanged.
+
+Lean examples and axiom reports
+'Ericksen.AppendixJ.Ends.powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Ends.begins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Ends.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Ends.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Targeted ledger, filtered by the prefix Ericksen.AppendixJ.Ends.
+Audited 439 distinct declarations, including 253 theorems. Transitive axiom union: [propext,
+ Quot.sound,
+ Classical.choice].
+
+lean -s 131072 --run tests/ReplayEnds.lean
+Kernel replay passed for 439 mapped declarations in 100 modules.
+
+Python comparison against the complete checkout
+python3 tests/check_endpoints.py
+seed length 52
+Endpoint transcription passed for 40 rows, 369 coefficients, 32 powers and 413 multipliers.
+seed length 52
+All 40 corrected rows agree before the cuts, including nine moving corrections.
+
+Registered external replay
+python3 verification/run.py --only cylinder-endpoints-E4
+cylinder-endpoints-E4: passed (101.198 s)
+cylinder-endpoints-E4 2 output(s) identical
+1 jobs 2 outputs
+
+Publication checks
+python3 verification/render_tables.py --check
+python3 paper/check.py
+Italic statement openings verified at 55 distinct theorem, lemma, proposition and corollary destinations.
+221 pages, 15 guides, 397 labels, 928 internal links, 9430 main declarations, 6756 Appendix J declarations and 297 integration declarations verified.
+python3 verification/check_release.py
+Verified 34 contracts, 32 input groups, all stage logs and 2572 Lean source hashes.
+python3 lean/scripts/check_sources.py
+2571 production modules plus the umbrella; 913 removed module paths absent; 9430 unique mapped declarations; graph closed and acyclic.
+Progress guide 129 pages 129 bookmarks 585 internal links
+Changed pages within margins.
+Unresolved document paths: [] 0
+100 new math modules. Forbidden declarations: []
+7053 distinct declarations in the two maps.
+Ericksen_Alternate/paper/Universal_Deformations.pdf 221 133 976 928 ['204'] ['204'] 1
+Ericksen_Alternate/Appendix_J.pdf 28 8 61 33 [] [] 0
+
+New Lean mathematics sources, successful exits and SHA-256
+EndptAdjust  exit 0  b6b8bb3792099644e57d67c10a9dd43ea50b8684eec709b4735a842b5bbff7c2
+EndptCancel113  exit 0  b637b0d0655938a884702dabcc52ce68b4c9d23c91c62f75be562d842cea72d5
+EndptCancel178  exit 0  f8a50d8e3e1c31a649b75a48b627fce72aa3da4c4a9f5150260a7daff49d38dd
+EndptCancel179  exit 0  7bcaaa3be164d3ef160b454cb0f66e4eeae248a06b43f94b08241d48d6ef2de1
+EndptCancel190  exit 0  88226b1b9001187693d62beead1a090d0d762358b4d0280caacab9a114f2ff48
+EndptCancel192  exit 0  54d0848601dded858d6fbe3b3703300994cff2906dd1a05b4968850dbe9f8271
+EndptCancel212  exit 0  279926d255db2c8ed00fb0ae2d1d39c58b5af3baf2c393878bd98ee9a6cdb4c4
+EndptCancel44  exit 0  3b9cc1f0998b6bf9b4d2cab8927f067deddc07baa70025a24bfb817550fe4100
+EndptCancel51  exit 0  0d39071d9a5c1f02add8096f3ce4bff2ab0868f80c5e25998ddb3df11bbac943
+EndptCancel56  exit 0  c9ca896e99f792add8def940643fb4a8882d184f164480fea9911f1c9b35540e
+EndptCollect  exit 0  d2755e86bc6549d6d5a7d1e77a3c3536c6813589c81e93572e5e01c2edbdbfa6
+EndptComparison  exit 0  0ae4c486718f5a46db1dbd11b12d6e2146d5cdf54f36b8e68eb1be703843c9c9
+EndptCover  exit 0  779bead4c12ac9a0bf4573b8a3c47fb35a2a7834c4289552dd483bc1987b0526
+EndptDen  exit 0  bea1115927a91391b17a7e41ba02528c7a4482d26a8b0986971955e61cd77e4a
+EndptEntry  exit 0  bf8c8bdcb7e9c5bd9ea1fcd61372b896ec8a32d93e40063bba4ec49ea7c0c7dd
+EndptEval  exit 0  e9b9e10fa670d3ec81cdfcfff811034950726375ada9cbf24741bb46e140d83b
+EndptExpr  exit 0  12fd44aaac83e176b89bc6f9cd9ff34f3beec6e7496e05a06c4cf0cf8455463f
+EndptExtra  exit 0  01214f78daba413f66f0998cdfafd0ec1d103a90ab27b5a8287e88f7f5d542b0
+EndptFirst0  exit 0  74886cfb32157e8ee4fcc1cc1bd2609feeb395dd440590770ba686af0301d37e
+EndptFirst1  exit 0  3366b930f41346150ad23bda9a81135ac8d0705cf35cac3fdfadb910b65e3cae
+EndptFirst2  exit 0  7afc70d770e8993c22eaf49d59b27418a4a74c04f05101895f7f882164154393
+EndptFirst3  exit 0  5817b12fcb87796c05cd7a7533e177fdb94f77d36839424adc764a12b7517157
+EndptFirst4  exit 0  83d50c6756aa219072f0ff5fd6383170ffaf9d63dedcd0d65485a137e63b26d2
+EndptFirst5  exit 0  878e004816c0eeff82d649ffa87ef851f770f1b5eaf636eed2c29002b5167d71
+EndptFirst6  exit 0  fef2168931c31e1facdce1273cd38ef56747f25bbd61ab7b84524b16dca69bb6
+EndptFirst7  exit 0  b98c754611246c893a02b1a9e88062558e18df1979e1b35dc10e1a33987663e0
+EndptFlat  exit 0  81063d75ee005793ae406c971b26f2a440b7a0a0f0d6659544ecf5c041273ca5
+EndptGap0  exit 0  6a17ba5efd8bedac070df5707253a79197c0e2a766c38c9ac239db4542ddc9f1
+EndptGap1  exit 0  89ac3b25b2d6c2a5f5bc90a15ca0c465dc4ca82f32240e538b2e27b4e63ee638
+EndptGap2  exit 0  bec5b2b8bcfc1be0bb3aaf2a582e865e37af135fc1afa866cb7aa1db60f7b0eb
+EndptGap3  exit 0  681ad89999d348bfca3639da81cdc1d6d97088b8653665d8b5beab44234bf955
+EndptGap4  exit 0  e02ca97d3cf1d56c34707e1a34d4b357cbb7b08e9a1d99d621eba5a731a7cc17
+EndptGap5  exit 0  e0fa06e9d41ea0174effb76dd762f8f95602ce9f4ffeee71355bf399b87b6319
+EndptGap6  exit 0  aa494f5dda5303dd3de46d3f4d4faed0f1d0965593146b0d65321b9f90cc0294
+EndptGap7  exit 0  828c61c75f1fd44f961ccf1f5327bfc0d29501ba567ea754d4f389220fee7747
+EndptGates  exit 0  432649527dacc4ab865929fb51082467c00b00f14a637d1107929e4e21613ce0
+EndptGraph  exit 0  feceb195fd6b38578948768374bf7d3b0143f22b142c992cff822507565a2a01
+EndptInnerA2  exit 0  3280ebb5b3179ebe00adb57e4a84116e303c92e89d373c97479b25a2431ca181
+EndptInnerB0  exit 0  dd6c7a2121173c83257957c35b9f2d31e1c17f351c013b48c1f3caf51cb16cd0
+EndptInnerB1  exit 0  17c322a3ad612479f0a4f2eacf3f8e520f09820f43108dc7a4aefb4af4a0e139
+EndptInnerB2  exit 0  739114d27ddab5f2a8ae47433d97859c438212158efcff78380f660d8167f497
+EndptInnerC0  exit 0  3d65d185d2ef9b2f7f11ada87c82dd011dc4a8451fd46475820157da81dade08
+EndptInnerC1  exit 0  5ac1be5e0fdfe2cd251d5a152f609963621d4e32b8c55b34557298250217e354
+EndptInnerC2  exit 0  bed326882e76e0450e5c00e8c99884ca0c85898e6398428cbf41ca42c8a48b8e
+EndptLift  exit 0  f2600545baabbc6d8a5c2c131a98bea13775edf19d300874d1b952bc3b11522e
+EndptMatch1  exit 0  5602fcb5795de62bdfb72adcbfd84184467736f17a625713e5ef46d4c351a4cf
+EndptMatch10  exit 0  f964d211b4374adef8a2df40d51ebec4c16ee8f00a0f7e645807c2e662bcbad4
+EndptMatch109  exit 0  e192f34be2d27504f1c9b9c5fb38d4b0b748ccfbf12577375ee294012658c162
+EndptMatch111  exit 0  fc74d9e7c38ad7125ed2f6ba98ff7f0309276ad603fee6acbdd71f1ad382b725
+EndptMatch121  exit 0  65572a31906309d5b06b8bd61b1b3d3e3f1e147b2bfa5f5f99a94a55a80f5dde
+EndptMatch123  exit 0  eaf4adc37a8a672d866b284ab33dd039bac368a5f839bf7174e38e796e41f472
+EndptMatch13  exit 0  b60881de2973bfc139931c82d1b2f00760ad6d7d2de1b598416eb9afcf8cc803
+EndptMatch131  exit 0  b7af01a78da990d1b4ff824ca0775cd2f5ae65c0fc8f80a288e31b3b0c76d6d5
+EndptMatch143  exit 0  b557e6de69bddec31a0e506598ceb3ae94e792aacbfdac770d1194ab33781efd
+EndptMatch156  exit 0  520f6a12686dcefc9609742d4cd976bd110e7aa07ef930d173502aacffeef31b
+EndptMatch165  exit 0  b47b8a0d264c431a8fd30531559ca54651edd64e4fb14de294d358775b983db8
+EndptMatch17  exit 0  520254d6b0d7d2f695f07ec524f9a9104d58dfd0653f312390e3f558f1dc6127
+EndptMatch177  exit 0  1f8c38a5b75c52d160538a2ed4a0748770c0fd8ceb8d0feb387d0171f605bed3
+EndptMatch181  exit 0  9e5a07419a4806810c25c3424fc945a82002dade99d4bdda6da1c65375175ab6
+EndptMatch21  exit 0  dbc49cb80d52aa700258dad8e0f2bf9cbc700c5699d9a508c5e3bbb62c52e3be
+EndptMatch3  exit 0  0276b845b6ceda0abc1520aca253dbc33921239560df79624b6884beceb42a2d
+EndptMatch32  exit 0  e1d60585d1c2bbf4cb82672116dbe97202fbdf1eb3ad0c5de940d91142a1d833
+EndptMatch35  exit 0  d3a80b2a7d11f659d67e704f6f910c9b3350a9acd57819482f7bf222ec6c6c95
+EndptMatch39  exit 0  581548d3dd9c8b9b9b1958b11497b1bc220c6180c2af20816b0701f0c410ffe9
+EndptMatch41  exit 0  f6f27f0e19d27bf2f49600697536a08362d424d9ebafbc071511a23b1b270993
+EndptMatch5  exit 0  390538d8e58514ac9e3f681482e8028d996aa6fa15fbee7410ae8a7ab10f764f
+EndptMatch6  exit 0  b5ad2b82e52a2f85a77c344f54e0bfee04dfdead675b1c7491af29a96cf350fc
+EndptMatch88  exit 0  e952d093634e17481f8065c3281e14e469c9410ec0a0e7fe663553ee885334a6
+EndptMatch89  exit 0  6cddb1694b876b27ec9e9462469792da83108a327d602fa8927973678202d947
+EndptMatch99  exit 0  56aa3f9f6754176b72b767c7c6b10f30f6cb2f0fc2eccd763f65069e5d36b4ca
+EndptMoving  exit 0  67c1644fe704f06b3bb4ec260bf29b3239b31efe8ca94339263b7a9888e4973b
+EndptParameters  exit 0  7fccf103efd4588fdbb0ed99bcef32340912abb2a4e3a9eda3b6e8ab4f5151b8
+EndptPivot  exit 0  da20af420cf9250ba59f4a58157e4038ddcd238bbcac0ddf138e8a713a7354fc
+EndptPlane  exit 0  a0af46af62412a256ca4c9aa67399beadf47057f86bcddc56473c7929b8718b2
+EndptPower  exit 0  1f4a647860d4fd76eef77e915fa62d7eb59c2f7b16476888531561bc5d521299
+EndptPowers  exit 0  1e38506c2859c495e2223992d1d4aa1bfb29f54009d2d7b4698e3bf4aca76a45
+EndptPropagate  exit 0  7163a173f92708f458fd32a90e9831b0c0a65632f1c73953f3cbd7750b17a4e5
+EndptRaw  exit 0  f0360332e9b2697d158a3eedbbea934cc66208b2e090485171307eda9b636496
+EndptRing  exit 0  5a74417aa3ae5669441f4623e5ac903a8784027ad0aa0ccd10fcc4aadd997c29
+EndptSecond0  exit 0  eb8307b667f4e99a2431c35e5fec4970b4626692c500642330a9a6ab3385b41b
+EndptSecond1  exit 0  4026aa67a87c6fe72b3df95af67157d3ad73c0e4cdb93a74b9d3b45fec3f7f3c
+EndptSecond2  exit 0  c37c66334c4db77ca5bc71034a94b5292ce358747f120b6a4e76866c4cf3a97d
+EndptSecond3  exit 0  a1e8ff2fefd3c9f241850b4630c8e9899ecc103e8c8354686ab7677718ece864
+EndptSecond4  exit 0  c1a71fc7001cc4116fa54f8c629ce597085854adabe564348768e3711a03895a
+EndptSecond5  exit 0  f7ebac18e8eee2626cbf7a31d755455bb806ac86a18a6c42417a3e9b0b6f7dbe
+EndptSecond6  exit 0  034043e836bea4ec1fe6f41107f6dde6363ffb921cbe4ea14860efbafee780dc
+EndptSecond7  exit 0  7a5fe7c7ce8278ed973da70a63e485553e1d9bda73e315a646a304f4bdf9da01
+EndptSections  exit 0  8dcc5b9f4e506e0c8e15bcfa6b49dd83312286333d431220505a9538da0aadb8
+EndptSeeds  exit 0  31a10c97a019774ce8278026109f35332d2c2d20917fae9ee9c8d59acefdc3fd
+EndptSpecial  exit 0  76b18563013386187e1a95a820cf5d86ffd52c82c97dc869c6193dc898645b29
+EndptSpeed  exit 0  2672db74bddeb1ec4b6e8afb550f3d3e1d438dc9fbfcce066005f283852b33b1
+EndptTable  exit 0  84e876c0aaf31864d871335bfd462a8075e0830ea118209c35fb3c7de9504ea5
+EndptThird0  exit 0  2ca86f666524ba0248729bd8649b603498777ce9d03b2fb8af9b186a9f560ed7
+EndptThird1  exit 0  9128c53d6d8af1b44135ca4744e7d7c045a4625f7390cf7f78c4da2391b5f732
+EndptThird2  exit 0  235779c7eb558268976f46cc9edb4b714922960341ed50725824f0b98f74acf3
+EndptThird3  exit 0  7c7b4281e08bd12f13ca64ef55f45f19aaa29105e51210dbea3af29b0bb0b237
+EndptThird4  exit 0  88d6e54a5e25312f7fc5f4288c6b5cf02d6ed20f7412223dc9b40f55dba393e7
+EndptThird5  exit 0  684d09b730d7f51a0c007a15d9057b05d563ad45c17316faca1b8cd94a27f509
+EndptThird6  exit 0  d9db0e96ef8bf741e7470afb79cdabab031f8bd55091a4379ba385a99be381e2
+EndptThird7  exit 0  f5ce65a0fa13e452182ee6f75154c113478abbbb6fd581b7144432d3e66a8063
+
+Supporting edits, SHA-256
+e6f365f0b00a3bb6f7b713843ed08b37740dc4bf84dace49ab1537922bbe495b  AppendixJ.lean
+21235e4c45a578962a9dde28f0a3e149b3dfba86ca71b4803cce8ad9b991fd8b  check.sh
+c0b66b41813847048c91ddd2de1b1bd7192e641b98e4611a91789dc59fa6c34d  tests/Ends.lean
+5321d7a2f5550c9c10a2ad091d92c9a9941d72d26c1a516ebf7d5793158d206f  tests/ReplayEnds.lean
+f168bd9fb42ab9cccc645e85d67762fe241c6a6f1b341dc495f635b817543d26  tests/check_endpoints.py
+d97035006b699360f963cace0cf4d6e916c41145304df0a625a7bdecccc35964  paper-map.tsv
+46e8a09f1fa4c70f0fdda30d642052a683ea49a11a9ff776facba8a9d4962e66  integration/paper-map.tsv
+e86e9df4d58fdc63a28806bae787897cb59286ac54776380b30aaf067f2ad92b  evidence/growth.tsv

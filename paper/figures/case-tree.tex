@@ -1,0 +1,19 @@
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[road box,text width=14.5cm] (root) at (0,0) {\bfseries Do the strain invariants vary on the patch?};
+\node[road box,text width=4.4cm,anchor=north] (vary) at (-5.12,-.75) {\bfseries Case 1\\At least one invariant varies};
+\node[road box,text width=9.0cm,anchor=north] (constant) at (2.55,-.75) {\bfseries Case 2\\Both invariants are constant};
+\node[road branch,text width=4.4cm,anchor=north] (level) at (-5.12,-2.52) {\bfseries Regular invariant level\\\normalfont Equilibrium selects a principal normal.};
+\node[road branch,text width=3.25cm,anchor=north] (repeat) at (-.55,-2.52) {\bfseries Repeated principal stretches};
+\node[road branch,text width=4.95cm,anchor=north] (distinct) at (4.48,-2.52) {\bfseries Distinct principal stretches};
+\node[road return,text width=4.4cm,anchor=north] (vret) at (-5.12,-4.4) {$\DefFamily{1}$--$\DefFamily{4}$};
+\node[road return,text width=3.25cm,anchor=north] (mret) at (-.55,-4.4) {Multiplicity argument\\$\DefFamily{0},\ \DefFamily{5}$};
+\node[road box,text width=4.95cm,anchor=north] (counts) at (4.48,-3.93) {\textbf{Count nonzero principal twists}\\[3pt]
+\begin{tabular}{@{}lll@{}}Case & Twists & Return\\\hline
+2.1 & Two & Excluded\\
+2.2 & One & Excluded\\
+2.3 & Zero & $\DefFamily{0},\ \DefFamily{5}$\\
+\hypertarget{case-tree-three}{2.4} & Three & Excluded\end{tabular}};
+\foreach \child in {vary,constant}{\draw[road arrow] (\child.north |- root.south) -- (\child.north);}
+\foreach \child in {repeat,distinct}{\draw[road arrow] (\child.north |- constant.south) -- (\child.north);}
+\foreach \parent/\child in {vary/level,level/vret,repeat/mret,distinct/counts}{\draw[road arrow] (\parent.south) -- (\child.north);}
+\end{tikzpicture}

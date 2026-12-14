@@ -1,0 +1,112 @@
+Appendix J stage 19 verification record
+
+Lean 4.19.0 (commit 6caaee842e94)
+mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b
+
+The standalone Appendix J project was restored from the Stage 18
+source package. Two checks of the final Stage 19 sources passed.
+Each rebuilt all 23 new mathematics modules after removal of their
+compiled outputs. Lake used local copies of pinned dependencies.
+The transcript below omits the local package paths.
+
+Scope
+The umbrella imports all 272 standalone mathematics modules.
+The ledger audit checks 1,552 distinct declarations, including
+1,147 theorems, and traverses the union of their transitive dependencies.
+The only axioms found are propext, Classical.choice, and Quot.sound.
+Four examples in tests/Ramification.lean check the trace for a double
+cover given degree and involution, the power rule at index seven,
+orientation in a final pivot, and repeated-prime cancellation.
+The 74 generated examples check the layout of the external witnesses.
+
+The 149 integration theorems, 8,193 main theorems, and their sources
+are unchanged. No main or integration rebuild was run at this stage.
+See checks-stage-16.txt for the preceding integration check and
+checks-stage-18.txt for the preceding standalone check. The external
+certificate inputs and replay receipts are unchanged.
+
+Mathematical scope
+wedge_regularity proves integrality of the trace of every integral
+multiple of a relative wedge for the stated factorial base, derivations,
+target rows, and finite separable field extension. TraceReduction.all_pass
+proves all the chart tests. SliceFrames.scale_trace_all gives the scale
+trace on a selected prime family with the standing slice hypotheses.
+SliceFrames.state_rank assumes fixed ranks and positive spatial rank at a
+closed nonvertex state. SliceFrames.cylinder_from_intersection still needs
+the component and family hypotheses, center tests, and intersection input
+at spatial rank two in projective dimension at least two. The integration
+signature retains the explicit trace input. The dimension theorem remains
+conditional.
+
+Second standalone check, bash -x check.sh
++ set -euo pipefail
+++ dirname check.sh
++ cd .
++ lake build AppendixJ AuditTools
+✔ [3316/3340] Built AppendixJ.PrimePivot
+✔ [3317/3340] Built AppendixJ.BranchParameter
+✔ [3318/3340] Built AppendixJ.ResidueRelation
+✔ [3319/3340] Built AppendixJ.BranchDifferentials
+✔ [3320/3340] Built AppendixJ.OneBranchRow
+✔ [3321/3340] Built AppendixJ.LogBranchRow
+✔ [3322/3340] Built AppendixJ.PrimeDeterminant
+✔ [3323/3340] Built AppendixJ.BranchDeterminant
+✔ [3324/3340] Built AppendixJ.BranchBound
+✔ [3325/3340] Built AppendixJ.TraceSpecialization
+✔ [3326/3340] Built AppendixJ.TraceContraction
+✔ [3327/3340] Built AppendixJ.IntegralRows
+✔ [3328/3340] Built AppendixJ.IntegralVolume
+✔ [3329/3340] Built AppendixJ.PrimeCancellation
+✔ [3330/3340] Built AppendixJ.WedgeRegularity
+✔ [3331/3340] Built AppendixJ.PivotOrientation
+✔ [3332/3340] Built AppendixJ.PivotDifferentials
+✔ [3333/3340] Built AppendixJ.PivotSpan
+✔ [3334/3340] Built AppendixJ.WedgeDuality
+✔ [3335/3340] Built AppendixJ.ScaleTraceAll
+✔ [3336/3340] Built AppendixJ.FamilyRank
+✔ [3337/3340] Built AppendixJ.IntersectionReduction
+✔ [3338/3340] Built AppendixJ.TraceIncidence
+Build completed successfully.
++ lake env lean tests/Audit.lean
+Audited 1552 distinct declarations, including 1147 theorems. Transitive axiom union: [propext,
+ Quot.sound,
+ Classical.choice].
++ lake env lean tests/FreeMixing.lean
++ lake env lean tests/ConstantStates.lean
++ lake env lean tests/StationaryRays.lean
++ lake env lean tests/MovingCurve.lean
++ lake env lean tests/ScaleGeometry.lean
++ lake env lean tests/Coframe.lean
++ lake env lean tests/Slices.lean
++ lake env lean tests/Projective.lean
++ lake env lean tests/Residues.lean
++ lake env lean tests/Projection.lean
+'Ericksen.AppendixJ.SliceFrames.bracket_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.SliceFrames.higher_invariants' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lake env lean tests/ProjectionMap.lean
+'Ericksen.AppendixJ.finite_bracket_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.FiniteBracketMap.scalar_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.SliceFrames.overlap_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.PolePlan.iff_duality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.SliceFrames.trace_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.TraceReduction.invariants' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lake env lean tests/Ramification.lean
+'Ericksen.AppendixJ.branch_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.wedge_regularity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.wedgeCoefficient_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.TraceReduction.all_pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.SliceFrames.scale_trace_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.SliceFrames.state_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.SliceFrames.cylinder_from_intersection' depends on axioms: [propext, Classical.choice, Quot.sound]
++ [[ -d ../verification/checks/cylinder-endpoints-E4 ]]
++ python3 tests/section_layouts.py
++ lake env lean --stdin
++ python3 size.py
+core_theorems	1147
+integration_theorems	149
+core_declarations	1552
+integration_declarations	192
+core_lines	20668
+integration_lines	2460
+support_lines	542
+total_lines	23670

@@ -1,0 +1,46 @@
+On a sector away from both axes let $r_*,R_*$ be the centered Euclidean distances in the source and target. Write $x=z/r_*,\ y=Z/R_*$ for the two polar cosines and $\theta,\Theta$ for azimuths. Normalize the common rotation $K$ to $\partial_\theta$ in the source and $k\partial_\Theta$ in the target, $k\ne0$. The actions of $K$ and of the common homothety $Y$ give
+\[
+ R_*=r_*\sqrt{N(x)},\qquad y=y(x),\qquad
+ \Theta=k\theta+\ell\log(r_*/r_0)+\psi(x).
+\]
+Thus $N$ is the squared-radius ratio of an actual material point. The additive constant associated with the reference radius $r_0$ is absorbed into the azimuth. Comparing the oriented volume elements $r_*^2\,dr_*\,d\theta\,dx$ and $R_*^2\,dR_*\,d\Theta\,dy$ yields $y'=\lambda N^{-3/2}$, $\lambda=1/k$. The radial drift does not enter this determinant. Any positive local profile $N$ could be used to integrate this volume equation on a sufficiently short interval. The missing information comes from the work of the two elastic forces. For the related squared-norm calculation in spherical coordinates, see Bai \cite[\S4.2 and Appendices~B.8--B.10]{Bai}. Here we derive both scalar equations on this sector before continuing either one.
+
+\begin{lemma}[Paired squared norms on spherical orbit sections]\label{lem:paired-norm}
+On a real common-rotation and common-homothety chart as above, with constant stretches, equal volumes, and both original conservative forces, either $N=\mu>0$ with $y=ax+c$, $a=\lambda\mu^{-3/2}$, or
+\[
+ N=\mu+b x^2,\qquad b\mu\ne0,\qquad
+ y=\frac{\lambda x}{\mu\sqrt N}.
+\]
+The conclusion is local and permits nonzero target angular drift.
+\end{lemma}
+\begin{proof}
+Let $g,h$ be the source and pulled-back target Euclidean metrics and $C=g^{-1}h$. At constant spectrum the original pressure tests give closed spatial mixed-divergence covectors for $C$ and $C^{-1}$, with irrelevant nonzero constant factors removed. For either spectral endomorphism these covectors can be computed with either connection: in $g$-normal coordinates diagonalizing $C$ at the point, the connections have equal contracted volume terms, and
+\[
+ (\Gamma^h-\Gamma^g)^i{}_{ij}
+       =(2d_i)^{-1}(\nabla^g_j h)_{ii}=0\qquad\text{(fixed $i$, no sum).}
+\]
+The last equality is the derivative of a constant eigenvalue in its unit eigenvector. These are exactly the two connection-difference terms in the divergence of a diagonal mixed tensor. In particular $\alpha_g=\operatorname{div}_g h$ and $\alpha_h=\operatorname{div}_h g$ are closed covectors, since these covariant divergences are the mixed divergences of $C$ and $C^{-1}$, respectively. They are invariant under both generators: pullback scales the two metrics by the same constant, preserves their connections, and preserves $C$. Cartan's formula now makes their contractions with each generator constant on a connected chart.
+
+Set $T=Y-(\ell/k)K$, pure target dilation. Then $h(T,\cdot)=d(R_*^2/2)$. Taking the $g$-divergence gives $\Delta_g(R_*^2/2)=\alpha_g(T)+\operatorname{tr}C$: the derivative of $T$ in the source is the identity plus a skew tensor and $h$ is symmetric. In the reverse calculation $g(Y,\cdot)=d(r_*^2/2)$, and the derivative of $Y$ in the target is the identity plus a skew tensor. Hence $\Delta_h(r_*^2/2)=\alpha_h(Y)+\operatorname{tr}C^{-1}$. Both Laplacians are constant. Writing $\widetilde N(y(x))=1/N(x)$, the Euclidean spherical Laplacians are therefore precisely
+\begin{equation}\label{eq:paired-norm-odes}
+ \mathcal D_xN=A_0,\qquad \mathcal D_y\widetilde N=B_0,\qquad
+ \mathcal D_x f=((1-x^2)f')'+6f .
+\end{equation}
+The term $6f$ is the radial Laplacian of $r_*^2f$; the target equation uses its own radial distance.
+
+We next continue only scalar functions of one real argument. On $(-1,1)$ the forward equation has general solution
+\[
+ c_0+c_1P_2(x)+c_2Q_2(x),\qquad
+ P_2=(3x^2-1)/2,\qquad
+ Q_2=\tfrac12P_2\log\frac{1+x}{1-x}-\tfrac32 x .
+\]
+Substitution gives the homogeneous equations and Wronskian $(1-x^2)^{-1}$, while $c_0=A_0/6$. If $c_2\ne0$ the solution diverges with opposite signs at the two endpoints. The component of $\{N>0\}$ containing the original interval has an endpoint $x_0\in(-1,1)$ where $N$ has an analytic zero of finite order $m\ge1$. Integrating $y'=\lambda N^{-3/2}$ toward $x_0$ has divergent absolute integral because $3m/2>1$. Starting with $|y|<1$, the scalar $y$ therefore attains $\varepsilon=1$ or $-1$ \emph{before} the zero. There $N>0$ and $y'$ is finite and nonzero. The reciprocal function $\widetilde N=1/N(x(y))$ is analytic across $\varepsilon$ by the inverse-function theorem. The residual $\mathcal D_y\widetilde N-B_0$ is analytic there as written, including its vanishing leading coefficient. It continues as zero by the identity theorem. This step makes no assertion about a deformation germ at a pole.
+
+For $\widetilde N-B_0/6=\sum_{n\ge0}a_n(y-\varepsilon)^n$ the equation gives
+\[
+ 2\varepsilon(n+1)^2a_{n+1}=(6-n(n+1))a_n .
+\]
+It terminates at degree two. A quadratic solution of \eqref{eq:paired-norm-odes} has zero coefficient of $y$, so $\widetilde N=\alpha+\delta y^2$ on the initial interval as well. If $\alpha\ne0$, use this expression together with the volume equation to differentiate $y\sqrt N$: its derivative is $\lambda\alpha$. Then $1=\alpha N+\delta(y\sqrt N)^2$ makes $N$ polynomial, contradicting the endpoint divergence. If $\alpha=0$, positivity implies $\delta>0$ and $y$ has fixed nonzero sign. Differentiation gives $N'=-2\lambda\sqrt\delta\,\operatorname{sign}y$, a nonzero constant. The operator $\mathcal D_x$ sends an affine function of nonzero slope to one of four times that slope; this too is impossible.
+
+Thus $N=\mu+b x^2$. For $b=0$ integrate the volume equation directly. For $b\ne0$ the case $\mu=0$ would give $b>0$ and $(1/N)_y=-2bx/(\lambda\sqrt N)$ constant and nonzero on a fixed-sign interval, contrary to the inverse equation. With $\mu\ne0$ we have $(x/\sqrt N)'=\mu N^{-3/2}$. Integration gives $y=\lambda x/(\mu\sqrt N)+c$. The inverse norm then equals $\mu^{-1}-b\mu(y-c)^2/\lambda^2$. Its linear coefficient must vanish, forcing $c=0$.
+\end{proof}

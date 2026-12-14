@@ -1,0 +1,188 @@
+Appendix J stage 22 verification record
+
+Lean 4.19.0 (commit 6caaee842e94)
+mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b
+Base archive, stage 21 editorial edition, SHA-256
+2f24d51a982b083f311c735defcd4397c81beec7633319198ad7b9b38a6562d4
+
+The standalone build began with the stage 21 sources. Lake used local
+copies of the pinned dependencies. The transcript omits the wrapper
+lines containing their local paths. All three commands below succeeded.
+
+1. The full standalone check covers all 349 mathematics modules, the
+   regression tests, and 74 generated examples checking witness layout.
+   The ledger covers 1,909 declarations, including 1,413 theorems.
+2. The focused integration check uses the 38 main modules needed for
+   the three coframe modules and PaperSeeds and PaperRows. It audits
+   55 declarations, including 45 theorems. This includes all 22 new
+   integration declarations, of which 19 are theorems. The row and
+   pivot comparison checks the indices used by the external script.
+3. A second build directory reused the unchanged module artifacts.
+   After removal of the 20 new standalone modules' compiled outputs
+   and the umbrella outputs, Lake rebuilt them. The ledger, the new
+   invariant tests, and the focused integration check ran again.
+
+Both ledger audits found only propext, Classical.choice, and Quot.sound.
+The size totals include all integration sources. Of 214 integration
+declarations, 159 were outside the focused build. For the previous
+stages see checks-stage-21.txt and the earlier records in this directory.
+The entire main development and the combined classification were
+not rebuilt. No computational certificate was added, reproved, or rerun.
+
+Theorem scope
+The conclusion of G.S1 is an explicit argument to ordered_dimension_from_rows.
+The earlier proof exists_bracket_pivot remains in ClassificationTarget.
+Its application and the full integration build are separate steps.
+For the actual paper ideal the new theorem also assumes the ordered
+Heisenberg test and the local cylinder tests. See STAGE.md for their
+domains and the additional requirements at exceptional poles. The
+classification retains its independent analytic regularity input.
+
+1. bash -x check.sh
+
++ set -euo pipefail
+++ dirname check.sh
++ cd .
++ lake build AppendixJ AuditTools
+Build completed successfully.
++ lake env lean tests/Audit.lean
+Audited 1909 distinct declarations, including 1413 theorems. Transitive axiom union: [propext,
+ Quot.sound,
+ Classical.choice].
++ lake env lean tests/FreeMixing.lean
++ lake env lean tests/ConstantStates.lean
++ lake env lean tests/StationaryRays.lean
++ lake env lean tests/MovingCurve.lean
++ lake env lean tests/ScaleGeometry.lean
++ lake env lean tests/Coframe.lean
++ lake env lean tests/Slices.lean
++ lake env lean tests/Projective.lean
++ lake env lean tests/Residues.lean
++ lake env lean tests/Projection.lean
+'Ericksen.AppendixJ.SliceFrames.bracket_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.SliceFrames.higher_invariants' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lake env lean tests/ProjectionMap.lean
+'Ericksen.AppendixJ.finite_bracket_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.FiniteBracketMap.scalar_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.SliceFrames.overlap_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.PolePlan.iff_duality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.SliceFrames.trace_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.TraceReduction.invariants' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lake env lean tests/Ramification.lean
+'Ericksen.AppendixJ.branch_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.wedge_regularity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.wedgeCoefficient_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.TraceReduction.all_pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.SliceFrames.scale_trace_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.SliceFrames.state_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.SliceFrames.cylinder_from_intersection' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lake env lean tests/Family.lean
+'Ericksen.AppendixJ.GridBound.no_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.flag_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.SliceFrames.moving_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.SliceFrames.higher_laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.GradedCone.family_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.PolynomialFamily.alternatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.PolynomialFamily.unique_projective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.PolynomialFamily.minimal_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.PolynomialFamily.cylinder_incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.PolynomialFamily.dimension_from_charts' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lake env lean tests/Labels.lean
+'Ericksen.AppendixJ.LabelFrame.dq_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.LabelFrame.change_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.LabelFrame.choose_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.LabelFrame.decreasing_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.LabelFrame.choose_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.independent_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.ChartRows.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.PolynomialFamily.ordered_incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.PolynomialFamily.dimension_from_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.cone_dimension_from_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lake env lean tests/Invariant.lean
+'Ericksen.AppendixJ.PreservesEquations.component' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.MinimalPuncture.prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.MinimalPuncture.jacobian_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.MinimalPuncture.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.InvariantData.exists_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.SpatialCoframe.reconstruct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.ComponentFields.from_coframe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.InvariantData.incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.cone_dimension_from_coframe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.realWordIdeal_data' depends on axioms: [propext, Classical.choice, Quot.sound]
++ [[ -d ../verification/checks/cylinder-endpoints-E4 ]]
++ python3 tests/section_layouts.py
++ lake env lean --stdin
++ python3 size.py
+core_theorems	1413
+integration_theorems	168
+core_declarations	1909
+integration_declarations	214
+core_lines	25337
+integration_lines	2620
+support_lines	658
+total_lines	28615
+
+2. bash integration/check.sh --rows
+
+Both selections match all 14 rows and pivot columns of the tangent replay.
+Build completed successfully.
+Checking CoframeRecovery
+Checking CoframeCircuit
+Checking CoframeGeometry
+Checking PaperSeeds
+Checking PaperRows
+Audited 55 distinct declarations, including 45 theorems. Transitive axiom union: [propext,
+ Quot.sound,
+ Classical.choice].
+'Ericksen.AppendixJ.Integration.paper_row_incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Integration.ordered_dimension_from_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+3. Repeat build, tests/Audit.lean, tests/Invariant.lean, and --rows
+
+Removed compiled outputs for 20 new modules and umbrella in second build
+✔ [3397/3418] Built AppendixJ.CoframeData
+✔ [3398/3418] Built AppendixJ.InvariantPrimes
+✔ [3399/3418] Built AppendixJ.InvariantQuotient
+✔ [3400/3418] Built AppendixJ.MinimalPuncture
+✔ [3401/3418] Built AppendixJ.PunctureRanks
+✔ [3402/3418] Built AppendixJ.StateDerivations
+✔ [3403/3418] Built AppendixJ.CoframeSolve2
+✔ [3404/3418] Built AppendixJ.PunctureJacobian
+✔ [3405/3418] Built AppendixJ.CoframeSolve0
+✔ [3406/3418] Built AppendixJ.CoframeSolve1
+✔ [3407/3418] Built AppendixJ.ConeCommutators
+✔ [3408/3418] Built AppendixJ.PunctureSpans
+✔ [3409/3418] Built AppendixJ.CoframeReconstruction
+✔ [3410/3418] Built AppendixJ.InvariantData
+✔ [3411/3418] Built AppendixJ.MinimalOrbit
+✔ [3412/3418] Built AppendixJ.DifferentiatedSeeds
+✔ [3413/3418] Built AppendixJ.PunctureCharacters
+✔ [3414/3418] Built AppendixJ.RealProlongation
+✔ [3415/3418] Built AppendixJ.CircuitFromCoframe
+✔ [3416/3418] Built AppendixJ.ConeFromCoframe
+✔ [3417/3418] Built AppendixJ
+Build completed successfully.
+Audited 1909 distinct declarations, including 1413 theorems. Transitive axiom union: [propext,
+ Quot.sound,
+ Classical.choice].
+'Ericksen.AppendixJ.PreservesEquations.component' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.MinimalPuncture.prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.MinimalPuncture.jacobian_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.MinimalPuncture.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.InvariantData.exists_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.SpatialCoframe.reconstruct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.ComponentFields.from_coframe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.InvariantData.incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.cone_dimension_from_coframe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.realWordIdeal_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully.
+Checking CoframeRecovery
+Checking CoframeCircuit
+Checking CoframeGeometry
+Checking PaperSeeds
+Checking PaperRows
+Audited 55 distinct declarations, including 45 theorems. Transitive axiom union: [propext,
+ Quot.sound,
+ Classical.choice].
+'Ericksen.AppendixJ.Integration.paper_row_incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Integration.ordered_dimension_from_rows' depends on axioms: [propext, Classical.choice, Quot.sound]

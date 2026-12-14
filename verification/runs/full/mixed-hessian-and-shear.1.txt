@@ -1,0 +1,3 @@
+PASS: both completed squares of the orbit-Hessian mixed derivative
+PASS: two rulers on the shear placement and its nonzero connection coefficient
+PASS: two rulers resolve the two shear measurements at distinct stretches

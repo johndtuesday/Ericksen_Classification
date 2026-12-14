@@ -1,0 +1,4 @@
+Distance Hessian and strict transverse convexity verified.
+Circle zoom preserves its tangent and suppresses its acceleration.
+Angular screw quotient metric and acceleration verified.
+Positive off-axis band and strict pitch barrier verified.

@@ -1,0 +1,2 @@
+PASS: smooth regularization, transported helicity, slope, axial force and area Jacobian
+PASS: simultaneous-zero transport control and shell exponent

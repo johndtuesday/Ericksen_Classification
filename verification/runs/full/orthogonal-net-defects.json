@@ -1,0 +1,30 @@
+{
+  "id": "orthogonal-net-defects",
+  "tier": "smoke",
+  "stages": [
+    {
+      "arguments": [
+        "check_cone_transitions.py"
+      ],
+      "returncode": 0,
+      "seconds": 1.082,
+      "stdout_sha256": "d8a790ee0e7c0617b2c48f106e45a310dc41149c7fce03c19c82995b77b2eca4",
+      "log": "orthogonal-net-defects.1.txt"
+    }
+  ],
+  "status": "passed",
+  "input_group_sha256": "177e80a19b9156bdf061315961af07ab5dd2cdad7e7279ef4575c10958f3e963",
+  "target": "Theorem 15.1, Appendix F, nine-coordinate orthogonal-net slice",
+  "seconds": 1.083,
+  "environment": {
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "python-flint": "0.9.0",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "threadpoolctl": "3.6.0",
+    "python": "3.12.16",
+    "FLINT": "3.6.0"
+  },
+  "exit_code": 0
+}

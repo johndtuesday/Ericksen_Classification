@@ -1,0 +1,71 @@
+\subsection{Symmetries of a metric: Killing fields, similarities, and homotheties}\label{sec:symmetry-primer}
+\subsubsection*{Lengths along a local flow}
+Choose any smooth Riemannian metric $g$. Mark a tangent $\U$ at $P$ and carry it by the local flow $\Phi_\xi$ of a field $\mathbf Y$. Its squared length after transport is $(\Phi_\xi^*g)_P(\U,\U)$. If every marked tangent keeps its length, each flow map is a local isometry and $\mathbf Y$ is a \emph{Killing field} of $g$. Its infinitesimal equation is $\mathcal L_{\mathbf Y}g=0$.
+
+More generally, suppose every length changes at the same constant fractional rate $\gamma$ per unit of the flow parameter. Squared lengths change at twice that rate. The field is then a \emph{constant-rate similarity generator}, with $\mathcal L_{\mathbf Y}g=2\gamma g$. Conversely, this equation determines the length change throughout the local flow. Indeed,
+\[
+ \frac{d}{d\xi}\Phi_\xi^*g=\Phi_\xi^*(\mathcal L_{\mathbf Y}g)=2\gamma\Phi_\xi^*g,
+ \qquad \Phi_0^*g=g,
+\]
+so $\Phi_\xi^*g=e^{2\gamma\xi}g$. A Killing field has $\gamma=0$. When $\gamma\ne0$ we call the generator a \emph{proper homothety}. Its flow multiplies every length by $e^{\gamma\xi}$.
+
+For example, suppose the squared length of an increment in coordinates $(s,u,v)$ is $e^{2s}(\dd s^2+\dd u^2+\dd v^2)$. Shifting $u$ by $\xi$ preserves this reading, so its generator is Killing. Shifting $s$ by $\xi$ multiplies the reading by $e^{2\xi}$, so its generator is a proper homothety of rate one. Both tests use only the metric and the flow. By linearity of the Lie derivative, linear combinations of such fields have the corresponding combinations of their rates. In particular, two fields of equal rate differ by a Killing field. If $\mathbf Y_1,\mathbf Y_2$ have rates $\gamma_1,\gamma_2$, both orders of Lie differentiation of $g$ give $4\gamma_1\gamma_2g$. Their difference is $\mathcal L_{[\mathbf Y_1,\mathbf Y_2]}g$, so the bracket is Killing.
+
+\subsubsection*{The Cartesian form for a flat metric}
+Now suppose $g$ is flat and three-dimensional. As in Section~\ref{sec:rulers}, choose a Euclidean development on a connected coordinate neighborhood. Write $\x$ for position there and $Y_j$ for the Cartesian components of the developed field. Differentiating the inner product of two transported coordinate tangents gives
+\[
+ \partial_iY_j+\partial_jY_i=2\gamma\delta_{ij},
+\]
+where $\delta_{ij}$ is one for equal indices and zero otherwise. Subtract the radial field $\gamma\x$ and write $\boldsymbol Z=\mathbf Y-\gamma\x$. Its components satisfy the Killing equation $K_{ij}:=\partial_i Z_j+\partial_j Z_i=0$. Commuting ordinary partial derivatives gives
+\[
+ 2\partial_i\partial_j Z_k=\partial_i K_{jk}+\partial_j K_{ki}-\partial_k K_{ij}=0 .
+\]
+Thus $D\boldsymbol Z$ is constant on the connected chart, and $K_{ij}=0$ makes it skew. Restoring the radial field gives precisely the generators
+\[
+ \mathbf Y(\x)=\boldsymbol a+(\gamma\Id+\boldsymbol\Omega)\x,
+ \qquad \boldsymbol\Omega^T=-\boldsymbol\Omega .
+\]
+The constant vector $\boldsymbol a$ and the constant skew matrix $\boldsymbol\Omega$ are arbitrary at either rate: substitution recovers the metric equation. In three dimensions $\boldsymbol\Omega\x=\boldsymbol\omega\times\x$ for an angular vector $\boldsymbol\omega$.
+
+\subsubsection*{Axes and centers in three dimensions}
+\begin{figure}[b]\recordfloat{fig:orbits}\centering
+\includegraphics[width=\linewidth]{figures/motion-gallery.pdf}
+\caption{Orbits of the five types of nontrivial constant-rate similarity generators for a flat three-dimensional metric. There are three types of Killing field generators ($\gamma=0$): translation, rotation, and screw. There are two types of proper homothetic generators ($\gamma\ne0$): pure dilation and rotating dilation. Each curve follows a marked point. A rotation preserves each axial level. A screw advances by the signed height $P=2\pi\tau/\omega$ per positive full turn. Both dilations have a unique center in the affine extension. The spiral is drawn in the plane through the center perpendicular to the rotation axis.}\label{fig:orbits}
+\figmark{fig:orbits}{finish}\end{figure}
+For a Killing field, $\gamma=0$. If $\boldsymbol\Omega=0$, the nonzero constant fields give \emph{translations}. Otherwise take $\boldsymbol e=\boldsymbol\omega/\omega$, where $\omega=|\boldsymbol\omega|$, and resolve $\boldsymbol a=\tau\boldsymbol e+\boldsymbol a_\perp$. The range of $\boldsymbol\Omega$ is the plane perpendicular to $\boldsymbol e$. Taking $\boldsymbol c=(\boldsymbol\omega\times\boldsymbol a_\perp)/\omega^2$ gives $\boldsymbol\Omega\boldsymbol c=-\boldsymbol a_\perp$, and hence
+\[
+ \mathbf Y(\x)=\boldsymbol\Omega(\x-\boldsymbol c)+\tau\boldsymbol e .
+\]
+Moving the origin to $\boldsymbol c$ absorbs the perpendicular component. The axial drift $\tau$ survives every shift of origin. In cylindrical coordinates about the line $\boldsymbol c+\mathbb R\boldsymbol e$, the field off the axis is $\omega\partial_\theta+\tau\partial_z$, where $\partial_\theta$ and $\partial_z$ are coordinate tangents. At $\tau=0$ the motion is a \emph{rotation}. At $\tau\ne0$ it is a \emph{screw}, with signed axial rise $\tau/\omega$ per radian.
+
+For a proper homothety, $\gamma\ne0$. Put $A=\gamma\Id+\boldsymbol\Omega$. If $A\boldsymbol v=0$, taking the inner product with $\boldsymbol v$ gives $\gamma|\boldsymbol v|^2=0$. Thus $A$ is invertible and the affine extension of the field has exactly one zero, $\boldsymbol c=-A^{-1}\boldsymbol a$. Write $\boldsymbol u=\x-\boldsymbol c$ for position relative to that center. Since $A\boldsymbol c=-\boldsymbol a$, the field and its flow in centered coordinates are
+\[
+ \begin{aligned}
+ \mathbf Y(\boldsymbol c+\boldsymbol u)
+   &=\boldsymbol a+A\boldsymbol c+A\boldsymbol u=A\boldsymbol u,\\
+ \x(\xi)-\boldsymbol c
+   &=e^{\gamma\xi}\exp(\xi\boldsymbol\Omega)(\x(0)-\boldsymbol c).
+ \end{aligned}
+\]
+If $\boldsymbol\Omega=0$, each point away from the center stays on its radial ray under a \emph{pure dilation}. If $\boldsymbol\Omega\ne0$, the matrix exponential rotates the ray as the distance from the center scales. This is a \emph{rotating dilation}.
+
+Every constant-rate field on the flat chart, apart from the identically zero field, therefore belongs to one of the five families in Figure~\ref{fig:orbits}. An axis or center of the affine extension can lie outside the chart. A single orbit can also be special: a point on a screw axis moves along a straight line, although points off the axis trace helices.
+
+\subsubsection*{A generator read by two rulers}
+Near a point where the generator is nonzero we can mark one point per nearby orbit on a small transverse surface. This two-dimensional collection of orbit labels is the \emph{local orbit quotient}. For a screw, two such labels are $r$ and $\zeta=z-(\tau/\omega)\theta$ on a local angular chart: each is unchanged along the helix. Section~\ref{main:one} uses these labels to compare lengths transverse to whole orbits.
+
+For the two rulers of a placement, a \emph{common similarity} has one material generator $\mathbf Y$ with $\mathcal L_{\mathbf Y}\G=2\gamma\G$ and $\mathcal L_{\mathbf Y}\HH=2\gamma\HH$ at the same constant rate. Its current representative is $\bchi_*\mathbf Y$. Follow the two paths in Figure~\ref{fig:symmetry-map}. A material point moved by $\Phi_\xi$ has current image moved by $\phi_\xi=\bchi\circ\Phi_\xi\circ\bchi^{-1}$. Each ruler scales lengths by the same factor. The axes, centers, angular speeds, and pitches are read in the two developments separately.
+
+Theorem~\ref{main:motion} gives conditions for such a nontrivial common generator to exist, using the construction in Appendix~\ref{sec:state}. At zero rate, each representative is a translation, rotation, or screw, giving six pairs up to exchange of rulers (Appendix~\ref{sec:analyticinput}). At nonzero rate, each is a pure or rotating dilation, giving three pairs (Appendix~\ref{app:homotheties}). Each center then supplies spherical coordinates, with cylindrical coordinates near a polar ray. Fixed stretches, equal volume, and equilibrium enter the subsequent exclusion of these pairs.\readmark{common}
+
+\begin{figure}[b]\recordfloat{fig:symmetry-map}\centering
+\begin{tikzpicture}[>=Stealth,font=\small]
+\node[text=water] at (0,2.1){Material body};\node[text=clay] at (6.7,2.1){Current body};
+\node (a) at (0,1.5){$\X,\ \U$};\node (b) at (6.7,1.5){$\x=\bchi(\X),\ \F\U$};
+\node (c) at (0,-.15){$\Phi_\xi(\X),\ D\Phi_\xi\,\U$};\node (d) at (6.7,-.15){$\phi_\xi(\x),\ D\phi_\xi\,\F\U$};
+\draw[->,thick](a)--node[above]{$\bchi,\ D\bchi$}(b);
+\draw[->,thick](c)--node[below]{$\bchi,\ D\bchi$}(d);
+\draw[->,water](a)--node[left]{$\Phi_\xi$}(c);\draw[->,clay](b)--node[right]{$\phi_\xi$}(d);
+\end{tikzpicture}
+\caption{Corresponding points and tangents under one spatial group parameter $\xi$. Following either path to the lower right gives the same result because $\phi_\xi=\bchi\circ\Phi_\xi\circ\bchi^{-1}$. For a common similarity each vertical arrow multiplies lengths by $e^{\gamma\xi}$ in its own body. The parameter is independent of physical time.}\label{fig:symmetry-map}
+\figmark{fig:symmetry-map}{finish}\end{figure}

@@ -1,0 +1,5 @@
+E1C: 2*a*c - b*r**2 - 6*c*r*v
+E2C: 2*a*b + c*v**2
+Residual 0 -2*(4*a**2 - 12*a*r*v + 11*r**2*v**2)
+Residual 1 2*(-2*a*r*v - 4*b**2 + 3*r**2*v**2 - 2*v**4)
+Residual 2 2*(-2*a*r*v - 4*c**2 + 2*r**4 + 3*r**2*v**2)

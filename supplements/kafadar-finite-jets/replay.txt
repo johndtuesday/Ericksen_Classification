@@ -1,0 +1,38 @@
+Kafadar finite-jet audit | SymPy 1.14.0
+All-spectrum identities: c_i are distinct and positive; scale-invariant, so det c=1 may be imposed.
+
+LEMMA 2
+PASS L2 (4.3) and all cyclic (4.4): 18 exact zero residuals
+PASS L2 D_i of (4.3),(4.4): 54 exact zero residuals
+PASS L2 full printed Section 2, all spectra: 36 exact zero residuals
+PASS L2 full printed Section 2 first prolongation: 108 exact zero residuals
+PASS L2 independently constructed curvature and pressure residuals: 60 exact zero residuals
+PASS L2 geometric first prolongation: 180 exact zero residuals
+PASS L2 all scalar commutators (2.24): 27 exact zero residuals
+PASS L2 zero diagonals through order two: 39 exact zero residuals
+PASS L2 missing compatibility = 2*A*B (all spectra, nonzero); benchmark 3/2
+
+LEMMA 4
+PASS L4 full printed Section 2, all spectra: 36 exact zero residuals
+PASS L4 independent curvature and pressure residuals: 60 exact zero residuals
+PASS L4 hypothesis through first order: 4 exact zero residuals
+PASS L4 four displayed additional equations: 4 exact zero residuals
+PASS L4 missing compatibility = (c1 + c2)*(c1 + c2 - 2*c3)/(2*c3*(c1 - c2)) ; benchmark 15/8
+
+LEMMA 3 (supplementary, finite-level only)
+PASS L3 zero branch, full printed Section 2, all spectra: 36 exact zero residuals
+PASS L3 zero branch, independent geometry, all spectra: 60 exact zero residuals
+PASS L3 zero branch, displayed conditions and differentiated hypotheses: 19 exact zero residuals
+PASS L3 nonzero branch, full printed Section 2, all spectra: 36 exact zero residuals
+PASS L3 nonzero branch, independent geometry, all spectra: 60 exact zero residuals
+PASS L3 nonzero branch, displayed conditions and differentiated hypotheses: 16 exact zero residuals
+PASS L3 zero branch missing D1 polynomial residual = 10
+PASS L3 nonzero branch missing D1 polynomial residual = -45/2
+
+CARTESIAN REALIZATION AT BENCHMARK
+PASS Lemma_2 Cayley SO(3) realization, degree 3
+PASS Lemma_4 Cayley SO(3) realization, degree 2
+PASS Lemma_3_zero Cayley SO(3) realization, degree 2
+PASS Lemma_3_nonzero Cayley SO(3) realization, degree 2
+
+ALL CHECKS PASSED. Finite algebraic implications, not counterexamples to the neighborhood theorems.

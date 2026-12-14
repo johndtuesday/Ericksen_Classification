@@ -1,0 +1,17 @@
+% Adapted from roadmaps/return.tex, using the original roadmap styles.
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[road box,anchor=north,text width=14.9cm] (mechanics) at (0,0) {{\bfseries Universal equilibrium}\\[-.6pt]Six stored energies suffice; eliminating their pressures gives six geometric PDE constraints.};
+\node[road box,anchor=north,text width=14.9cm] (shared) at ([yshift=-12pt]mechanics.south) {{\bfseries Differential geometry shared by all incompressible cases}\\[-.6pt]Two flat Euclidean metrics on one material body, with a common volume form.};
+\draw[road arrow] (mechanics.south)--(shared.north);
+\node[road box,anchor=north,text width=14.9cm] (cases) at ([yshift=-12pt]shared.south) {{\bfseries Case-dependent differential geometry}\\[-.6pt]Invariant level surfaces; repeated-stretch eigenspaces; one or two principal foliations; a triply orthogonal net; or a fully twisting frame.};
+\draw[road arrow] (shared.south)--(cases.north);
+\node[road branch,anchor=north,text width=7.05cm] (algebra) at ([xshift=3.91cm,yshift=-12pt]cases.south) {{\bfseries Algebraic geometry, where needed}\\[-.6pt]Nine-coordinate net and seventeen-coordinate frame cones: complex dimension at most three.};
+\draw[road arrow] (algebra.north |- cases.south)--(algebra.north);
+\node[road branch,anchor=north,text width=7.05cm] (extra) at ([yshift=-12pt]algebra.south) {{\bfseries Additional differential geometry}\\[-.6pt]Recover common Killing fields or proper homotheties; use the orbits and, when available, the net.};
+\draw[road arrow] (algebra.south)--(extra.north);
+\node[road return,anchor=north,text width=14.9cm] (end) at ([yshift=-12pt]extra.south -| cases.south) {{\bfseries Geometric rigidity and classification}\\[-.6pt]Exclude incompatible geometries or integrate the surviving ones to obtain the six classical families.};
+\node[road branch,anchor=center,text width=7.05cm] (direct) at ([xshift=-3.91cm]$(cases.south)!0.5!(end.north)$) {{\bfseries Direct geometric deductions}\\[-.6pt]Paired curvatures, straight rulings, leaf shears and common Killing orbits.};
+\draw[road arrow] (direct.north |- cases.south)--(direct.north);
+\draw[road arrow] (direct.south)--(direct.south |- end.north);
+\draw[road arrow] (extra.south)--(extra.south |- end.north);
+\end{tikzpicture}

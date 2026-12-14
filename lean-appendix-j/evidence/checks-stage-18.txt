@@ -1,0 +1,107 @@
+Appendix J stage 18 verification record
+
+Lean 4.19.0 (commit 6caaee842e94)
+mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b
+
+The standalone Appendix J project was restored from the Stage 17
+source package. The two full Stage 18 checks passed. The second
+rebuilt the 28 new modules after removing their compiled outputs.
+Lake used local copies at the revisions in lake-manifest.json. The
+transcript below omits the local package paths.
+
+Scope
+All 249 standalone mathematics modules are imported through AppendixJ.
+The ledger audit checks the 1,468 distinct declarations, including
+1,070 theorems, and traverses the union of their transitive dependencies.
+The only axioms found are propext, Classical.choice, and Quot.sound.
+Five additional examples in tests/ProjectionMap.lean check projection
+finiteness, a repeated row, division away from infinity, a pivot shift,
+and cancellation at a repeated prime factor. The 74 generated examples
+check the layout of the external witnesses.
+
+The 149 integration theorems, 8,193 main theorems, and their sources
+are unchanged. No main or integration rebuild was run at this stage.
+See checks-stage-16.txt for the preceding integration check and
+checks-stage-17.txt for the preceding standalone check. The external
+certificate inputs and replay receipts are unchanged.
+
+Mathematical scope
+finite_bracket_projection supplies the projection on the selected
+prime family under the generic slice, fraction, differential, and
+punctured-cover hypotheses. SliceFrames.trace_reduction constructs
+the two lists of possible poles in positive dimension. Scalar traces
+are regular. The local pairings of the affine wedge coefficients at
+the selected primes still require a proof. These lists depend on the
+family and are not numerical certificates. TraceReduction.invariants
+uses the local conditions and, at spatial rank two, the separate
+intersection laws. The full dimension bound is still conditional.
+
+Second standalone check, bash -x check.sh
++ set -euo pipefail
+++ dirname check.sh
++ cd .
++ lake build AppendixJ AuditTools
+✔ [3288/3317] Built AppendixJ.OrdinaryVolumes
+✔ [3289/3317] Built AppendixJ.ProjectionSystem
+✔ [3290/3317] Built AppendixJ.VolumeDivision
+✔ [3291/3317] Built AppendixJ.ProjectionCenter
+✔ [3292/3317] Built AppendixJ.ProjectionGrades
+✔ [3293/3317] Built AppendixJ.ProjectionCutoff
+✔ [3294/3317] Built AppendixJ.ProjectionFinite
+✔ [3295/3317] Built AppendixJ.ProjectionCharts
+✔ [3296/3317] Built AppendixJ.ProjectionDegree
+✔ [3297/3317] Built AppendixJ.ProjectionBasis
+✔ [3298/3317] Built AppendixJ.PushRatios
+✔ [3299/3317] Built AppendixJ.CoordinateVolumes
+✔ [3300/3317] Built AppendixJ.LocalWedgeClear
+✔ [3301/3317] Built AppendixJ.VolumeSamples
+✔ [3302/3317] Built AppendixJ.VolumeIdeal
+✔ [3303/3317] Built AppendixJ.OverlapVolumes
+✔ [3304/3317] Built AppendixJ.OrderedWedges
+✔ [3305/3317] Built AppendixJ.ChartTraceTests
+✔ [3306/3317] Built AppendixJ.TwoChartTrace
+✔ [3307/3317] Built AppendixJ.ChartParameters
+✔ [3308/3317] Built AppendixJ.OrdinaryQuotient
+✔ [3309/3317] Built AppendixJ.ChartScalarTrace
+✔ [3310/3317] Built AppendixJ.DualVolumes
+✔ [3311/3317] Built AppendixJ.TargetDenominators
+✔ [3312/3317] Built AppendixJ.PrimeDenominators
+✔ [3313/3317] Built AppendixJ.LocalTraceDual
+✔ [3314/3317] Built AppendixJ.PoleTests
+✔ [3315/3317] Built AppendixJ.ProjectionReduction
+Build completed successfully.
++ lake env lean tests/Audit.lean
+Audited 1468 distinct declarations, including 1070 theorems. Transitive axiom union: [propext,
+ Quot.sound,
+ Classical.choice].
++ lake env lean tests/FreeMixing.lean
++ lake env lean tests/ConstantStates.lean
++ lake env lean tests/StationaryRays.lean
++ lake env lean tests/MovingCurve.lean
++ lake env lean tests/ScaleGeometry.lean
++ lake env lean tests/Coframe.lean
++ lake env lean tests/Slices.lean
++ lake env lean tests/Projective.lean
++ lake env lean tests/Residues.lean
++ lake env lean tests/Projection.lean
+'Ericksen.AppendixJ.SliceFrames.bracket_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.SliceFrames.higher_invariants' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lake env lean tests/ProjectionMap.lean
+'Ericksen.AppendixJ.finite_bracket_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.FiniteBracketMap.scalar_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.SliceFrames.overlap_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.PolePlan.iff_duality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.SliceFrames.trace_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.TraceReduction.invariants' depends on axioms: [propext, Classical.choice, Quot.sound]
++ [[ -d ../verification/checks/cylinder-endpoints-E4 ]]
++ lake env lean --stdin
++ python3 tests/section_layouts.py
++ python3 size.py
+core_theorems	1070
+integration_theorems	149
+core_declarations	1468
+integration_declarations	192
+core_lines	19231
+integration_lines	2460
+support_lines	485
+total_lines	22176

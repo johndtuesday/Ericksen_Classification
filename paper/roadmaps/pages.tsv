@@ -1,0 +1,16 @@
+key	page	title	section_label
+part-v	63	Guide to Part V	part:two
+cones	64	Two algebraic descriptions of principal-frame geometry	
+A	66	Geometric roadmap for Appendix A	app:calculus
+B	68	Geometric roadmap for Appendix B	sec:variable
+C	81	Geometric roadmap for Appendix C	app:mult
+D	86	Geometric roadmap for Appendix D	app:two
+E	91	Geometric roadmap for Appendix E	app:one
+F	95	Geometric and algebraic roadmap for Appendix F	app:zero
+geometry	111	Detailed guide to Appendices G–J	module:geometry
+G	113	Geometric and algebraic roadmap for Appendix G	sec:state
+H	119	Geometric roadmap for Appendix H	sec:analyticinput
+I	149	Geometric roadmap for Appendix I	app:homotheties
+J	176	Geometric and algebraic roadmap for Appendix J	app:boundary
+K	204	Verification roadmap for Appendix K	app:code
+concluding	207	From mechanics to geometry, and from geometry to further geometry	

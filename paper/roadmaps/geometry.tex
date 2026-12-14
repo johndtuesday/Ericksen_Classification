@@ -1,0 +1,25 @@
+\begin{tikzpicture}[x=1cm,y=1cm]
+\coordinate (r0c0x) at (0,0);
+\node[road box,anchor=north,text width=14.9cm] (r0c0) at (0,0) {{\bfseries Geometric compatibility}\\[-.6pt]An actual deformation supplies two flat rulers, $\G$ and $\HH$, and polynomial frame equations.};
+\node[fit=(r0c0),inner sep=0pt] (floor0) {};
+\coordinate (r1c0x) at (0,0);
+\node[road box,anchor=north,text width=14.9cm] (r1c0) at ([yshift=-12pt]floor0.south -| r1c0x) {{\bfseries Exact algebraic rigidity}\\[-.6pt]$\dim_{\mathbb C}V_d\le3$ at fixed positive simple spectrum, from Appendix J.};
+\node[fit=(r1c0),inner sep=0pt] (floor1) {};
+\draw[road arrow] (r0c0.south) -- (r1c0.north);
+\coordinate (r2c0x) at (0,0);
+\node[road box,anchor=north,text width=14.9cm] (r2c0) at ([yshift=-12pt]floor1.south -| r2c0x) {{\bfseries Kernel transport on the actual germ}\\[-.6pt]Appendix G gives a generator: $\mathcal L_Y\G=2\gamma\G$, $\mathcal L_Y\HH=2\gamma\HH$.};
+\node[fit=(r2c0),inner sep=0pt] (floor2) {};
+\draw[road arrow] (r1c0.south) -- (r2c0.north);
+\coordinate (r3c0x) at (-3.91,0);
+\node[road branch,anchor=north,text width=7.05cm] (r3c0) at ([yshift=-12pt]floor2.south -| r3c0x) {{\bfseries Killing fields}\\[-.6pt]$\gamma=0$; compare translations, rotations, and screws in Appendix H.};
+\coordinate (r3c1x) at (3.91,0);
+\node[road branch,anchor=north,text width=7.05cm] (r3c1) at ([yshift=-12pt]floor2.south -| r3c1x) {{\bfseries Proper homotheties}\\[-.6pt]$\gamma\ne0$; compare pure and rotating dilations in Appendix I.};
+\node[fit=(r3c0)(r3c1),inner sep=0pt] (floor3) {};
+\draw[road arrow] (r3c0.north |- r2c0.south) -- (r3c0.north);
+\draw[road arrow] (r3c1.north |- r2c0.south) -- (r3c1.north);
+\coordinate (r4c0x) at (0,0);
+\node[road return,anchor=north,text width=14.9cm] (r4c0) at ([yshift=-12pt]floor3.south -| r4c0x) {{\bfseries Exclusion of full twisting}\\[-.6pt]On the actual germ the two exclusions give $h_1h_2h_3=0$.};
+\node[fit=(r4c0),inner sep=0pt] (floor4) {};
+\draw[road arrow] (r3c0.south) -- (r3c0.south |- r4c0.north);
+\draw[road arrow] (r3c1.south) -- (r3c1.south |- r4c0.north);
+\end{tikzpicture}

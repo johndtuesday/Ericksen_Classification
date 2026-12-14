@@ -1,0 +1,87 @@
+\begin{lemma}[The simple director supplies a surface]\label{lem:double-integrable}
+Under \eqref{eq:uniaxial-pair}, $n^\perp$ is integrable. Its leaves have second fundamental form of rank at most one.
+\end{lemma}
+\begin{proof}
+Put $H=n^\perp$. Choose a positive orthonormal pair $X,Y$ in $H$ with $Y=\mathcal J X$, where $\mathcal J$ is a quarter turn. Write the endomorphism $B_H Z=\nabla_Z n$ as $S+w\mathcal J$, with $S$ symmetric. Thus $\theta=\operatorname{tr}S$ and $d\alpha(X,Y)=2w$. We compare the very same horizontal vectors using $h$. Its unit normal is $n/t$. Symmetrizing the derivative of its normal covector, or taking half the Lie derivative of the horizontal metric, gives $S/t$. Antisymmetrizing uses $d(t\alpha)$, giving $tw\mathcal J$. Its normal acceleration still equals $a$, since $\iota_{n/t}d(t\alpha)=a^\flat$. Koszul's formula on three horizontal fields gives the same projected connection for horizontal differentiation in both metrics.
+
+To see what flatness adds, take the horizontal part of $R(X,Y)n=0$. In $g$ it is the alternating horizontal covariant derivative of $S+w\mathcal J$, plus $2wa$: the vertical component of $[X,Y]$ is $-2wn$. In $h$ use $S/t+tw\mathcal J$ and add $2tw a$. Subtract $1/t$ times the first equation from the second. The horizontal connection preserves $\mathcal J$ and $(Xw)\mathcal JY-(Yw)\mathcal JX=-\operatorname{grad}_H w$. Since $t-1/t\ne0$ this gives
+\[
+                  \operatorname{grad}_H w=2wa .
+\]
+On the other hand $d(e^p\alpha)=2e^p w\,\iota_n\mathrm{vol}_g$, by \eqref{eq:uniaxial-pair}. Taking an exterior derivative gives $n(w)=-2\theta w$. Wherever $w\ne0$ these two equations read $d(\log|w|-2p)=-4\theta\alpha$. Differentiating on $X,Y$ forces $\theta w=0$, so $\theta$ vanishes on that open set.
+
+For a unit field $m$ in flat space,
+$\operatorname{div}(\nabla_m m)=m(\operatorname{div}m)+\operatorname{tr}((\nabla m)^2)$, by commuting its Cartesian derivatives. The trace of the square equals that of the horizontal block squared, since $\nabla m$ has image perpendicular to $m$. Apply the identity in both rulers. Their volume forms differ by the constant $t$, so $\operatorname{div}a$ agrees. The two right sides are $n\theta+\operatorname{tr}S^2-2w^2$ and $(n\theta+\operatorname{tr}S^2)/t^2-2t^2 w^2$. Hence
+\[
+                  n\theta+\operatorname{tr}S^2+2t^2w^2=0.
+\]
+On the putative open set $\theta=0$, this forces $w=0$ by positivity. Thus $w$ vanishes everywhere. Frobenius gives leaves, their induced metrics coincide, and their shape endomorphisms are $S,S/t$ (we use $S Z=\nabla_Z n$). Their common intrinsic Gaussian curvature equals both $\det S$ and $\det S/t^2$. Hence $\det S=0$.
+\end{proof}
+
+\begin{lemma}[Normal spacing of the leaves]\label{lem:double-lapse}
+Write $g=L^2 du^2+g_u$ in a normal chart of the leaves, with $L>0$ and $\partial_u=L n$. Then
+\begin{equation}\label{eq:double-spacing}
+ \operatorname{Hess}_{g_u}L=0,\qquad \partial_u S=-L S^2,\qquad
+ \partial_u\log L+L\operatorname{tr}S=P'(u)
+\end{equation}
+for a local scalar $P$.
+\end{lemma}
+\begin{proof}
+Flow the coordinates of one leaf by the normal vector $\operatorname{grad}u/|\operatorname{grad}u|^2$. In its Euclidean development $x=x(u,s^1,s^2)$ one has $x_u=L n$, $\partial_u g_u=2L\,g_u S$, and $\partial_u n=-\operatorname{grad}_{g_u}L$ by differentiating $n\cdot x_i=0$. Differentiating $\partial_i n=S^j{}_i x_j$ in $u$ and comparing tangent components gives $\partial_u S=-\operatorname{Hess}_{g_u}^{\sharp}L-L S^2$. The other flat ruler has the same $g_u$, lapse $tL$, and shape $S/t$. Its equation, multiplied by $t$, changes only the Hessian coefficient to $t^2$. This proves the first two identities. Finally $\alpha=L\,du$ gives $a^\flat|_H=-d_H\log L$. The work potential therefore satisfies $p+\log L=P(u)$ and $\partial_u p=L\theta$.
+\end{proof}
+
+\begin{lemma}[The straight ruling on a rank-one leaf]\label{lem:double-ruling}
+On a rank-one chart, let $D$ be a unit vector spanning $\ker S$. Either $D$ is parallel on a smaller patch, or on a smaller patch it is the signed radial unit vector from a fixed Euclidean center.
+\end{lemma}
+\begin{proof}
+Choose the complementary leaf tangent $V$ so $S V=kV$, $k\ne0$. Leaf Codazzi $(\nabla_D S)V=(\nabla_V S)D$ first gives $\nabla_D D=0$ and then $Dk=-b k$, where $b=\langle\nabla_V D,V\rangle$. These are ambient derivatives: the second fundamental form vanishes on $D$. Thus the null-curvature lines on a leaf are straight. The second equation of \eqref{eq:double-spacing} preserves the kernel in the normal coordinates, and $\partial_u g_u(D,D)=0$ for a transported kernel vector. Choose arclength $v$ on its lines on an initial leaf and transport the coordinates, so $\partial_v x=D$ and $\partial_u x=L n$. With a transverse label $s$ the leaf is $x=c(s,u)+vD(s,u)$ and $\partial_v n=0$.
+
+Let $A>0$ be the leaf area density in $(s,v)$. The signed triple product of $x_s,D,n$ (with the orientation chosen positive) is affine in $v$. Thus $A$ is affine in $v$. So is $L$, since its Hessian on $D,D$ vanishes. Moreover $\partial_u\log A=Lk$. The last equation of \eqref{eq:double-spacing} shows that $LA=e^{P(u)}f(s,v)$. Fix $s$ and an interior $v_0$ and divide both factors by their values there. The product of the two affine polynomials so obtained is independent of $u$. Their slopes have fixed sum and product, hence each continuous slope is constant in $u$, including repeated or zero slopes. In particular $\partial_u\log A=Lk$ is independent of $v$. Together with $Dk=-bk$ this gives $D\log L=b$.
+
+It follows from $\partial_u x_v=\partial_v(Ln)$ that $\nabla_n D=b n$. Also $\nabla_V D=bV$ and $\nabla_D D=0$. In short $\nabla_Z D=b(Z-\langle Z,D\rangle D)$. Commuting two derivatives in flat $g$, first with both arguments perpendicular to $D$ and then with one equal to $D$, gives $d b=-b^2D^\flat$. Where $b=0$ identically, $D$ is parallel. Where $b\ne0$, differentiation of the Cartesian vector $x-D/b$ gives zero in all directions. It is the claimed center.
+\end{proof}
+
+\begin{lemma}[The radial alternative is incompatible with rank one]\label{lem:double-sphere}
+The radial alternative of Lemma~\ref{lem:double-ruling} cannot occur on a real rank-one chart.
+\end{lemma}
+\begin{proof}
+About the putative center put $g=dr^2+r^2\gamma$. Both $n$ and $V$ are tangent to the spheres and parallel on each radial ray: $\nabla_D n=S D=0$, and $V$ is the orthogonal unit complement. On the unit spherical section denote their angular unit fields by $m,v$ respectively. Then $h=dr^2+r^2\widehat\gamma$, where $\widehat\gamma$ assigns squared lengths $t^2,1$ to $m,v$ and keeps them perpendicular. Both angular metrics have Gaussian curvature one. Indeed the sphere of radius $r$ in each cone has shape $r^{-1}\mathrm{Id}$; Gauss in each flat development gives this assertion after scaling the sphere.
+
+Use scalar connection coefficients $K,B$ on the unit section, with $\nabla_v m=K v$ and $\nabla_m m=-Bv$ for $\gamma$. The ambient leaf curvature on $V$ is $K/r$, so $K\ne0$. Torsion freeness gives $[v,m]=K v-Bm$. In $\widehat\gamma$ the orthonormal pair is $v,m/t$, whose bracket has coefficients $K/t,-B$. Evaluating $\langle R(v,m)m,v\rangle$ in these frames gives the two curvature equations
+\[
+ 1=-(vB+B^2)-(mK+K^2),\qquad
+ 1=-(vB+B^2)-t^{-2}(mK+K^2).
+\]
+Thus $mK=-K^2$ and $vB=-1-B^2$. Restrict the work \eqref{eq:uniaxial-pair} to a sphere: the normal part of $\nabla_n n$ is radial; the tangential part and the divergence term give the angular form $-Bv^\flat+K m^\flat$, with the duals taken in $\gamma$. Its exterior derivative on $(v,m)$ gives $vK+mB+2KB=0$.
+
+For clarity set $Z=vK$. Every first derivative in the frame is now accounted for:
+\[
+\begin{array}{c|ccc}
+ &K&B&Z\\ \hline
+ v&Z&-1-B^2&3K-3KB^2-5BZ\\
+ m&-K^2&-2KB-Z&-3KZ-BK^2
+\end{array}
+\]
+The last column follows by applying $[v,m]$ to $B$ and $K$. Applying $vm-mv-Kv+Bm$ to $Z$ using this same table gives
+\[
+                    0=-8\bigl[(Z+KB)^2+K^2\bigr].
+\]
+This identity is pointwise in real angular readings, so $K=0$, contradicting the assumed rank. No division by an angular connection coefficient was used.
+\end{proof}
+
+\begin{proposition}[Parallel principal direction at a double stretch]\label{prop:double-axis}
+Let a smooth, orientation-preserving, exactly incompressible local deformation be universally equilibratable without body forces, with two equal constant squared stretches and a distinct constant third one. On a sufficiently small connected inverse-function ball, a Cartesian-parallel line belongs to the repeated plane in one Euclidean development.
+\end{proposition}
+\begin{proof}
+A rank-one patch gives a parallel direction by Lemmas~\ref{lem:double-ruling} and~\ref{lem:double-sphere}: any point with $b\ne0$ would generate the excluded radial alternative on an open set. It remains to treat a patch of rank zero. Each leaf there is part of a plane with unit normal $n(u)$ and equation $n(u)\cdot x=c(u)$. Differentiation along $x_u=L n$ gives $L=c'-n'\cdot x$. Since $\theta=0$, \eqref{eq:double-spacing} now gives $\partial_u L=P'L$. Differentiating the plane formula for $L$ yields
+\[
+               (n''-P'n')\cdot x=c''-P'c'
+\]
+on a two-dimensional open set in each plane. Thus $n''=P'n'+q(u)n$. Its solutions stay in the fixed span of $n(u_0),n'(u_0)$ by uniqueness for a linear ODE, also when $n'(u_0)=0$. A constant vector perpendicular to that span belongs to every repeated plane.
+
+To include a base point at which rank changes, use the analyticity of the actual placement from Lemma~\ref{lem:analytic}. The simple spectral projector is analytic in the current Cartesian chart: it is a constant affine polynomial in $\mathbf B$. If the ball contains a rank-one point, apply the preceding argument on a smaller open set there. The projector annihilates its constant vector throughout the connected ball by the real-analytic identity theorem. If there is no rank-one point the planar argument applies directly. This argument also removes any need to extend a chosen sign of a ruling or a basis of the double eigenspace across a rank change.
+\end{proof}
+
+Rotate Cartesian coordinates in this ruler so the fixed direction is $\partial_z$. The original other ruler has metric $d_z\,dz^2+H_{ab}\,dx^a dx^b$ with $d_z>0$ constant and two constant plane eigenvalues. Its unit normal $d_z^{-1/2}\partial_z$ is geodesic and its shape endomorphism $A=\tfrac12 H^{-1}\partial_nH$ has trace zero since $\det H$ is constant. The flat normal Riccati equation gives $\operatorname{tr}(A^2)=0$. Positivity gives $A=0$; both metrics split, and the direction is parallel in both developments. If the transverse eigenvalues agree, the whole metric is constant in these coordinates and Euclidean development is affine. Otherwise the plane projector work is closed since the elastic test is a constant combination of the identity and that projector with nonzero coefficient. For completeness take planar principal coordinates with metric $A^2\,du^2+B^2\,dv^2$. The divergence work of the first plane projector is $(\partial_u\log B)\,du-(\partial_v\log A)\,dv$. Its closure gives $\partial_{uv}\log(AB)=0$. Separate reparametrizations of $u,v$ therefore set the Lam\'e product to one. The two plane curvatures and this normalization are exactly the hypotheses for the integration in Section~\ref{integrating-the-fixed-axis-geometry}; the affine and logarithmic-cylinder forms follow.
+
+The direction in the proposition can be seen explicitly on a cylindrical sector. In the direct map $(R,\Theta,Z)\mapsto(r,\theta,z)=(mR,m^{-3}\Theta,mZ)$, $m>0$, $m\ne1$, the three stretch magnitudes in the radial, azimuthal, and axial directions are $m,m^{-2},m$. The simple azimuthal line turns. The axial line is parallel and belongs to the repeated plane. The inverse sector map has the same cylindrical form after rescaling the constants. More generally the inverse of a logarithmic cylinder again has affine axial coordinate and an azimuth linear in angle and log-radius; either choice of development in the plane integration gives the listed family.

@@ -1,0 +1,66 @@
+{
+  "id": "symmetry-boundary",
+  "tier": "certificate",
+  "stages": [
+    {
+      "arguments": [
+        "symbols.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.996,
+      "stdout_sha256": "1857c0602a22b98f40554c88e2b50a97f6e911ea84bda547e2266ae2addfbe33",
+      "log": "symmetry-boundary.1.txt"
+    },
+    {
+      "arguments": [
+        "lie_check.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.409,
+      "stdout_sha256": "465efe154ede78f73a846fdd1e02f5c8c6f25f8a1d6c2802a84ccd902b0c1ca3",
+      "log": "symmetry-boundary.2.txt"
+    },
+    {
+      "arguments": [
+        "operator_check.py"
+      ],
+      "returncode": 0,
+      "seconds": 1.273,
+      "stdout_sha256": "21a13ef022efc6684d9dbb190455a8c61f05a90c1f0ea766577b89e587cfb04c",
+      "log": "symmetry-boundary.3.txt"
+    },
+    {
+      "arguments": [
+        "tangent.py"
+      ],
+      "returncode": 0,
+      "seconds": 6.374,
+      "stdout_sha256": "e89c4e4845c2d3ead3e9def196f1169926ca7fee63bf8c392cefb1e9c55cdd45",
+      "log": "symmetry-boundary.4.txt"
+    },
+    {
+      "arguments": [
+        "replay.py"
+      ],
+      "returncode": 0,
+      "seconds": 17.622,
+      "stdout_sha256": "5c61b2d9ede832d4cfcbd67f542ceff5da38360cdffdea0aa4ddfb65bea5a4c6",
+      "log": "symmetry-boundary.5.txt"
+    }
+  ],
+  "status": "passed",
+  "input_group_sha256": "8ebea085b1edaf7520fbeeb0889fa7ced82d89e09ee803dd70c5fb62ea4bb6c8",
+  "target": "\u00a7\u00a7J.1.5\u2013J.1.9, generator lifts, benchmark directions, constant states and ambient Heisenberg tangent minors",
+  "seconds": 26.713,
+  "environment": {
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "python-flint": "0.9.0",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "threadpoolctl": "3.6.0",
+    "python": "3.12.16",
+    "FLINT": "3.6.0"
+  },
+  "exit_code": 0
+}

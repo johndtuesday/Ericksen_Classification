@@ -1,0 +1,30 @@
+{
+  "id": "mixed-hessian-and-shear",
+  "tier": "smoke",
+  "stages": [
+    {
+      "arguments": [
+        "check_reconstruction.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.555,
+      "stdout_sha256": "d235be91bf8fd51ae49caf6a538335ad035e9abdf1f677017590280e7ae2fd91",
+      "log": "mixed-hessian-and-shear.1.txt"
+    }
+  ],
+  "status": "passed",
+  "input_group_sha256": "31b211c60b71f2df6e10fe197cd34a07aad9239a778b44c3aaaa225c56849a8f",
+  "target": "Appendices D and E, leaf and mixed-Hessian coefficients",
+  "seconds": 0.557,
+  "environment": {
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "python-flint": "0.9.0",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "threadpoolctl": "3.6.0",
+    "python": "3.12.16",
+    "FLINT": "3.6.0"
+  },
+  "exit_code": 0
+}

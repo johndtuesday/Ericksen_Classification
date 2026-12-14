@@ -1,0 +1,510 @@
+Appendix J stage 32 verification record
+
+Lean 4.19.0 (commit 6caaee842e94)
+mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b
+Base archive, stage 31, SHA-256
+e7fa623a645b6ddc972f9d5bc5a7ec495b1f535ff7d61b52c63c2abe119ad536
+
+Scope and reproduction
+
+1. From lean-appendix-j run bash check.sh. The 743 standalone
+   mathematics modules supply 4,451 mapped declarations, including
+   2,940 theorems. The 100 new modules add 683 declarations including
+   375 theorems. The 24 earlier example suites and the new examples
+   in tests/Third.lean were checked, along with the umbrella,
+   the ledger, section layouts, archived angle formulas, and sizes.
+2. The rebuild used local copies of the pinned package revisions via
+   a Lake override and the pinned mathlib cache. Lake built the prior
+   standalone modules and AuditTools. The new modules and final
+   umbrella were compiled directly with Lean in the same environment.
+   The stages of check.sh were run separately to reuse these builds.
+   Run lake env lean --run tests/ReplayThird.lean after the build
+   for an independent proof-term replay. This imports only earlier
+   modules before asking the kernel to replay the new declarations.
+   The published toolchain and Lake manifests are unchanged.
+3. Build the seven main project targets in README.md and run
+   bash integration/check.sh --coframe. The main prerequisite build
+   covered 541 unchanged modules (7 pre-existing warnings). The
+   coframe checks used the staged objects above. We compiled the
+   earlier 38 integration modules and then PaperThird. The audit
+   covers 245 of the 249 mapped integration declarations, including
+   197 of 201 theorems. The four unchanged ClassificationAssembly
+   results keep earlier evidence. This is not a full main rebuild.
+4. With the repository requirements installed (python-flint 0.9.0),
+   run python3 tests/check_transverse.py, python3 tests/check_minors.py,
+   python3 tests/check_jet_replay.py, and python3 tests/check_collision_layers.py.
+   The first includes check_balance.py and check_polar.py. From the
+   publication root run python3 verification/run.py --only NAME for
+   each of the five registered jobs listed below. The eleven outputs
+   agree byte for byte with verification/runs/full. Other jobs retain
+   their existing receipts.
+
+Mathematical scope
+
+The six binary cubic forms of the fixed section follow from the
+original equations. The proof uses both the third variation and the
+quadratic correction to the graph. All 24 coefficients are checked
+in Lean, including the argument for a repeated root of the conic.
+In one order the list has at most 20 squared values including two
+rank losses. Interchanging the planar labels removes the auxiliary
+pivot and leaves at most 16 ordinary values plus the two rank losses.
+For a positive ordered simple spectrum this proves J.S3 on the paper
+ideal. The local dimension lies between two and three outside at most
+38 points on each projective cylinder line, including both endpoints
+among the possible exceptions. The sharper count in J.S4 remains
+separate. For the global dimension argument the moving sections,
+endpoint tests, quartics, poles, Heisenberg determinants, and entry
+comparisons still have explicit inputs. Morrey's theorem
+is a separate input to classification. See Progress.pdf, pp. 89–96,
+and STAGE.md.
+
+New standalone modules compiled successfully
+
+AppendixJ.ThirdAmbient
+AppendixJ.ThirdAngles
+AppendixJ.ThirdArc
+AppendixJ.ThirdAxes
+AppendixJ.ThirdAxial32
+AppendixJ.ThirdAxial35
+AppendixJ.ThirdBound
+AppendixJ.ThirdBracket
+AppendixJ.ThirdCharts
+AppendixJ.ThirdCoefficient
+AppendixJ.ThirdCollect113
+AppendixJ.ThirdCollect192
+AppendixJ.ThirdCollect32
+AppendixJ.ThirdCollect35
+AppendixJ.ThirdCollect53
+AppendixJ.ThirdCollect80
+AppendixJ.ThirdCommutator52
+AppendixJ.ThirdCommutator53
+AppendixJ.ThirdConditions
+AppendixJ.ThirdDerivative113
+AppendixJ.ThirdDerivative192
+AppendixJ.ThirdDerivative79
+AppendixJ.ThirdDerivative80
+AppendixJ.ThirdDirection0
+AppendixJ.ThirdDirection1
+AppendixJ.ThirdDirection2
+AppendixJ.ThirdEnd1
+AppendixJ.ThirdEnd2
+AppendixJ.ThirdExchange
+AppendixJ.ThirdFamily
+AppendixJ.ThirdFirst0
+AppendixJ.ThirdFirst1
+AppendixJ.ThirdFirst2
+AppendixJ.ThirdForce1
+AppendixJ.ThirdForce2
+AppendixJ.ThirdForce3
+AppendixJ.ThirdForce4
+AppendixJ.ThirdForce5
+AppendixJ.ThirdForms
+AppendixJ.ThirdFrame
+AppendixJ.ThirdGradient1
+AppendixJ.ThirdGradient2
+AppendixJ.ThirdGradient3
+AppendixJ.ThirdGraph113
+AppendixJ.ThirdGraph192
+AppendixJ.ThirdGraph32
+AppendixJ.ThirdGraph35
+AppendixJ.ThirdGraph53
+AppendixJ.ThirdGraph80
+AppendixJ.ThirdMatch113
+AppendixJ.ThirdMatch192
+AppendixJ.ThirdMatch32
+AppendixJ.ThirdMatch35
+AppendixJ.ThirdMatch53
+AppendixJ.ThirdMatch80
+AppendixJ.ThirdMixed0
+AppendixJ.ThirdMixed113
+AppendixJ.ThirdMixed18
+AppendixJ.ThirdMixed192
+AppendixJ.ThirdMixed32
+AppendixJ.ThirdMixed35
+AppendixJ.ThirdMixed52
+AppendixJ.ThirdMixed53
+AppendixJ.ThirdMixed7
+AppendixJ.ThirdMixed79
+AppendixJ.ThirdMixed80
+AppendixJ.ThirdMotion0
+AppendixJ.ThirdMotion1
+AppendixJ.ThirdMotion2
+AppendixJ.ThirdMoving
+AppendixJ.ThirdOrbit
+AppendixJ.ThirdOrdinary
+AppendixJ.ThirdProfiles
+AppendixJ.ThirdQEnd1
+AppendixJ.ThirdQTop1
+AppendixJ.ThirdQTransport1
+AppendixJ.ThirdRanks
+AppendixJ.ThirdRay
+AppendixJ.ThirdReadings
+AppendixJ.ThirdScalar1920
+AppendixJ.ThirdScalar1921
+AppendixJ.ThirdScalar1922
+AppendixJ.ThirdScalar1923
+AppendixJ.ThirdSecond0
+AppendixJ.ThirdSecond1
+AppendixJ.ThirdSecond2
+AppendixJ.ThirdShort
+AppendixJ.ThirdSubstitution
+AppendixJ.ThirdSwap
+AppendixJ.ThirdTaylor
+AppendixJ.ThirdTerminal
+AppendixJ.ThirdTop1
+AppendixJ.ThirdTop2
+AppendixJ.ThirdTop3
+AppendixJ.ThirdTop4
+AppendixJ.ThirdTop5
+AppendixJ.ThirdTop6
+AppendixJ.ThirdTransport1
+AppendixJ.ThirdTransport2
+AppendixJ.ThirdVariation
+
+Fresh kernel replay
+
+Kernel replay passed for 683 mapped declarations in 100 modules.
+
+Standalone ledger, new examples, and final checks
+
+Audited 4451 distinct declarations, including 2940 theorems. Transitive axiom union: [propext,
+ Quot.sound,
+ Classical.choice].
+'Ericksen.AppendixJ.Third.cylinder_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Third.profiles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Third.remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Third.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Third.frame_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Third.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+Matched all six numerators and denominators for B, C, and k to forms.json.
+core_theorems	2940
+integration_theorems	201
+core_declarations	4451
+integration_declarations	249
+core_lines	57693
+integration_lines	3018
+support_lines	1343
+total_lines	62054
+
+Existing examples
+
+Checking tests/FreeMixing.lean
+Checking tests/StationaryRays.lean
+Checking tests/MovingCurve.lean
+Checking tests/ScaleGeometry.lean
+Checking tests/Slices.lean
+Checking tests/Projective.lean
+Checking tests/Residues.lean
+Checking tests/Projection.lean
+'Ericksen.AppendixJ.SliceFrames.bracket_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.SliceFrames.higher_invariants' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking tests/ProjectionMap.lean
+'Ericksen.AppendixJ.finite_bracket_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.FiniteBracketMap.scalar_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.SliceFrames.overlap_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.PolePlan.iff_duality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.SliceFrames.trace_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.TraceReduction.invariants' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking tests/Ramification.lean
+'Ericksen.AppendixJ.branch_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.wedge_regularity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.wedgeCoefficient_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.TraceReduction.all_pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.SliceFrames.scale_trace_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.SliceFrames.state_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.SliceFrames.cylinder_from_intersection' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking tests/Family.lean
+'Ericksen.AppendixJ.GridBound.no_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.flag_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.SliceFrames.moving_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.SliceFrames.higher_laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.GradedCone.family_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.PolynomialFamily.alternatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.PolynomialFamily.unique_projective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.PolynomialFamily.minimal_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.PolynomialFamily.cylinder_incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.PolynomialFamily.dimension_from_charts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking tests/Pivots.lean
+'Ericksen.AppendixJ.Pivot.row_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Pivot.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Pivot.Approx.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Pivot.powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Pivot.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Pivot.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Pivot.missing_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Pivot.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking tests/Angles.lean
+'Ericksen.AppendixJ.Angle.form_k_num' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Angle.binary_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Angle.parameter_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Angle.good_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Angle.two_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Section.Reduction.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Section.pole_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Section.relative_section' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Section.finite_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking tests/ConstantStates.lean
+Checking tests/Coframe.lean
+Checking tests/Normal.lean
+'Ericksen.AppendixJ.Normal.full_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Normal.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Normal.inverse_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Normal.every_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Normal.approximation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Normal.higher_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Normal.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Normal.equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Normal.finite_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking tests/Labels.lean
+'Ericksen.AppendixJ.LabelFrame.dq_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.LabelFrame.change_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.LabelFrame.choose_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.LabelFrame.decreasing_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.LabelFrame.choose_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.independent_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.ChartRows.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.PolynomialFamily.ordered_incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.PolynomialFamily.dimension_from_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.cone_dimension_from_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking tests/Invariant.lean
+'Ericksen.AppendixJ.PreservesEquations.component' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.MinimalPuncture.prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.MinimalPuncture.jacobian_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.MinimalPuncture.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.InvariantData.exists_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.SpatialCoframe.reconstruct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.ComponentFields.from_coframe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.InvariantData.incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.cone_dimension_from_coframe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.realWordIdeal_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking tests/Jet.lean
+'Ericksen.AppendixJ.Jet.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Jet.center_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Jet.frame_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Jet.terminal_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Jet.ambient_needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Jet.normal_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Jet.finite_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking tests/Quadratics.lean
+'Ericksen.AppendixJ.Quadratic.radial_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Quadratic.six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Quadratic.into_jet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Quadratic.fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Quadratic.support_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Quadratic.unchanged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Quadratic.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Quadratic.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Quadratic.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking tests/Pencil.lean
+'Ericksen.AppendixJ.Pencil.obtain51' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Pencil.obtain55' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Pencil.obtain178' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Pencil.nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Pencil.zeros_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Pencil.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Pencil.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Pencil.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking tests/Polar.lean
+'Ericksen.AppendixJ.Polar.six_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Polar.replace_corrections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Polar.cubic_reading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Polar.succeeds_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Polar.cubic_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Polar.from_pairings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Polar.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Polar.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking tests/Balance.lean
+'Ericksen.AppendixJ.Balance.five_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Balance.all_directions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Balance.model_succeeds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Balance.square32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Balance.square35' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Balance.pairings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Balance.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Balance.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Balance.off_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Balance.on_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Balance.identities' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking tests/Transverse.lean
+'Ericksen.AppendixJ.Transverse.square53' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Transverse.square80' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Transverse.square113' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Transverse.square192' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Transverse.graph_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Transverse.third_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Transverse.comparison_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Transverse.comparison_on_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Transverse.repeated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Transverse.two_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Transverse.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Transverse.graph_bend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Transverse.computed_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Transverse.plane_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+All previous examples passed
+
+Integration with the original coframe
+
+Checking CoframeRecovery
+Checking CoframeCircuit
+Checking CylinderRows
+Checking CoframeGeometry
+Checking PaperSeeds
+Checking ScaleJetWitness
+Checking CylinderMembership
+Checking SpatialRank
+Checking CoframeQuotient
+Checking FamilyWeights
+Checking PaperRows
+Checking ClassificationTarget
+Checking HeisenbergComponent
+Checking PaperJet
+Checking PaperFinite
+Checking PaperPolynomial
+Checking PaperPivot
+Checking PaperNormal
+Checking PaperQuadratic
+Checking PaperPencil
+Checking PaperPolar
+Checking ComponentContact
+Checking PaperTransverse
+Checking PaperBalance
+Checking ClosedPointContact
+Checking CylinderCharts
+Checking CylinderSurface
+Checking InvariantConeFamily
+Checking FamilyDimension
+Checking InvariantScaling
+Checking CoframeFamily
+Checking CoframeIncidence
+Checking FamilyJacobian
+Checking FamilySections
+Checking CoframeDimension
+Checking FamilyReduction
+Checking ProjectiveReduction
+Checking ResidueReduction
+Checking PaperThird
+Audited 245 distinct declarations, including 197 theorems. Transitive axiom union: [propext,
+ Quot.sound,
+ Classical.choice].
+'Ericksen.AppendixJ.Integration.paper_coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Integration.incidence_of_identities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Integration.ordered_dimension_of_identities' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Ericksen.AppendixJ.Integration.ordered_dimension_from_finite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Ericksen.AppendixJ.Integration.ordered_dimension_from_polynomials' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Ericksen.AppendixJ.Integration.ordered_dimension_from_pivots' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Ericksen.AppendixJ.Integration.ordered_dimension_from_normal_rows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Ericksen.AppendixJ.Integration.paper_quadratic_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Integration.ordered_dimension_from_quadratics' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Ericksen.AppendixJ.Integration.paper_pencil_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Integration.ordered_dimension_from_pencil' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Ericksen.AppendixJ.Integration.paper_polar_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Integration.ordered_dimension_from_polar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Integration.paper_balance_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Integration.ordered_dimension_from_balance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Ericksen.AppendixJ.Integration.paper_transverse_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Integration.ordered_dimension_from_transverse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Ericksen.AppendixJ.Integration.paper_cylinder_dimensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Integration.paper_finite_exceptional_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Integration.paper_framed_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Integration.ordered_dimension_from_frame_checks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Ericksen.AppendixJ.Integration.paper_frame_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Integration.paper_third_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ericksen.AppendixJ.Integration.ordered_dimension_from_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Independent arithmetic over characteristic zero
+
+seed length 52
+Seven linear profiles match the translated rows.
+Tangent, linear cancellations, and second-order graph verified.
+Six zero corrections and the corrections by rows 40 and 44 agree.
+Nine quadratic profiles verified, including the two-row elimination of z9.
+Explicit corrections for the six cubic rows match before tangent substitution.
+Full quadratic relation and corrected cubic on the binary plane verified.
+Normalized cubic on the entire cut verified (49 nonzero terms).
+All final multipliers use only the spectrum, chart, and archived factors.
+28 quadratic readings and four plane readings per equation verified.
+The resulting six coefficients annihilate all 29 constraints and give signal 1.
+All readings and normalized coefficients use only the previously checked factors.
+Six literal Lean polynomials agree with the cleared coefficient vector.
+All 30 scalar equalities in Polar.Pairings verified outside Lean.
+All 168 quadratic coefficients match the five products in BalanceTable.
+All 24 binary cubic coefficients match BalanceBinary, including the graph correction.
+Two-coordinate formula matches the full graph in all four directions.
+Both coefficients of the corrected cubic remainder agree over Q(s,u,a).
+Y 27 nonzero entries agree
+J 238 nonzero entries agree
+N 114 nonzero entries agree
+E 18 nonzero entries agree
+low 7 nonzero entries agree
+C 54 nonzero entries agree
+L 155 nonzero entries agree
+T 29 nonzero entries agree
+Seven lower rows and 45 residuals agree in order across the four cylinder checks.
+All 56 by 17 Jacobian entries agree after the column character change.
+Ordinary 196 entries and cleared polynomial identity verified, 170 nonzero entries before specialization.
+Progression 196 entries and cleared polynomial identity verified, 169 nonzero entries before specialization.
+270 distinct nonzero entries across both selections.
+Y 27 nonzero entries agree
+J 238 nonzero entries agree
+N 114 nonzero entries agree
+E 18 nonzero entries agree
+low 7 nonzero entries agree
+C 54 nonzero entries agree
+L 155 nonzero entries agree
+T 29 nonzero entries agree
+Seven lower rows and 45 residuals agree in order across the four cylinder checks.
+All 56 by 17 Jacobian entries agree after the column character change.
+Ordinary identity holds over Q(h,u) with character v and all 132 terms.
+Progression identity holds over Q(u) with trivial character and all 15 terms.
+Coefficient algebra modulo 9*x^4 + 26*x^2 + 9
+700 translated equations, 7 solved variables, 7 free variables
+Uncovered monomials through degree four [1, 7, 12, 13, 6]
+Degree 5 rank 461 of 462
+Degree 6 rank 924 of 924
+Zero layer in characteristic zero at degree 6
+Coefficient algebra modulo x^4 + 6*x^2 + 1
+700 translated equations, 7 solved variables, 7 free variables
+Uncovered monomials through degree four [1, 7, 12, 13, 6]
+Degree 5 rank 461 of 462
+Degree 6 rank 924 of 924
+Zero layer in characteristic zero at degree 6
+
+Registered outputs compared with the archive
+
+cylinder-angle-relative 2 output(s) identical
+cylinder-collision-E3 1 output(s) identical
+cylinder-endpoints-E4 2 output(s) identical
+cylinder-normal-sections 1 output(s) identical
+symmetry-boundary 5 output(s) identical
+5 jobs 11 outputs
+
+Publication consistency
+
+python3 verification/render_tables.py --check
+python3 paper/check.py
+Italic statement openings verified at 55 distinct theorem, lemma, proposition and corollary destinations.
+221 pages, 15 guides, 397 labels, 927 internal links, 9430 main declarations, 4451 Appendix J declarations and 249 integration declarations verified.
+python3 verification/check_release.py
+Verified 34 contracts, 32 input groups, all stage logs and 2572 Lean source hashes.
+python3 lean/scripts/check_sources.py
+2571 production modules plus the umbrella; 913 removed module paths absent; 9430 unique mapped declarations; graph closed and acyclic.
